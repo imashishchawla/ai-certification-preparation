@@ -1,20 +1,35 @@
 User-agent: *
 Allow: /
 
-# Generative AI & Search Engine Crawlers
+# Generative AI, Retrieval & Search Engine Crawlers
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-Search
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
 User-agent: Applebot-Extended
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://imashishchawla.github.io/ai-certification-preparation/sitemap.xml

@@ -75,6 +75,22 @@ Certification Prep — Practice Library is a free, ad-free educational platform 
 
 ---
 
+## 4. Free Certifications & Digital Badges Directory
+- **Hub URL:** https://imashishchawla.github.io/ai-certification-preparation/certifications/
+- **Total Credentials Cataloged:** 78 verified industry certifications
+- **Brands Represented (32):** AWS, Microsoft, Google Cloud, GitHub, Red Hat, CNCF / The Linux Foundation, MongoDB, Snowflake, Datadog, Cisco, Neo4j, Qualys, ClickHouse, NASA, Intel, Isovalent, Tigera, Kong, Postman, Fortinet, IBM, PMI, APIsec University, AttackIQ Academy, RangeForce, Chainguard, freeCodeCamp, HashiCorp, Anthropic.
+- **Badge Verification Platforms:** Credly, LinkedIn, Hyperstack, Accredible, Badgr.
+- **Pricing:** Filterable by 100% Free ($0) certifications, non-proctored skill badges, and student/1MCC vouchers.
+- **Key Categories:**
+  - Artificial Intelligence & Machine Learning (Vertex AI, Gemini, Prompt Engineering, GraphRAG, MongoDB Vector Search)
+  - Cloud Architecture & Infrastructure (AWS Skill Builder, Microsoft Azure, Google Cloud Computing Foundations, Oracle Cloud)
+  - DevSecOps, Containers & eBPF (Calico, Cilium, Intel Cloud DevOps, Kong Gateway)
+  - Cybersecurity & Threat Modeling (Cisco Network Defense, Qualys VMDR/WAS, AttackIQ MITRE ATT&CK, RangeForce SOC, OpenSSF Secure Software Development)
+  - Data Engineering & Graph Databases (ClickHouse Architecture, Snowflake DORA Labs, Neo4j Certified Professional, NASA Open Science 101)
+  - Software Engineering & APIs (Postman API Fundamentals, freeCodeCamp Foundational C#, Apollo GraphQL)
+
+---
+
 ## Pedagogical Standard & Question Structure
 Every question in the practice library follows a structured 4-part rationale format:
 1. **Key Concept:** The foundational architectural principle tested.

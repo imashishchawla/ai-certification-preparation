@@ -8,4 +8,12 @@
 </div>
 
 {{ partial "certifications-directory-grid.html" . }}
+
+{{ with .Content }}
+<section class="cert-editorial-prose" style="margin-top: 3.5rem; border-top: 2px solid var(--border); padding-top: 2.5rem;">
+  <div class="prose-container" style="max-width: 920px; margin: 0 auto; line-height: 1.75;">
+    {{ . }}
+  </div>
+</section>
+{{ end }}
 {{ end }}

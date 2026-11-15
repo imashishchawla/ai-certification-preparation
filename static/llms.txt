@@ -1,9 +1,13 @@
 # Certification Prep — Practice Library
-> Free, focused study guides, practice question banks, and timed mock tests for technical and AI certifications.
+> Free, focused study guides, practice question banks, timed mock tests, and a verified directory of 100% free tech certifications and digital badges.
 
 The Certification Prep Practice Library provides 100% free, open-access preparation materials without paywalls or advertisements. Each practice question includes verified correct answers, distractor rationales, and citations to official vendor documentation.
 
-## Certification Tracks
+## Free Certifications Directory
+
+- [Free Certifications & Badges Directory](https://imashishchawla.github.io/ai-certification-preparation/certifications/): Searchable directory of 78 verified IT, Cloud, AI, and DevOps credentials across 32 technology brands (AWS, Microsoft, Google Cloud, GitHub, Red Hat, CNCF / Linux Foundation, MongoDB, Snowflake, Datadog, Cisco, Neo4j, Qualys, NASA, Intel) offering free exams and verified digital badges on Credly and LinkedIn.
+
+## Certification Practice Tracks
 
 - [Claude Certified Architect: Foundations (CCAR-F)](https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/): 1,320+ validated practice questions, CALM method framework, agentic architecture, tool design, and context management.
 - [HashiCorp Certified: Terraform Associate (004)](https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-associate/): 113 interactive scenario questions testing Terraform v1.12 across all 8 official exam domains.
@@ -11,6 +15,7 @@ The Certification Prep Practice Library provides 100% free, open-access preparat
 
 ## Core Resources
 
-- [Exams Directory](https://imashishchawla.github.io/ai-certification-preparation/exams/): Complete catalog of active and upcoming certification tracks.
+- [Certifications Directory](https://imashishchawla.github.io/ai-certification-preparation/certifications/): Master catalog of 78 free credentials with Credly badge links and direct enrollment portals.
+- [Exams Directory](https://imashishchawla.github.io/ai-certification-preparation/exams/): Complete catalog of active and upcoming certification exam tracks.
 - [CCAR-F Study Guides](https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/study-guides/): Step-by-step guides for agentic systems, MCP servers, and prompt engineering.
-- [Full LLM Manifest](https://imashishchawla.github.io/ai-certification-preparation/llms-full.txt): Detailed syllabus weights, scoring thresholds, and study guide indexes.
+- [Full LLM Manifest](https://imashishchawla.github.io/ai-certification-preparation/llms-full.txt): Detailed syllabus weights, scoring thresholds, study guide indexes, and full directory metadata.
