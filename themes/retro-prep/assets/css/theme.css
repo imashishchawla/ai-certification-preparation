@@ -1,5 +1,7 @@
 /* Retro Prep Theme - Paper & Ink Design System */
 :root {
+  color-scheme: light dark;
+
   /* Retro Light (Warm Paper & Ink) */
   --bg: #f9f6ee;
   --fg: #1a1714;
@@ -26,6 +28,8 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
   /* Retro Dark (Warm Slate & Aged Gold) */
   --bg: #141210;
   --fg: #eae4d9;
@@ -44,6 +48,27 @@
   --wrong-bg: #3c1412;
   --wrong-fg: #f28b82;
   --wrong-border: #ea4335;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Accessibility: Respect OS Reduced Motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Progressive Enhancement: Native MPA Cross-Document View Transitions */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -1197,6 +1222,7 @@ a.reveal-btn:hover {
   position: sticky;
   top: 5.5rem;
   max-height: calc(100vh - 6.5rem);
+  max-height: calc(100dvh - 6.5rem);
   overflow-y: auto;
 }
 

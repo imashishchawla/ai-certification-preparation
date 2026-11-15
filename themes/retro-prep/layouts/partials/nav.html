@@ -55,6 +55,8 @@
     var target = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', target);
     localStorage.setItem('theme', target);
+    var metaScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaScheme) metaScheme.content = target;
   });
 
   // Dropdown accordions: close others when one opens & close on outside click
