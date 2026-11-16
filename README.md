@@ -17,20 +17,20 @@
 ---
 
 <!-- WEEKLY-METRICS:START -->
-### Weekly platform update · 2026-W45 · 2 Nov–8 Nov
+### Weekly platform update · 2026-W46 · 9 Nov–15 Nov
 
-| Metric | 2026-W44 · 26 Oct–1 Nov | 2026-W45 · 2 Nov–8 Nov | This week |
+| Metric | 2026-W45 · 2 Nov–8 Nov | 2026-W46 · 9 Nov–15 Nov | This week |
 | --- | --- | --- | --- |
-| Questions | 1,322 | 1,322 | 0 |
-| Markdown documents | 119 | 119 | 0 |
-| Rendered Pages | 133 | 133 | 0 |
+| Questions | 1,322 | 1,435 | +113 |
+| Markdown documents | 119 | 141 | +22 |
+| Rendered Pages | 133 | 155 | +22 |
 | PDF & Other documents | 8 | 8 | 0 |
 
-Site size: 24.68 MiB (0.00 MiB); includes 9.42 MiB of downloadable files (8 PDF, 0 other).
+Site size: 26.45 MiB (+1.77 MiB); includes 9.42 MiB of downloadable files (8 PDF, 0 other).
 
-**What changed:** Questions: +0 added, -0 removed, 0 revised; Markdown documents: +0 added, -0 removed, 0 revised; Rendered Pages: +0 added, -0 removed, 0 revised; PDF & Other documents: +0 added, -0 removed, 0 revised.  
-**New sources:** None.  
-**Status:** verified · Measured 2026-11-09T11:03:56.178Z · Source e4782e09e4cb6cfc2b074cd05f1e94a5b857a25e · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/42605925000.
+**What changed:** Questions: +113 added, -0 removed, 0 revised; Markdown documents: +25 added, -3 removed, 10 revised; Rendered Pages: +25 added, -3 removed, 0 revised; PDF & Other documents: +0 added, -0 removed, 0 revised.  
+**New sources:** CNCF Official CKA Curriculum (GitHub) · cka · https://github.com/cncf/curriculum/blob/main/cka/README.md; Kubernetes Official Documentation (kubernetes.io/docs) · cka · https://kubernetes.io/docs/home/; Terraform Associate 004 Community Practice Exams (chojuninengu) · terraform-associate · https://github.com/chojuninengu/terraform-associate-practice-exam.  
+**Status:** verified · Measured 2026-11-16T10:46:45.014Z · Source 52db723189532fe83a7d41878c6b3a09b8460ba0 · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/43851835350.
 <!-- WEEKLY-METRICS:END -->
 
 ---
