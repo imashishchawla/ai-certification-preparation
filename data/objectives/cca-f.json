@@ -1,0 +1,122 @@
+{
+  "exam": "cca-f",
+  "examVersion": "v1.0",
+  "lastUpdated": "2026-11-28",
+  "source": "static/assets/cca-f/pdfs/claude-architect-foundations-study-guide.pdf (July 2026 v1.0)",
+  "examFormat": {
+    "items": 60,
+    "responseTypes": ["single_choice", "multiple_response"],
+    "responseCountStatedPerItem": true,
+    "scenariosPerForm": 4,
+    "scenarioBank": 6,
+    "sampleItems": 12,
+    "timeLimitMinutes": 120,
+    "scaledPassScore": 720,
+    "scaledScoreRange": [100, 1000],
+    "scenarios": [
+      {
+        "id": 1,
+        "name": "Customer Support Resolution Agent",
+        "context": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.",
+        "primaryDomains": ["Agentic Architecture & Orchestration", "Tool Design & MCP Integration", "Context Management & Reliability"]
+      },
+      {
+        "id": 2,
+        "name": "Code Generation with Claude Code",
+        "context": "You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.",
+        "primaryDomains": ["Claude Code Configuration & Workflows", "Context Management & Reliability"]
+      },
+      {
+        "id": 3,
+        "name": "Multi-Agent Research System",
+        "context": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.",
+        "primaryDomains": ["Agentic Architecture & Orchestration", "Tool Design & MCP Integration", "Context Management & Reliability"]
+      },
+      {
+        "id": 4,
+        "name": "Developer Productivity with Claude",
+        "context": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.",
+        "primaryDomains": ["Tool Design & MCP Integration", "Claude Code Configuration & Workflows", "Agentic Architecture & Orchestration"]
+      },
+      {
+        "id": 5,
+        "name": "Claude Code for Continuous Integration",
+        "context": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.",
+        "primaryDomains": ["Claude Code Configuration & Workflows", "Prompt Engineering & Structured Output"]
+      },
+      {
+        "id": 6,
+        "name": "Structured Data Extraction",
+        "context": "You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.",
+        "primaryDomains": ["Prompt Engineering & Structured Output", "Context Management & Reliability"]
+      }
+    ]
+  },
+  "domains": [
+    {
+      "code": "D1",
+      "name": "Agentic Architecture & Orchestration",
+      "weight": 27,
+      "objectives": [
+        { "code": "1.1", "text": "Design and implement agentic loops for autonomous task execution" },
+        { "code": "1.2", "text": "Orchestrate multi-agent systems with coordinator-subagent patterns" },
+        { "code": "1.3", "text": "Configure subagent invocation, context passing, and spawning" },
+        { "code": "1.4", "text": "Implement multi-step workflows with enforcement and handoff patterns" },
+        { "code": "1.5", "text": "Apply Agent SDK hooks for tool call interception and data normalization" },
+        { "code": "1.6", "text": "Design task decomposition strategies for complex workflows" },
+        { "code": "1.7", "text": "Manage session state, resumption, and forking" }
+      ]
+    },
+    {
+      "code": "D2",
+      "name": "Tool Design & MCP Integration",
+      "weight": 18,
+      "objectives": [
+        { "code": "2.1", "text": "Design effective tool interfaces with clear descriptions and boundaries" },
+        { "code": "2.2", "text": "Implement structured error responses for MCP tools" },
+        { "code": "2.3", "text": "Distribute tools appropriately across agents and configure tool choice" },
+        { "code": "2.4", "text": "Integrate MCP servers into Claude Code and agent workflows" },
+        { "code": "2.5", "text": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively" }
+      ]
+    },
+    {
+      "code": "D3",
+      "name": "Claude Code Configuration & Workflows",
+      "weight": 20,
+      "objectives": [
+        { "code": "3.1", "text": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization" },
+        { "code": "3.2", "text": "Create and configure custom slash commands and skills" },
+        { "code": "3.3", "text": "Apply path-specific rules for conditional convention loading" },
+        { "code": "3.4", "text": "Determine when to use plan mode vs direct execution" },
+        { "code": "3.5", "text": "Apply iterative refinement techniques for progressive improvement" },
+        { "code": "3.6", "text": "Integrate Claude Code into CI/CD pipelines" }
+      ]
+    },
+    {
+      "code": "D4",
+      "name": "Prompt Engineering & Structured Output",
+      "weight": 20,
+      "objectives": [
+        { "code": "4.1", "text": "Design prompts with explicit criteria to improve precision and reduce false positives" },
+        { "code": "4.2", "text": "Apply few-shot prompting to improve output consistency and quality" },
+        { "code": "4.3", "text": "Enforce structured output using tool use and JSON schemas" },
+        { "code": "4.4", "text": "Implement validation, retry, and feedback loops for extraction quality" },
+        { "code": "4.5", "text": "Design efficient batch processing strategies" },
+        { "code": "4.6", "text": "Design multi-instance and multi-pass review architectures" }
+      ]
+    },
+    {
+      "code": "D5",
+      "name": "Context Management & Reliability",
+      "weight": 15,
+      "objectives": [
+        { "code": "5.1", "text": "Manage conversation context to preserve critical information across long interactions" },
+        { "code": "5.2", "text": "Design effective escalation and ambiguity resolution patterns" },
+        { "code": "5.3", "text": "Implement error propagation strategies across multi-agent systems" },
+        { "code": "5.4", "text": "Manage context effectively in large codebase exploration" },
+        { "code": "5.5", "text": "Design human review workflows and confidence calibration" },
+        { "code": "5.6", "text": "Preserve information provenance and handle uncertainty in multi-source synthesis" }
+      ]
+    }
+  ]
+}

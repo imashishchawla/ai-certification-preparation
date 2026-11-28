@@ -36,7 +36,7 @@
     },
     "objective": {
       "type": "string",
-      "description": "Sub-objective code (e.g. 1a, 2c)"
+      "description": "Official task statement code within the domain (e.g. 1.1 through 5.6)"
     },
     "section": {
       "type": "string",
@@ -100,9 +100,58 @@
       "enum": ["ready", "released", "quarantined", "pending-review", "rejected"],
       "description": "ready = passes all gates; quarantined = failed validation"
     },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["approved", "needs-review", "needs-rewrite", "quarantined"],
+      "description": "Editorial review decision; mockEligible requires approved"
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic revision counter for question content; starts at 1"
+    },
+    "qualityReview": {
+      "type": "object",
+      "description": "Recorded review decision and its evidence; mirrors the legacy review flag lists during migration",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "duplicate",
+            "short-without-scenario",
+            "recall-only",
+            "exam-scope-or-key",
+            "unusable-options",
+            "explanation-key-mismatch",
+            "answer-key-conflict",
+            "malformed-source",
+            "original-editorial",
+            "licensed-practice-curated",
+            "ambiguous-answer-key"
+          ],
+          "description": "Review decision code; all 11 codes currently present in the bank"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why this review decision was recorded"
+        },
+        "guide": {
+          "type": "string",
+          "description": "Exam guide that the review decision refers to"
+        },
+        "reviewedOn": {
+          "type": "string",
+          "description": "Date the review decision was recorded"
+        },
+        "duplicateOf": {
+          "type": "string",
+          "description": "Canonical question ID when code is duplicate"
+        }
+      }
+    },
     "mockEligible": {
       "type": "boolean",
-      "description": "true = may appear in timed mock exam draws"
+      "description": "true = may appear in timed mock exam draws; requires reviewStatus approved"
     },
     "difficulty": {
       "type": "string",

@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-11-28",
+  "source": "data/objectives/cca-f-section-map.json applied to data/questions/cca-f/questions.json (status === ready); domain weights from PDF section 4",
+  "basis": {
+    "publishedReady": 1322,
+    "publishedWithSection": 460,
+    "publishedWithoutSection": 862,
+    "classifiedSlugs": 92,
+    "countedItems": 457,
+    "retiredItems": 3,
+    "note": "Counts are SECTION-tagged published items only. The 862 published records with no section field are UNCOUNTED; totals are not full coverage of the bank."
+  },
+  "domainSplit": [
+    { "code": "D1", "name": "Agentic Architecture & Orchestration", "weight": 27, "publishedItems": 670, "publishedPercent": 50.7, "mappedItems": 107, "mappedPercent": 23.4, "deltaVsWeightPoints": -3.6 },
+    { "code": "D2", "name": "Tool Design & MCP Integration", "weight": 18, "publishedItems": 173, "publishedPercent": 13.1, "mappedItems": 79, "mappedPercent": 17.3, "deltaVsWeightPoints": -0.7 },
+    { "code": "D3", "name": "Claude Code Configuration & Workflows", "weight": 20, "publishedItems": 191, "publishedPercent": 14.4, "mappedItems": 85, "mappedPercent": 18.6, "deltaVsWeightPoints": -1.4 },
+    { "code": "D4", "name": "Prompt Engineering & Structured Output", "weight": 20, "publishedItems": 149, "publishedPercent": 11.3, "mappedItems": 88, "mappedPercent": 19.3, "deltaVsWeightPoints": -0.7 },
+    { "code": "D5", "name": "Context Management & Reliability", "weight": 15, "publishedItems": 139, "publishedPercent": 10.5, "mappedItems": 98, "mappedPercent": 21.4, "deltaVsWeightPoints": 6.4 }
+  ],
+  "tasks": [
+    { "code": "1.1", "domain": "D1", "items": 9, "directItems": 8, "proposedItems": 1, "sections": ["1.1 agentic-loops", "Agentic Loop Lifecycle"] },
+    { "code": "1.2", "domain": "D1", "items": 19, "directItems": 16, "proposedItems": 3, "sections": ["1.2 orchestration-patterns", "Model Family Selection", "Orchestration Patterns", "Orchestration Topology"] },
+    { "code": "1.3", "domain": "D1", "items": 27, "directItems": 16, "proposedItems": 11, "sections": ["1.3 subagent-invocation-context", "Coordinator & Subagent Communication", "Delegation Strategies", "Multi-Agent State Synchronization", "Multi-Agent Systems", "Subagent Communication", "Subagent Invocations & Scoping", "Subagent Output Schemas"] },
+    { "code": "1.4", "domain": "D1", "items": 14, "directItems": 13, "proposedItems": 1, "sections": ["1.4 workflow-enforcement-handoff", "Human-in-the-Loop & High Stakes Actions"] },
+    { "code": "1.5", "domain": "D1", "items": 11, "directItems": 11, "proposedItems": 0, "sections": ["1.5 agent-sdk-hooks"] },
+    { "code": "1.6", "domain": "D1", "items": 10, "directItems": 7, "proposedItems": 3, "sections": ["1.6 task-decomposition", "Dynamic Task Decomposition", "Task Decomposition"] },
+    { "code": "1.7", "domain": "D1", "items": 17, "directItems": 13, "proposedItems": 4, "sections": ["1.7 session-state-resumption", "Session State & Long Conversations", "State Persistence"] },
+    { "code": "2.1", "domain": "D2", "items": 19, "directItems": 18, "proposedItems": 1, "sections": ["2.1 tool-schema-design", "Tool Design & Consolidation"] },
+    { "code": "2.2", "domain": "D2", "items": 18, "directItems": 17, "proposedItems": 1, "sections": ["2.2 structured-error-responses", "Tool Result Semantics"] },
+    { "code": "2.3", "domain": "D2", "items": 20, "directItems": 12, "proposedItems": 8, "sections": ["2.3 tool-distribution-choice", "Large-Scale MCP Architecture", "Multi-Agent Tool Distribution", "Tool Choice & Sequencing", "Tool Distribution", "Tool Registry & Selection Accuracy"] },
+    { "code": "2.4", "domain": "D2", "items": 14, "directItems": 12, "proposedItems": 2, "sections": ["2.4 mcp-server-integration", "MCP Architecture", "MCP Security & Credentials"] },
+    { "code": "2.5", "domain": "D2", "items": 8, "directItems": 8, "proposedItems": 0, "sections": ["2.5 built-in-tools"] },
+    { "code": "3.1", "domain": "D3", "items": 20, "directItems": 19, "proposedItems": 1, "sections": ["3.1 claude-md-hierarchy", "Configuration Hierarchy"] },
+    { "code": "3.2", "domain": "D3", "items": 10, "directItems": 9, "proposedItems": 1, "sections": ["3.2 slash-commands-skills", "Permissions & Command Execution"] },
+    { "code": "3.3", "domain": "D3", "items": 10, "directItems": 7, "proposedItems": 3, "sections": ["3.3 path-specific-rules", "Claude Code Rules & Scope", "Configuration Mechanisms"] },
+    { "code": "3.4", "domain": "D3", "items": 14, "directItems": 14, "proposedItems": 0, "sections": ["3.4 plan-mode-execution"] },
+    { "code": "3.5", "domain": "D3", "items": 7, "directItems": 7, "proposedItems": 0, "sections": ["3.5 iterative-refinement"] },
+    { "code": "3.6", "domain": "D3", "items": 24, "directItems": 16, "proposedItems": 8, "sections": ["3.6 cicd-integration", "Automated CI/CD Workflows", "Automated Code Review", "CI/CD Invocations", "CI/CD Pipeline Architecture", "CI/CD Pipeline Automation", "Claude Code Configurations"] },
+    { "code": "4.1", "domain": "D4", "items": 14, "directItems": 10, "proposedItems": 4, "sections": ["4.1 explicit-review-criteria", "4.1 system-prompts", "Evaluation & Criteria Definition", "Explicit Prompt Boundaries", "Prompt Criteria"] },
+    { "code": "4.2", "domain": "D4", "items": 10, "directItems": 9, "proposedItems": 1, "sections": ["4.2 few-shot-prompting", "System Prompt Architecture"] },
+    { "code": "4.3", "domain": "D4", "items": 19, "directItems": 15, "proposedItems": 4, "sections": ["4.3 structured-output", "Extraction Schemas", "Schema Design Patterns", "Schema Enforcement & Downstream Reliability"] },
+    { "code": "4.4", "domain": "D4", "items": 17, "directItems": 16, "proposedItems": 1, "sections": ["4.4 validation-retry", "Structured Extraction & Semantic Validation"] },
+    { "code": "4.5", "domain": "D4", "items": 11, "directItems": 10, "proposedItems": 1, "sections": ["4.5 batch-processing", "Anthropic Batch API Workflows"] },
+    { "code": "4.6", "domain": "D4", "items": 17, "directItems": 14, "proposedItems": 3, "sections": ["4.6 multi-pass-review", "Review Passes", "Specialized Review Passes"] },
+    { "code": "5.1", "domain": "D5", "items": 29, "directItems": 23, "proposedItems": 6, "sections": ["5.1 context-window-management", "Compaction State & Turn History", "Context Management", "Generation Pacing & Token Budgets", "Output Truncation", "Transactional State Preservation", "Truncation Failure Recovery"] },
+    { "code": "5.2", "domain": "D5", "items": 9, "directItems": 8, "proposedItems": 1, "sections": ["5.2 escalation-ambiguity", "Human Escalation Thresholds"] },
+    { "code": "5.3", "domain": "D5", "items": 8, "directItems": 7, "proposedItems": 1, "sections": ["5.3 error-propagation", "Subagent Error Handling"] },
+    { "code": "5.4", "domain": "D5", "items": 21, "directItems": 15, "proposedItems": 6, "sections": ["5.4 codebase-exploration", "Codebase Exploration", "Long Session Context Management", "Multi-Session Persistence"] },
+    { "code": "5.5", "domain": "D5", "items": 15, "directItems": 11, "proposedItems": 4, "sections": ["5.5 human-review-calibration", "Human Review Routing", "Human-in-the-Loop Routing", "Model Evaluation & Stratification"] },
+    { "code": "5.6", "domain": "D5", "items": 16, "directItems": 15, "proposedItems": 1, "sections": ["5.6 information-provenance", "Multi-Agent Conflict Resolution"] }
+  ],
+  "zeroMappedTasks": [],
+  "thinTargets": [
+    { "code": "3.5", "items": 7 },
+    { "code": "2.5", "items": 8 },
+    { "code": "5.3", "items": 8 },
+    { "code": "1.1", "items": 9 },
+    { "code": "5.2", "items": 9 },
+    { "code": "1.6", "items": 10 },
+    { "code": "3.2", "items": 10 },
+    { "code": "3.3", "items": 10 },
+    { "code": "4.2", "items": 10 },
+    { "code": "1.5", "items": 11 }
+  ],
+  "outOfScope": {
+    "auditedInPlan": 21,
+    "stillReady": 9,
+    "alreadyQuarantined": 12,
+    "items": [
+      { "id": "cca-f-guide-058", "issue": "PreToolUse hook guardrail tagged D4; official hook interception is 1.5", "disposition": "retag", "objective": "1.5", "evidence": "section already 1.5 agent-sdk-hooks; domain field D4 is wrong", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": "1.5 agent-sdk-hooks", "domain": "D4 Prompt Engineering & Structured Output" },
+      { "id": "cca-f-curated-168", "issue": "prompt chaining / task decomposition tagged 4.6", "disposition": "retag", "objective": "1.6", "evidence": "key is sequential prompt chaining; PDF 1.6", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": "4.6 multi-pass-review", "domain": "D4 Prompt Engineering & Structured Output" },
+      { "id": "cca-f-set1-023", "issue": "Glob vs Bash find; key claims Glob sorts by modification time", "disposition": "retire", "objective": null, "evidence": "built-in-tool mechanics in 2.5, but keyed fact is wrong; do not retag as-is", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": null, "domain": "D5 Context Management & Reliability" },
+      { "id": "cca-f-set1-025", "issue": "Read vs head tool preference tagged D5", "disposition": "retag", "objective": "2.5", "evidence": "Read for full-file content; PDF 2.5 (review wording)", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": null, "domain": "D5 Context Management & Reliability" },
+      { "id": "cca-f-set1-028", "issue": "verify after Write tagged D5", "disposition": "retag", "objective": "2.5", "evidence": "Read/Write tool selection; PDF 2.5 (review wording)", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": null, "domain": "D5 Context Management & Reliability" },
+      { "id": "cca-f-set2-043", "issue": "--resume mechanics tagged D5", "disposition": "retag", "objective": "1.7", "evidence": "named session resumption; PDF 1.7", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": null, "domain": "D5 Context Management & Reliability" },
+      { "id": "cca-f-set2-054", "issue": "CI duplicate-comment context selection tagged D5", "disposition": "retag", "objective": "3.6", "evidence": "include prior review findings on re-run; PDF 3.6", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": null, "domain": "D5 Context Management & Reliability" },
+      { "id": "cca-f-curated-163", "issue": "Jira MCP integration choice tagged 5.4", "disposition": "retag", "objective": "2.4", "evidence": "choose existing community MCP server; PDF 2.4", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": "5.4 codebase-exploration", "domain": "D5 Context Management & Reliability" },
+      { "id": "cca-f-set1-018", "issue": "duplicate of curated-163 (same Jira MCP decision)", "disposition": "retire", "objective": null, "evidence": "duplicate; keep canonical curated-163 after retag", "status": "ready", "reviewStatus": "approved", "mockEligible": true, "section": null, "domain": "D5 Context Management & Reliability" }
+    ]
+  },
+  "notes": [
+    "2.4 (14), 2.5 (8), 4.5 (11), 4.6 (17), 5.6 (16) are NOT empty; the plan expectation that these are zero-mapped is wrong.",
+    "4.1 system-prompts (7 records) is medium-confidence: 5 items test explicit criteria (PDF 4.1), 2 test keyword overlap (PDF 2.1).",
+    "Free-text slug suggestions are proposals for the serialized backfill, not current data; no question-bank field has been changed."
+  ]
+}

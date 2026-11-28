@@ -72,3 +72,25 @@ export const reviewFlags = new Map([
 if (reviewFlags.size !== duplicatePairs.length + replacementPairs.length + unusableIds.length + malformedSourceItems.length + scopeExclusions.length) {
   throw new Error('Overlapping CCA-F review flags need a manual decision');
 }
+
+// Migration registry: these 24 excluded copies were never imported into the
+// bank, so the validator must accept their absence instead of reporting them
+// as lost flags. Any *other* missing flag is a migration error.
+export const documentedPhantomIds = new Set(
+  '007 009 016 021 040 045 046 047 051 052 053 062 069 081 113 119 120 129 133 141 143 144 146 164'
+    .split(' ').map(suffix => `cca-f-cca-prep-170-qu-${suffix}`)
+);
+
+// The record codes are more specific than the old list codes; keep the record
+// code as authoritative during migration.
+export const documentedCodeMismatches = new Map([
+  ['cca-f-scenario-085', 'answer-key-conflict'],
+  ['cca-f-curated-130', 'ambiguous-answer-key']
+]);
+
+for (const id of documentedPhantomIds) {
+  if (!reviewFlags.has(id)) throw new Error(`Phantom ID ${id} is not in reviewFlags`);
+}
+for (const [id, code] of documentedCodeMismatches) {
+  if (reviewFlags.get(id)?.code !== 'exam-scope-or-key') throw new Error(`Unexpected code mismatch registry entry: ${id} (${code})`);
+}

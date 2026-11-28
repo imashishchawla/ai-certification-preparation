@@ -1607,7 +1607,7 @@
     ],
     "correct": "C",
     "explanation": "Plan mode is a human review checkpoint before execution. Use it before: large refactors, database migrations, CI/CD deployments, anything that modifies many files, or any operation that is difficult to reverse. Claude shows its plan; you can approve, modify, or cancel before a single line of code changes.\nRefs: [Claude Code overview](https://code.claude.com/docs/en/overview)",
-    "mockEligible": true,
+    "mockEligible": false,
     "qualityReview": {
       "code": "short-without-scenario",
       "reason": "Useful for study, but this short stem has no separate scenario and is too thin for an exam-style mock; rewrite before mock use.",
@@ -6889,7 +6889,7 @@
     ],
     "correct": "C",
     "explanation": "The description is the model's selection guide, so it must answer purpose, applicability, and parameters. Implementation detail (B), service levels (C), and ownership (D) are irrelevant to the choice.",
-    "mockEligible": true,
+    "mockEligible": false,
     "title": "Tool Design & MCP Integration",
     "qualityReview": {
       "code": "short-without-scenario",
@@ -12707,7 +12707,7 @@
     ],
     "correct": "A",
     "explanation": "Community MCP servers are preferred for standard integrations like Jira and Slack, as they're well-tested and maintained. Custom servers should be reserved for team-specific workflows that community implementations don't support, avoiding unnecessary development effort.",
-    "mockEligible": true,
+    "mockEligible": false,
     "qualityReview": {
       "code": "short-without-scenario",
       "reason": "Useful for study, but this short stem has no separate scenario and is too thin for an exam-style mock; rewrite before mock use.",

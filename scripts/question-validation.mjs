@@ -1,7 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { reviewFlags } from './cca-f-review-flags.mjs';
-import { recallOnlySet, lacksMockContext } from './cca-f-format-review.mjs';
+import { reviewFlags, documentedPhantomIds, documentedCodeMismatches } from './cca-f-review-flags.mjs';
+import { recallOnlyIds, lacksMockContext } from './cca-f-format-review.mjs';
+
+// Codes that make a question unfit for the published pool, read from the
+// record itself rather than from an ID list.
+export const BLOCKING_CODES = new Set([
+  'duplicate',
+  'unusable-options',
+  'malformed-source',
+  'exam-scope-or-key',
+  'explanation-key-mismatch',
+  'answer-key-conflict',
+  'ambiguous-answer-key'
+]);
+
+// Useful for study, but never for a timed mock draw.
+export const STUDY_ONLY_CODES = new Set(['recall-only', 'short-without-scenario']);
 
 const schemaPath = new URL('../.agent/schemas/question.schema.json', import.meta.url);
 const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
@@ -13,13 +28,16 @@ const leakedPrefix = /^(?:\s*\d+\s*·\s*D[1-5]\b|\s*\d+\.\d+\s+[^/]+\s*\/[^·]+�
 export function validateSchema(value, rule = schema, location = '$') {
   const errors = [];
   const actualType = Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
-  if (rule.type && actualType !== rule.type) {
+  if (rule.type && (rule.type === 'integer' ? !Number.isInteger(value) : actualType !== rule.type)) {
     return [`${location}: expected ${rule.type}, found ${actualType}`];
   }
   if (rule.enum && !rule.enum.includes(value)) errors.push(`${location}: value is outside the allowed set`);
   if (typeof value === 'string') {
     if (rule.minLength && value.length < rule.minLength) errors.push(`${location}: too short`);
     if (rule.pattern && !new RegExp(rule.pattern).test(value)) errors.push(`${location}: invalid format`);
+  }
+  if (typeof value === 'number' && rule.minimum !== undefined && value < rule.minimum) {
+    errors.push(`${location}: below minimum`);
   }
   if (Array.isArray(value)) {
     if (rule.minItems && value.length < rule.minItems) errors.push(`${location}: too few items`);
@@ -41,7 +59,53 @@ export function validateSchema(value, rule = schema, location = '$') {
   return errors;
 }
 
-export function validateQuestionBank(questions, examId) {
+// The legacy ID lists are kept only as a migration assertion: every decision
+// must now also live on the record. `strictMissing` is enabled for whole-file
+// validation; partial arrays (unit-test fixtures) are checked only for IDs
+// they actually contain.
+export function checkFlagMigration(questions, strictMissing = false) {
+  const byId = new Map(questions.filter(question => question && typeof question === 'object').map(question => [question.id, question]));
+  const result = {
+    checked: reviewFlags.size,
+    resolvable: 0,
+    phantom: 0,
+    mismatches: 0,
+    unexplained: 0,
+    errors: []
+  };
+  for (const [id, flag] of reviewFlags) {
+    const question = byId.get(id);
+    if (!question) {
+      if (!strictMissing) continue;
+      if (documentedPhantomIds.has(id)) result.phantom++;
+      else result.errors.push(`migration assertion: ${id} (${flag.code}) missing from bank`);
+      continue;
+    }
+    result.resolvable++;
+    const expected = documentedCodeMismatches.get(id) ?? flag.code;
+    const actual = question.qualityReview?.code;
+    if (actual !== expected) {
+      result.errors.push(`migration assertion: ${id} has qualityReview.code ${actual ?? 'missing'} but list says ${flag.code}`);
+    } else if (documentedCodeMismatches.has(id)) {
+      result.mismatches++;
+    }
+  }
+  for (const id of recallOnlyIds) {
+    const question = byId.get(id);
+    if (!question) {
+      if (strictMissing) result.errors.push(`migration assertion: ${id} missing from bank`);
+      continue;
+    }
+    const actual = question.qualityReview?.code;
+    if (actual !== 'recall-only') {
+      result.errors.push(`migration assertion: ${id} has qualityReview.code ${actual ?? 'missing'} but list says recall-only`);
+    }
+  }
+  result.unexplained = result.errors.length;
+  return result;
+}
+
+export function validateQuestionBank(questions, examId, options = {}) {
   if (!Array.isArray(questions)) return ['Question bank must be an array'];
   const errors = [];
   const seen = new Set();
@@ -54,17 +118,23 @@ export function validateQuestionBank(questions, examId) {
     if (seen.has(question.id)) errors.push(`${label}: duplicate ID`);
     seen.add(question.id);
     const active = question.status === 'ready' || question.status === 'released';
-    if (examId === 'cca-f' && active && reviewFlags.has(question.id)) {
-      errors.push(`${label}: flagged question must not be published (${reviewFlags.get(question.id).code})`);
+    if (examId === 'cca-f') {
+      const code = question.qualityReview?.code;
+      if (active && BLOCKING_CODES.has(code)) {
+        errors.push(`${label}: flagged question must not be published (${code})`);
+      }
+      if (STUDY_ONLY_CODES.has(code) && question.mockEligible === true) {
+        errors.push(`${label}: study-only question (${code}) cannot be mock eligible`);
+      }
+      if (active && lacksMockContext(question) && question.mockEligible === true) {
+        errors.push(`${label}: short stem without a scenario cannot be mock eligible`);
+      }
+    }
+    if (question.mockEligible === true && question.reviewStatus !== 'approved') {
+      errors.push(`${label}: mock-eligible question must have approved review status`);
     }
     if (question.status === 'quarantined' && question.mockEligible === true) {
       errors.push(`${label}: quarantined question cannot be mock eligible`);
-    }
-    if (examId === 'cca-f' && recallOnlySet.has(question.id) && question.mockEligible === true) {
-      errors.push(`${label}: recall-only question cannot be mock eligible`);
-    }
-    if (examId === 'cca-f' && active && lacksMockContext(question) && question.mockEligible === true) {
-      errors.push(`${label}: short stem without a scenario cannot be mock eligible`);
     }
     if (active && typeof question.prompt === 'string') {
       const normalized = question.prompt.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -106,6 +176,10 @@ export function validateQuestionBank(questions, examId) {
       }
     });
   });
+  if (examId === 'cca-f') {
+    const migration = options.migration || checkFlagMigration(questions, options.strictMigration === true);
+    errors.push(...migration.errors);
+  }
   return errors;
 }
 
@@ -114,7 +188,14 @@ export function validateExamFile(rootDir, examId) {
   if (!fs.existsSync(file)) return { count: 0, errors: [`Missing question file: ${file}`] };
   try {
     const questions = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return { count: Array.isArray(questions) ? questions.length : 0, errors: validateQuestionBank(questions, examId) };
+    const migration = examId === 'cca-f' ? checkFlagMigration(questions, true) : null;
+    if (migration) {
+      console.log(`[cca-f] flag migration assertion: ${migration.checked} flags checked, ${migration.resolvable} resolvable, ${migration.phantom} documented phantom, ${migration.mismatches} documented mismatches, ${migration.unexplained} unexplained; ${recallOnlyIds.length} recall-only IDs checked`);
+    }
+    return {
+      count: Array.isArray(questions) ? questions.length : 0,
+      errors: validateQuestionBank(questions, examId, { migration })
+    };
   } catch (error) {
     return { count: 0, errors: [`Unable to parse ${file}: ${error.message}`] };
   }

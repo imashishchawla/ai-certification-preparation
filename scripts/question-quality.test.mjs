@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { validateQuestionBank } from './question-validation.mjs';
+import { BLOCKING_CODES, STUDY_ONLY_CODES, checkFlagMigration, validateQuestionBank } from './question-validation.mjs';
 import { publishedQuestionsForExam, mockQuestionsForExam } from './browser-question-pool.mjs';
 
-const sample = JSON.parse(fs.readFileSync(new URL('../data/questions/cca-f/questions.json', import.meta.url), 'utf8'))[0];
+const bank = JSON.parse(fs.readFileSync(new URL('../data/questions/cca-f/questions.json', import.meta.url), 'utf8'));
+const byId = new Map(bank.map(question => [question.id, question]));
+const sample = bank[0];
 
 test('schema validation accepts a published question and rejects missing required fields', () => {
   assert.deepEqual(validateQuestionBank([sample], 'cca-f'), []);
@@ -22,7 +24,7 @@ test('question validation rejects duplicate IDs, invalid answers and parser meta
 });
 
 test('published question gate rejects known exclusions, duplicate prompts and placeholder choices', () => {
-  const excluded = { ...sample, id: 'cca-f-prep-089' };
+  const excluded = { ...sample, id: 'cca-f-prep-089', qualityReview: { code: 'exam-scope-or-key' } };
   assert.match(validateQuestionBank([excluded], 'cca-f').join('\n'), /flagged question must not be published/);
   const duplicate = { ...sample, id: 'another-question' };
   assert.match(validateQuestionBank([sample, duplicate], 'cca-f').join('\n'), /duplicate active prompt/);
@@ -54,4 +56,52 @@ test('short context-free items stay out of timed mocks until rewritten', () => {
   assert.deepEqual(validateQuestionBank([studyOnly], 'cca-f'), []);
   const contextual = { ...brief, scenario: 'A support agent must pick a tool for an order lookup.' };
   assert.deepEqual(validateQuestionBank([contextual], 'cca-f'), []);
+});
+
+test('an active record with a blocking quality-review code fails validation', () => {
+  for (const code of BLOCKING_CODES) {
+    const active = { ...sample, id: `blocking-${code}`, qualityReview: { code, reason: 'Probe' } };
+    assert.match(
+      validateQuestionBank([active], 'cca-f').join('\n'),
+      new RegExp(`flagged question must not be published \\(${code}\\)`)
+    );
+    const quarantined = { ...active, status: 'quarantined', reviewStatus: 'quarantined', mockEligible: false };
+    assert.deepEqual(validateQuestionBank([quarantined], 'cca-f'), []);
+  }
+});
+
+test('study-only codes such as recall-only cannot be mock eligible', () => {
+  for (const code of STUDY_ONLY_CODES) {
+    const studyOnly = { ...sample, id: `study-${code}`, qualityReview: { code } };
+    assert.match(
+      validateQuestionBank([studyOnly], 'cca-f').join('\n'),
+      new RegExp(`study-only question \\(${code}\\) cannot be mock eligible`)
+    );
+    assert.deepEqual(validateQuestionBank([{ ...studyOnly, mockEligible: false }], 'cca-f'), []);
+  }
+});
+
+test('mock eligibility requires an approved review status', () => {
+  const needsRewrite = { ...sample, id: 'needs-rewrite-probe', reviewStatus: 'needs-rewrite' };
+  assert.match(
+    validateQuestionBank([needsRewrite], 'cca-f').join('\n'),
+    /mock-eligible question must have approved review status/
+  );
+  assert.deepEqual(validateQuestionBank([{ ...needsRewrite, reviewStatus: 'approved' }], 'cca-f'), []);
+});
+
+test('legacy ID-list migration assertion fails when a flagged record code is altered', () => {
+  const original = byId.get('cca-f-prep-089');
+  const altered = { ...original, qualityReview: { ...original.qualityReview, code: 'duplicate' } };
+  assert.match(validateQuestionBank([altered], 'cca-f').join('\n'), /migration assertion/);
+  assert.equal(checkFlagMigration([altered]).unexplained, 1);
+});
+
+test('legacy flag lists migrate cleanly into record data', () => {
+  const summary = checkFlagMigration(bank, true);
+  assert.equal(summary.checked, 99);
+  assert.equal(summary.resolvable, 75);
+  assert.equal(summary.phantom, 24);
+  assert.equal(summary.mismatches, 2);
+  assert.equal(summary.unexplained, 0);
 });
