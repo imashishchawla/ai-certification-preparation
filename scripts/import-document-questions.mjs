@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { computeTokenSet, calculateSimilarity } from '../.agent/cert-prep-curator/deduplicate.mjs';
 import { validateQuestionBank } from './question-validation.mjs';
+import { syncStaticMirror } from './lib/write-question-bank.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const apply = process.argv.includes('--apply');
@@ -190,7 +191,7 @@ if (process.argv.includes('--inspect')) {
 
 if (apply) {
   fs.writeFileSync(ccaPath, JSON.stringify(cca, null, 2));
-  fs.writeFileSync(path.join(root, 'static/data/questions/cca-f/questions.json'), JSON.stringify(cca, null, 2));
+  syncStaticMirror('cca-f');
   fs.writeFileSync(terraformPath, JSON.stringify(terraform, null, 2));
   const examPath = path.join(root, 'data/exams.toml');
   const exams = fs.readFileSync(examPath, 'utf8');

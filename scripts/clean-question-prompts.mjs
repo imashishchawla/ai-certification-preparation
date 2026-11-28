@@ -13,11 +13,11 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { syncStaticMirror } from './lib/write-question-bank.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const questionsFilePath = path.join(rootDir, 'data/questions/cca-f/questions.json');
-const staticFilePath = path.join(rootDir, 'static/data/questions/cca-f/questions.json');
 
 const isWrite = process.argv.includes('--write');
 const isJson = process.argv.includes('--json');
@@ -174,10 +174,8 @@ if (isWrite) {
   log(`Applying changes to ${questionsFilePath}...`);
   fs.writeFileSync(questionsFilePath, JSON.stringify(cleanedQuestions, null, 2));
 
-  if (fs.existsSync(staticFilePath)) {
-    log(`Applying changes to ${staticFilePath}...`);
-    fs.writeFileSync(staticFilePath, JSON.stringify(cleanedQuestions, null, 2));
-  }
+  log('Regenerating static mirror from the published subset...');
+  syncStaticMirror('cca-f');
 
   log('Successfully cleaned and saved all 385 question prompts.');
 } else {

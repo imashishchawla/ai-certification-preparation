@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { syncStaticMirror } from './lib/write-question-bank.mjs';
 
 // Editorial mapping of a previously imported source set to the July 2026
 // CCAR-F task statements.
@@ -34,7 +35,6 @@ const domains = {
 
 const root = path.resolve(import.meta.dirname, '..');
 const source = path.join(root, 'data/questions/cca-f/questions.json');
-const staticCopy = path.join(root, 'static/data/questions/cca-f/questions.json');
 const questions = JSON.parse(fs.readFileSync(source, 'utf8'));
 let mapped = 0;
 for (const question of questions) {
@@ -53,5 +53,5 @@ if (!process.argv.includes('--write')) {
   process.exit(0);
 }
 fs.writeFileSync(source, `${JSON.stringify(questions, null, 2)}\n`);
-fs.writeFileSync(staticCopy, `${JSON.stringify(questions.filter(q => q.status === 'ready' || q.status === 'released'), null, 2)}\n`);
+syncStaticMirror('cca-f');
 console.log(`Mapped ${mapped} questions to CCAR-F tasks.`);

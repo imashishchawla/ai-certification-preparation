@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { syncStaticMirror } from '../../scripts/lib/write-question-bank.mjs';
 import { checkExamRelevance } from './relevance-filter.mjs';
 import { isQuestionDuplicate, computeTokenSet, calculateSimilarity } from './deduplicate.mjs';
 
@@ -404,7 +405,6 @@ export function extractAndMergeAllMaterials(rootDir, examId = 'cca-f') {
   const rawPracticeDir = path.join(rootDir, `.data/exams/${examId}/raw/practice-questions`);
   const rawMockDir = path.join(rootDir, `.data/exams/${examId}/raw/mock-exams-questions`);
   const dbPath = path.join(rootDir, `data/questions/${examId}/questions.json`);
-  const staticPath = path.join(rootDir, `static/data/questions/${examId}/questions.json`);
   const examsTomlPath = path.join(rootDir, 'data/exams.toml');
   const wranglerPath = path.join(rootDir, 'cloudflare/cert-prep-curator-worker/wrangler.toml');
 
@@ -493,9 +493,7 @@ export function extractAndMergeAllMaterials(rootDir, examId = 'cca-f') {
   // Save to database
   const formatted = JSON.stringify(pool, null, 2);
   fs.writeFileSync(dbPath, formatted);
-  if (fs.existsSync(path.dirname(staticPath))) {
-    fs.writeFileSync(staticPath, formatted);
-  }
+  syncStaticMirror(examId);
 
   // Update exams.toml question count
   if (fs.existsSync(examsTomlPath)) {

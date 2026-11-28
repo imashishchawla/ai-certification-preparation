@@ -9,6 +9,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { syncStaticMirror } from './lib/write-question-bank.mjs';
 
 const newQuestions = [
   {
@@ -103,14 +104,13 @@ const newQuestions = [
 
 const rootDir = process.cwd();
 const qFilePath = path.join(rootDir, 'data/questions/cca-f/questions.json');
-const staticQFilePath = path.join(rootDir, 'static/data/questions/cca-f/questions.json');
 
 const existing = JSON.parse(fs.readFileSync(qFilePath, 'utf8'));
 const filtered = existing.filter(q => !['cca-f-deficit-037', 'cca-f-deficit-038', 'cca-f-deficit-039', 'cca-f-deficit-040'].includes(q.id));
 const merged = [...filtered, ...newQuestions];
 
 fs.writeFileSync(qFilePath, JSON.stringify(merged, null, 2) + '\n', 'utf8');
-fs.writeFileSync(staticQFilePath, JSON.stringify(merged, null, 2) + '\n', 'utf8');
+syncStaticMirror('cca-f');
 
 console.log(`[add-model-questions] Added ${newQuestions.length} targeted questions.`);
 console.log(`[add-model-questions] Total questions now: ${merged.length}`);

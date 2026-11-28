@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import { syncStaticMirror } from '../../scripts/lib/write-question-bank.mjs';
 
 /**
  * Normalizes text for lexical & token comparison.
@@ -78,7 +79,6 @@ export function isDocumentDuplicate(content, slug, manifest = {}) {
  */
 export function deduplicateExistingDatabase(rootDir, examId = 'cca-f') {
   const dbPath = path.join(rootDir, `data/questions/${examId}/questions.json`);
-  const staticPath = path.join(rootDir, `static/data/questions/${examId}/questions.json`);
   const examsTomlPath = path.join(rootDir, 'data/exams.toml');
 
   if (!fs.existsSync(dbPath)) {
@@ -134,9 +134,7 @@ export function deduplicateExistingDatabase(rootDir, examId = 'cca-f') {
   if (duplicatesRemoved > 0) {
     const formatted = JSON.stringify(uniqueQuestions, null, 2);
     fs.writeFileSync(dbPath, formatted);
-    if (fs.existsSync(path.dirname(staticPath))) {
-      fs.writeFileSync(staticPath, formatted);
-    }
+    syncStaticMirror(examId);
     console.log(`[Dedup Engine] Removed ${duplicatesRemoved} duplicate(s). Saved ${afterCount} clean questions.`);
 
     // Update exams.toml question count

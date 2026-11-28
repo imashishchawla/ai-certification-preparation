@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * generate-exam-deficit-questions.mjs
+ * Legacy deficit generator (retired; see README.md).
  *
  * Generates 36 advanced, exam-grade scenario questions targeting the 18 specific
  * deficit objectives from the official Pearson VUE CCAR-F score report.
