@@ -44,6 +44,9 @@ jobs:
           echo "category=${CATEGORY}" >> $GITHUB_OUTPUT
           echo "[curate] Running for category: ${CATEGORY}"
 
+      - name: Validate question bank (pre-curation gate)
+        run: npm run validate && npm test
+
       # ── CCA-F (category-a) ──────────────────────────────────────────────────
       - name: Curate — cca-f
         if: ${{ steps.category.outputs.category == 'all' || steps.category.outputs.category == 'category-a' }}
@@ -68,7 +71,10 @@ jobs:
       - name: Check for curated data changes
         id: diff
         run: |
-          if [ -n "$(git status --porcelain data/ content/)" ]; then
+          # Regenerate the tracked static mirrors BEFORE diffing, so a mirror
+          # change is detected here and committed together with data/ content/.
+          node scripts/sync-static-copy.mjs --write && npm run check:drift
+          if [ -n "$(git status --porcelain data/ content/ static/data/questions/)" ]; then
             echo "changed=true" >> $GITHUB_OUTPUT
           else
             echo "changed=false" >> $GITHUB_OUTPUT
@@ -79,7 +85,7 @@ jobs:
         run: |
           git config user.name "cert-prep-curator[bot]"
           git config user.email "curator-bot@users.noreply.github.com"
-          git add data/ content/
+          git add data/ content/ static/data/questions/
           CATEGORY="${{ steps.category.outputs.category }}"
           git commit -m "chore(curator): automated curation run — category=${CATEGORY} [skip ci]"
           git push origin main

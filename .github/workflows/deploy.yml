@@ -49,6 +49,9 @@ jobs:
           hugo-version: '0.166.0'
           extended: true
 
+      - name: Validate question bank and static drift
+        run: npm run validate && npm test && npm run check:drift
+
       - name: Build Hugo site
         # GA_MEASUREMENT_ID and CF_ANALYTICS_TOKEN come from GitHub repo Variables (not Secrets).
         # The Cloudflare variable may be a bare token or a dashboard-provided beacon snippet.
