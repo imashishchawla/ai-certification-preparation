@@ -25,7 +25,7 @@ A focused collection of **153 curated exam questions** for last-minute review. C
 <div id="paginationContainer" aria-label="Question pages"></div>
 
 <p class="muted" style="margin-top: 2.5rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.85rem;">
-  Looking for the full bank? <a href="/ai-certification-preparation/exams/cca-f/sample-questions/">Browse all 1,133 published practice questions</a> across all domains and difficulty levels.
+  Looking for the full bank? <a href="/ai-certification-preparation/exams/cca-f/sample-questions/">Browse all {{< published-question-count exam="cca-f" >}} published practice questions</a> across all domains and difficulty levels.
 </p>
 
 <script src="/ai-certification-preparation/js/question-reveal.js"></script>

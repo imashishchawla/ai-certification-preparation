@@ -1,0 +1,6 @@
+{{- $examID := .Get "exam" | default "cca-f" -}}
+{{- $exam := index (where hugo.Data.exams.exams "id" $examID) 0 -}}
+{{- if not $exam -}}
+  {{- errorf "published-question-count shortcode: unknown exam %q" $examID -}}
+{{- end -}}
+{{- partial "published-question-count.html" $exam -}}

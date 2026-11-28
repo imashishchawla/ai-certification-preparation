@@ -2,7 +2,8 @@
 
 ![Access Tier](https://img.shields.io/badge/ACCESS-100%25%20FREE-FFB000?style=for-the-badge)
 ![Sync Pulse](https://img.shields.io/badge/SYNC%20PULSE-SUN%2012%3A00%20UTC-00E5FF?style=for-the-badge&logo=githubactions&logoColor=fff)
-![Question Bank](https://img.shields.io/badge/QUESTION%20DATABASE-1%2C135%20PUBLISHED-FF0055?style=for-the-badge)
+![Question Bank](https://img.shields.io/badge/QUESTION%20DATABASE-1%2C286%20PUBLISHED-FF0055?style=for-the-badge)
+<!-- published-count: cca-f=1286 (sync with data/exams.toml; run npm run check:drift) -->
 
 > Prepare for professional certifications in one place. Find focused study guides, practice questions, exam notes, and timed mock tests, organised into a clear learning path for each available certification.
 
@@ -21,7 +22,7 @@
 
 | Metric | 2026-W44 · 26 Oct–1 Nov | 2026-W45 · 2 Nov–8 Nov | This week |
 | --- | --- | --- | --- |
-| Questions | 1,322 | 1,322 | 0 |
+| Published questions | 1,286 | 1,286 | 0 |
 | Markdown documents | 119 | 119 | 0 |
 | Rendered Pages | 133 | 133 | 0 |
 | PDF & Other documents | 8 | 8 | 0 |
@@ -32,6 +33,7 @@ Site size: 24.68 MiB (0.00 MiB); includes 9.42 MiB of downloadable files (8 PDF,
 **New sources:** None.  
 **Status:** verified · Measured 2026-11-09T11:03:56.178Z · Source e4782e09e4cb6cfc2b074cd05f1e94a5b857a25e · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/42605925000.
 <!-- WEEKLY-METRICS:END -->
+> The weekly-report generator rewrites this block from `data/weekly-ledger.json`; keep the published-question row synced to the marker above.
 
 ---
 
@@ -65,7 +67,7 @@ Complete 30-lesson structured curriculum, deep architectural breakdowns, 21 Gold
 
 #### **Claude Certified Architect — Foundations (CCAR-F; legacy code CCA-F)**
 
-- **1,149 Interactive Practice Questions:** Coverage across all 5 official exam domains:
+- **1,286 Interactive Practice Questions:** Coverage across all 5 official exam domains:
   - **D1 Agentic Architecture &amp; Orchestration (27%)**
   - **D2 Tool Design &amp; MCP (18%)**
   - **D3 Claude Code Config &amp; Workflows (20%)**

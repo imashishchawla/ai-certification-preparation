@@ -5,7 +5,7 @@ layout: "single"
 ---
 
 <p class="lead" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--fg);">
-  Comprehensive study guide and practice exam library for the Anthropic <strong>Claude Certified Architect — Foundations (CCAR-F)</strong> certification (formerly CCA-F). Master agentic architecture, tool design, Model Context Protocol (MCP), Claude Code workflows, and prompt engineering with 1,320+ realistic practice questions.
+  Comprehensive study guide and practice exam library for the Anthropic <strong>Claude Certified Architect — Foundations (CCAR-F)</strong> certification (formerly CCA-F). Master agentic architecture, tool design, Model Context Protocol (MCP), Claude Code workflows, and prompt engineering with {{< published-question-count exam="cca-f" >}} realistic practice questions.
 </p>
 
 ## Exam Specifications
@@ -108,9 +108,9 @@ layout: "single"
 
 <div class="card-grid">
   <a href="/ai-certification-preparation/exams/cca-f/sample-questions/" class="card" style="border-left: 6px solid var(--accent);">
-    <span class="tag">PRACTICE (1,149 Qs)</span>
+    <span class="tag">PRACTICE ({{< published-question-count exam="cca-f" >}} Qs)</span>
     <h3>Sample Questions (Domain Categorized)</h3>
-    <p>Browse 1,149 practice questions across five domains. Filter by topic and difficulty, then reveal answer explanations.</p>
+    <p>Browse {{< published-question-count exam="cca-f" >}} practice questions across five domains. Filter by topic and difficulty, then reveal answer explanations.</p>
   </a>
 
   <a href="/ai-certification-preparation/exams/cca-f/mock-test/" class="card" style="border-left: 6px solid var(--focus-ring);">
