@@ -927,38 +927,6 @@
     "scenario": "An enterprise multi-agent deployment provides Claude with 18 distinct database and API tools. During complex queries, engineers observe Claude selecting incorrect search tools despite having unambiguous tool names."
   },
   {
-    "id": "cca-f-prep-029",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D2 Tool Design & MCP Integration",
-    "difficulty": "basic",
-    "prompt": "You are developing a Model Context Protocol (MCP) tool called process_customer_refund. The tool validates refund requests against corporate compliance policies. A customer support agent invokes the tool with a refund amount of $1,200 for a digital download, which strictly exceeds the company's non-negotiable policy limit of $250.\nWhen constructing the structured error response payload to return to Claude, what value should be assigned to the isRetryable metadata field?",
-    "options": [
-      {
-        "id": "A",
-        "text": "false, because the failure is a deterministic policy violation that will not succeed on re-invocation with the same parameters."
-      },
-      {
-        "id": "B",
-        "text": "true, to encourage the agent to repeatedly retry the tool call until an override flag is detected."
-      },
-      {
-        "id": "C",
-        "text": "null, which causes the MCP client SDK to fall back to default exponential backoff retry behavior."
-      },
-      {
-        "id": "D",
-        "text": "The field should be completely omitted because isRetryable is valid only for transport-level HTTP socket errors."
-      }
-    ],
-    "correct": "A",
-    "explanation": "The correct approach is: **false, because the failure is a deterministic policy violation that will not succeed on re-invocation with the same parameters.** This aligns with best practices for _Tool Design & MCP Integration_, ensuring robust execution, predictable tool control, and proper context boundaries.\n\n* **The Exam Trap:**\n  * Failing to distinguish between transient failures (which should be retried) and permanent domain/policy rejections (which must *never* be retried).\n  * Setting `isRetryable: true` or omitting the flag causes Claude to waste turns retrying the exact same forbidden operation.\n\n* **Why Option A Succeeds:**\n  * **Signaling Deterministic Rejection:** Business policy violations are permanent. Setting `isRetryable: false` tells the agent that the parameters are fundamentally rejected, forcing Claude to explain the policy limit to the user or escalate.\n\n* **Distractor Breakdown:**\n  * **Option A (_false, deterministic policy violation_):** **Correct.** Prevents wasteful retry loops on permanent rejections.\n  * **Option B (_true, encourage repeated retries_):** *Trap.* Causes infinite loops or wasted budget on hopeless retries.\n  * **Option C (_null fallback_):** *Trap.* Unhandled nulls lead to ambiguous client retry behavior.\n  * **Option D (_Omit field, only for transport errors_):** *Trap.* False; structured MCP error metadata is standard for domain failures.\n\nRefs: [MCP documentation](https://modelcontextprotocol.io/docs)",
-    "mockEligible": true
-  },
-  {
     "id": "cca-f-prep-030",
     "exam": "cca-f",
     "status": "ready",
@@ -1070,38 +1038,6 @@
     ],
     "correct": "D",
     "explanation": "The correct approach is: **Near-identical, ambiguous descriptions provide insufficient semantic differentiation, causing Claude to misroute calls unpredictably.** This aligns with best practices for _Tool Design & MCP Integration_, ensuring robust execution, predictable tool control, and proper context boundaries.\n\n* **The Exam Trap:**\n  * Developers often assume the LLM will inspect internal code or deduce functionality from tool names alone.\n  * When tool descriptions are vague and overlapping, Claude cannot build a distinct routing boundary.\n\n* **Why Option D Succeeds:**\n  * **Tool Description Differentiation:** Claude relies on descriptions to determine which tool fits user intent. To fix this, descriptions must explicitly state: (1) what the tool does differently, (2) its expected input format, and (3) when to choose it over alternatives.\n\n* **Distractor Breakdown:**\n  * **Option A (_Tools merge into composite tool_):** *Trap.* Fictitious behavior; tools remain separate in the schema.\n  * **Option B (_HTTP 400 namespace collision_):** *Trap.* The tool names are distinct, so the API schema is valid.\n  * **Option C (_MCP server executes both in parallel_):** *Trap.* The MCP server only executes the tool Claude selects.\n  * **Option D (_Ambiguous descriptions provide insufficient differentiation_):** **Correct.** Primary cause of tool selection entropy.\n\nRefs: [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)",
-    "mockEligible": true
-  },
-  {
-    "id": "cca-f-prep-033",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D2 Tool Design & MCP Integration",
-    "difficulty": "intermediate",
-    "prompt": "An MCP tool returns `{\"isError\": false, \"content\": []}` when a customer lookup finds no matching records. A different call returns `{\"isError\": true, \"errorCategory\": \"permission\"}` when the agent lacks database access. Why is this distinction important?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Empty results are a successful query; permission errors need different recovery"
-      },
-      {
-        "id": "B",
-        "text": "The `isError` flag is optional and both responses need the same handling"
-      },
-      {
-        "id": "C",
-        "text": "Both should return `isError: true` for consistent unified error handling across all tool responses"
-      },
-      {
-        "id": "D",
-        "text": "Empty results and permission errors should be treated identically as no-data"
-      }
-    ],
-    "correct": "A",
-    "explanation": "This distinction is critical for agent recovery logic. `isError: false` + empty content = the query ran successfully, no records exist — do not retry. `isError: true` + permission error = the agent doesn't have access — retry won't help, escalation or credential rotation is needed. Treating them identically causes agents to retry successful queries or give up on fixable access errors.\nRefs: [MCP documentation](https://modelcontextprotocol.io/docs)",
     "mockEligible": true
   },
   {
@@ -1233,38 +1169,6 @@
     "mockEligible": true
   },
   {
-    "id": "cca-f-prep-038",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D2 Tool Design & MCP Integration",
-    "difficulty": "advanced",
-    "prompt": "An MCP tool connects to a customer database and returns `{\"isError\": true, \"errorCategory\": \"transient\", \"isRetryable\": true, \"message\": \"Connection timeout after 30s\"}`. The agent is a subagent in a coordinator-subagent system. What should happen next?",
-    "options": [
-      {
-        "id": "A",
-        "text": "The subagent should immediately propagate the error to the coordinator"
-      },
-      {
-        "id": "B",
-        "text": "The subagent should attempt local retry logic for the transient error; propagate to coordinator only if retries are exhausted, including partial results and what was attempted"
-      },
-      {
-        "id": "C",
-        "text": "The subagent should return empty results and continue"
-      },
-      {
-        "id": "D",
-        "text": "The coordinator should restart the entire pipeline from scratch"
-      }
-    ],
-    "correct": "B",
-    "explanation": "Transient errors (`isRetryable: true`) should be handled locally by the subagent first — retry with appropriate back-off. Only when local recovery fails should the error propagate to the coordinator, along with: (1) what data was retrieved before the failure, (2) the specific error details, (3) what was attempted, (4) whether further retries are advisable. This preserves partial work and enables informed coordinator decisions.\nRefs: [MCP documentation](https://modelcontextprotocol.io/docs)",
-    "mockEligible": true
-  },
-  {
     "id": "cca-f-prep-039",
     "exam": "cca-f",
     "status": "ready",
@@ -1392,39 +1296,6 @@
     "explanation": "One-line generic descriptions like \"Gets customer information\" are the most common cause of tool misrouting. Each description should include: (1) exactly what it fetches, (2) the required input format (e.g., \"Takes a `customer_id` string — use this when you have a customer ID, not an order ID\"), (3) what it returns, and (4) when NOT to use it. Detailed descriptions are the primary routing mechanism Claude has available.\nRefs: [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)",
     "mockEligible": true,
     "title": "Scenario: Customer Support Resolution Agent"
-  },
-  {
-    "id": "cca-f-prep-043",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D2 Tool Design & MCP Integration",
-    "difficulty": "exam",
-    "prompt": "Your extraction system calls an `extract_fields` MCP tool on a 500-document batch. For 12% of documents, the tool returns `{\"isError\": true, \"errorCategory\": \"validation\", \"isRetryable\": false, \"message\": \"Document format not supported: .pages\"}`. How should the system handle these?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Retry each failed document three times before skipping"
-      },
-      {
-        "id": "B",
-        "text": "Skip all failed documents without logging"
-      },
-      {
-        "id": "C",
-        "text": "Since `isRetryable: false` and the error is a validation/format issue, log the specific files with their error details, continue processing the remaining documents, and report the failure summary to the operator"
-      },
-      {
-        "id": "D",
-        "text": "Halt the entire batch and fix the format issue before restarting"
-      }
-    ],
-    "correct": "C",
-    "explanation": "`isRetryable: false` means retrying will not help — the format is unsupported and retrying the same document will always fail. The correct response is to: (1) skip these documents without retry, (2) log each failure with the document name and error details for operator review, (3) continue processing supported formats, (4) include a failure summary in the final report. Halting the entire batch is disproportionate when most documents are processable.\nRefs: [MCP documentation](https://modelcontextprotocol.io/docs)",
-    "mockEligible": true,
-    "title": "Scenario: Structured Data Extraction"
   },
   {
     "id": "cca-f-prep-044",
@@ -2467,38 +2338,6 @@
     ],
     "correct": "D",
     "explanation": "Few-shot examples are uniquely powerful for CI review because they demonstrate the style distinction between actionable feedback (\"Line 47: `user_input` is used in an SQL query without parameterization\") vs. vague false positives (\"This code might have security issues\"). Pairing positive examples (good reviews) with negative examples (common false positives in your codebase) calibrates Claude's judgment to your team's standards.\nRefs: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)",
-    "mockEligible": true
-  },
-  {
-    "id": "cca-f-prep-073",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "difficulty": "advanced",
-    "prompt": "A batch job uses the Message Batches API to process 10,000 support ticket classifications. The job starts at 11 PM and the results are needed by 9 AM. Should you use the Batches API? What is the key risk?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Yes — 10 hours is sufficient buffer. Key risk: the 24-hour window means results may not be ready within 10 hours"
-      },
-      {
-        "id": "B",
-        "text": "No — use synchronous API instead"
-      },
-      {
-        "id": "C",
-        "text": "Yes — the 24-hour window guarantees completion within 9 hours"
-      },
-      {
-        "id": "D",
-        "text": "No — Batches API is limited to 1,000 requests"
-      }
-    ],
-    "correct": "A",
-    "explanation": "The Message Batches API has a 24-hour *window* — not a 10-hour guarantee. While most batch jobs complete much faster than 24 hours, there is no SLA. If the 9 AM deadline is hard, there is a risk of results not being ready. For guaranteed timing, use the synchronous API. This is the core Batches API tradeoff the exam tests: cost savings vs. latency unpredictability.\nRefs: [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing)",
     "mockEligible": true
   },
   {
@@ -4188,38 +4027,6 @@
     "mockEligible": true
   },
   {
-    "id": "cca-f-prep-126",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "basic",
-    "prompt": "A developer creates a /migrate skill that requires a target-version argument. When teammates invoke /migrate without providing the argument, Claude simply runs the skill with an empty argument and produces incorrect output. What frontmatter option should be added to the SKILL.md?",
-    "options": [
-      {
-        "id": "A",
-        "text": "argument-hint: \"target-version (e.g., v2.0.0)\""
-      },
-      {
-        "id": "B",
-        "text": "validate-args: true"
-      },
-      {
-        "id": "C",
-        "text": "min-args: 1"
-      },
-      {
-        "id": "D",
-        "text": "required-args: [\"target-version\"] in the skill frontmatter to enforce the argument before invocation"
-      }
-    ],
-    "correct": "A",
-    "explanation": "The argument-hint frontmatter option prompts developers for required parameters when they invoke the skill without arguments. Claude Code will display the hint and request the argument before proceeding. This prevents silent invocation with empty inputs. required-args, validate-args, and min-args are not valid SKILL.md frontmatter options.\nRefs: [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills)",
-    "mockEligible": true
-  },
-  {
     "id": "cca-f-prep-127",
     "exam": "cca-f",
     "status": "ready",
@@ -4840,38 +4647,6 @@
     "mockEligible": true
   },
   {
-    "id": "cca-f-prep-146",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "basic",
-    "prompt": "A team member reports that Claude Code is not applying the project's CLAUDE.md rules — it seems to ignore certain conventions that should be loaded. What is the first diagnostic step?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Delete and re-create the CLAUDE.md file from scratch, as it may have been corrupted or malformed"
-      },
-      {
-        "id": "B",
-        "text": "Check the file permissions on CLAUDE.md to ensure Claude Code can read it"
-      },
-      {
-        "id": "C",
-        "text": "Run `/memory` to verify which memory files are actually loaded in the session"
-      },
-      {
-        "id": "D",
-        "text": "Add the rules to the system prompt in `docusaurus.config.ts` as a fallback"
-      }
-    ],
-    "correct": "C",
-    "explanation": "The `/memory` command displays all memory files currently loaded in the session, including which CLAUDE.md files are active and from which directories. This is the direct way to verify whether the expected CLAUDE.md is being found and loaded — before spending time debugging the file's contents. Common causes for missing CLAUDE.md: the file is in the wrong directory, the session was started from a different working directory, or there is a typo in the filename. Deleting and recreating (A) destroys content unnecessarily. File permissions (C) are rarely the issue on developer machines. Modifying project config files (D) is not how Claude Code memory works.\nRefs: [Claude Code memory and CLAUDE.md](https://docs.anthropic.com/en/docs/claude-code/memory) · [Claude Code slash commands](https://docs.anthropic.com/en/docs/claude-code/slash-commands)",
-    "mockEligible": true
-  },
-  {
     "id": "cca-f-prep-147",
     "exam": "cca-f",
     "status": "ready",
@@ -5419,38 +5194,6 @@
     "explanation": "CLAUDE.md content is loaded for every conversation, making it the right home for standards that should always apply (coding conventions, testing rules). Skills are invoked on-demand when Claude detects relevant trigger keywords or the developer uses a slash command, making them ideal for task-specific workflows like PR reviews, deployments, and migrations. This matches loading behavior to usage frequency. Glob rules (A) are path-based — they activate for files matching a pattern, not for tasks like \"I'm doing a deployment.\" Moving everything to Skills (C) would cause coding standards to be absent from regular coding sessions. The `@import` syntax (D) does not exist in CLAUDE.md — there is no such feature.\n_Why A is wrong:_ Glob patterns in .claude/rules/ activate based on the file path being edited — they are ideal for \"apply this when editing test files\" but cannot express \"apply this when the developer is performing a deployment.\" Task-based activation requires Skills.\n_Why B is wrong:_ Moving all guidance to Skills means coding standards and testing conventions would only be active when a developer explicitly invokes the relevant skill. During normal coding, Claude would have no standards to follow — the opposite of what is needed.\n_Why C is wrong:_ CLAUDE.md does not support an @import syntax. There is no mechanism to compose CLAUDE.md from separate files via imports.\nRefs: [Claude Code memory — CLAUDE.md](https://docs.anthropic.com/en/docs/claude-code/memory) · [Claude Code slash commands and skills](https://docs.anthropic.com/en/docs/claude-code/slash-commands)",
     "mockEligible": true,
     "title": "Scenario: You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution."
-  },
-  {
-    "id": "cca-f-prep-164",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-prep-170",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "basic",
-    "prompt": "Your team uses a /commit skill stored in .claude/skills/commit/SKILL.md. One developer wants to customize it for their personal workflow (different commit message format, additional checks) without affecting teammates. What should you recommend?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Set override: true in the personal skill's frontmatter for precedence"
-      },
-      {
-        "id": "B",
-        "text": "Create a personal version in ~/.claude/skills/ with a different name like /my-commit"
-      },
-      {
-        "id": "C",
-        "text": "Create a personal version at ~/.claude/skills/commit/SKILL.md with the same /commit name to override"
-      },
-      {
-        "id": "D",
-        "text": "Add username-based conditional logic to the project skill's frontmatter config"
-      }
-    ],
-    "correct": "B",
-    "explanation": "Project-scoped skills (in .claude/skills/) take precedence over user-scoped skills (~/.claude/skills/) when both have the same name. To make a personal skill accessible alongside the project skill, the developer must use a different name — such as /my-commit — in their personal ~/.claude/skills/ directory. Using the same /commit name in user scope (C) would be silently overridden by the project skill. The override: true key (A) and username-based conditionals (D) are not valid SKILL.md frontmatter options.\nRefs: [Claude Code slash commands and skills](https://docs.anthropic.com/en/docs/claude-code/slash-commands)",
-    "mockEligible": true
   },
   {
     "id": "cca-f-prep-165",
@@ -13206,38 +12949,6 @@
     "mockEligible": true
   },
   {
-    "id": "cca-f-cca-225",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-400",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "intermediate",
-    "prompt": "You want to verify which memory files and CLAUDE.md rules are being loaded in your current session. What command should you use?",
-    "options": [
-      {
-        "id": "A",
-        "text": "/status"
-      },
-      {
-        "id": "B",
-        "text": "/memory"
-      },
-      {
-        "id": "C",
-        "text": "/config"
-      },
-      {
-        "id": "D",
-        "text": "/permissions"
-      }
-    ],
-    "correct": "B",
-    "explanation": "The /memory command shows which memory files are currently loaded, helping diagnose issues where Claude Code behaves inconsistently across sessions. If expected rules aren't being applied, /memory reveals whether the relevant configuration files are actually being loaded. Checking with /memory is a direct read of what the session loaded rather than an inference from which rules it appears to be applying. The /permissions command manages the allow, ask and deny rules governing which tools may run, so it answers a question about tool access and reports nothing about which memory files reached the session. Current Claude Code documentation describes /memory as listing CLAUDE.md and memory file locations and managing auto memory, with /context showing which of those files actually loaded into the running session.",
-    "mockEligible": true
-  },
-  {
     "id": "cca-f-cca-226",
     "exam": "cca-f",
     "status": "ready",
@@ -13567,38 +13278,6 @@
     ],
     "correct": "A",
     "explanation": "Worked input and output pairs are the most effective way to communicate an expected transformation when a written description is being interpreted inconsistently, because they show the intended result rather than describing it. Lengthening the description is the move the scenario has already tried, and a longer wording carries the same ambiguity in more words. Recording the rule in CLAUDE.md changes when the instruction is loaded rather than how precisely it reads, and the instruction is already reaching the model. The interview pattern surfaces considerations nobody has anticipated in an unfamiliar domain, which is a different problem: here the required shape is already known and simply has to be stated without ambiguity.",
-    "mockEligible": true
-  },
-  {
-    "id": "cca-f-cca-241",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-400",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "intermediate",
-    "prompt": "Your team has a monorepo with a global CLAUDE.md at the root and project-specific CLAUDE.md files in each subdirectory. Claude Code is opened inside a subdirectory. Which instructions does Claude Code use?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Both, but the root file always wins wherever the two disagree, because a file nearer the project root is the more authoritative scope for the repository"
-      },
-      {
-        "id": "B",
-        "text": "Both: Claude Code merges CLAUDE.md files from the current directory up to the project root, with more specific files taking precedence"
-      },
-      {
-        "id": "C",
-        "text": "Only the root file, because CLAUDE.md files below the working directory load on demand rather than at launch and never enter this session"
-      },
-      {
-        "id": "D",
-        "text": "Only the subdirectory file, unless the root file is pulled in by an @ followed by its path"
-      }
-    ],
-    "correct": "B",
-    "explanation": "Claude Code reads CLAUDE.md files hierarchically from the current working directory upward to the project root, merging all relevant files. More specific (deeper) files take precedence over more general ones when instructions conflict. This allows global standards to coexist with project-specific overrides without duplication.",
     "mockEligible": true
   },
   {
@@ -15576,38 +15255,6 @@
     ],
     "correct": "B",
     "explanation": "Tool use with JSON schemas guarantees syntactically valid JSON (no missing brackets, proper types) but cannot prevent semantic errors (values in wrong fields, line items not summing to total, logically inconsistent data). You still need validation logic to catch semantic issues.",
-    "mockEligible": true
-  },
-  {
-    "id": "cca-f-cca-310",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-400",
-    "contentVersion": 1,
-    "domain": "D1 Agentic Architecture & Orchestration",
-    "difficulty": "intermediate",
-    "prompt": "You want to guarantee that Claude calls a tool rather than returning conversational text. Which tool_choice setting should you use?",
-    "options": [
-      {
-        "id": "A",
-        "text": "tool_choice: 'auto'"
-      },
-      {
-        "id": "B",
-        "text": "tool_choice: {type: 'tool', name: 'specific_tool'}"
-      },
-      {
-        "id": "C",
-        "text": "tool_choice: 'any'"
-      },
-      {
-        "id": "D",
-        "text": "tool_choice: 'none'"
-      }
-    ],
-    "correct": "C",
-    "explanation": "tool_choice: 'any' forces the model to call at least one tool (but lets it choose which). This guarantees structured output when you have multiple valid extraction schemas. 'auto' (default) allows the model to return text instead. Forced selection naming a specific tool forces that one tool rather than letting the model choose. The 'none' setting does the opposite, preventing the model from calling any tool at all.",
     "mockEligible": true
   },
   {
@@ -22464,7 +22111,7 @@
     "reviewStatus": "approved",
     "sourceId": "claude-architect-guide-257",
     "contentVersion": 1,
-    "domain": "D4 Prompt Engineering & Structured Output",
+    "domain": "D1 Agentic Architecture & Orchestration",
     "difficulty": "intermediate",
     "prompt": "Scenario: Platform policy strictly prohibits the moderation system from auto-removing any post in the 'political speech' category without human approval. Currently this rule is enforced via the system prompt: 'Never auto-remove political speech without human approval.' Audit logs reveal that in 2% of cases the agent auto-removes political speech posts. What is the correct fix?",
     "options": [
@@ -22490,7 +22137,14 @@
     "mockEligible": true,
     "section": "1.5 agent-sdk-hooks",
     "topic": "pretooluse-enforcement",
-    "scenarioTag": "s10"
+    "scenarioTag": "s10",
+    "qualityReview": {
+      "code": "original-editorial",
+      "reason": "§5/Appendix A: PreToolUse hook interception is official task 1.5 on the PDF domain list, not D4; key and options are sound, so retagged.",
+      "guide": "plan/cca-f-exam-director-audit-2026-10-17.md",
+      "reviewedOn": "2026-11-28",
+      "reviewedBy": "p04-quarantine-agent"
+    }
   },
   {
     "id": "cca-f-guide-059",
@@ -24013,41 +23667,6 @@
     "mockEligible": true,
     "section": "2.3 tool-distribution-choice",
     "topic": "consolidation",
-    "scenarioTag": "s7"
-  },
-  {
-    "id": "cca-f-guide-105",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "claude-architect-guide-257",
-    "contentVersion": 1,
-    "domain": "D1 Agentic Architecture & Orchestration",
-    "difficulty": "intermediate",
-    "prompt": "Scenario: What is the recommended maximum number of tools per agent for reliable tool selection, and what happens when this limit is significantly exceeded?",
-    "options": [
-      {
-        "id": "A",
-        "text": "10-15 tools per agent. Exceeding it mainly slows response times; selection accuracy stays stable because the model still evaluates each tool independently."
-      },
-      {
-        "id": "B",
-        "text": "There is no practical limit. Tool selection scales linearly with the number of available tools."
-      },
-      {
-        "id": "C",
-        "text": "4-5 tools. Exceeding this significantly, say 18 or more, sharply degrades selection accuracy."
-      },
-      {
-        "id": "D",
-        "text": "1-2 tools. Any more than 2 tools requires a dedicated tool router agent."
-      }
-    ],
-    "correct": "C",
-    "explanation": "**Rationale:** Research and practice show that 4-5 tools per agent is optimal for reliable selection. At 18+ tools, the agent wastes turns choosing between similar options and frequently misroutes. Consolidation and role-based tool distribution are the standard remedies.\n- **A** (incorrect): 10-15 is well above the recommended range. The primary impact of too many tools is degraded selection accuracy, not slower response times.\n- **B** (correct): Research and practice show that 4-5 tools per agent is optimal for reliable selection. At 18+ tools, the agent wastes turns choosing between similar options and frequently misroutes. Consolidation and role-based tool distribution are the standard remedies.",
-    "mockEligible": true,
-    "section": "2.3 tool-distribution-choice",
-    "topic": "scoping-limit",
     "scenarioTag": "s7"
   },
   {
@@ -25921,41 +25540,6 @@
     "mockEligible": true,
     "section": "3.1 claude-md-hierarchy",
     "topic": "hook-matching",
-    "scenarioTag": "s9"
-  },
-  {
-    "id": "cca-f-guide-161",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "claude-architect-guide-257",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "intermediate",
-    "prompt": "Scenario: A developer's Claude Code applies the team's API conventions correctly in some sessions but not others, on the same project. They suspect the wrong memory files are loading in the failing sessions. What is the fastest way to confirm which CLAUDE.md and rules files a session has actually loaded?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Run /memory in the session to list the loaded memory files"
-      },
-      {
-        "id": "B",
-        "text": "Run /compact to reload the configuration hierarchy from disk"
-      },
-      {
-        "id": "C",
-        "text": "Delete ~/.claude/CLAUDE.md so only project-level configuration can load"
-      },
-      {
-        "id": "D",
-        "text": "Ask Claude in the session to repeat the team's API conventions back"
-      }
-    ],
-    "correct": "A",
-    "explanation": "**Rationale:** The guide's 3.1 skills include using the /memory command to verify which memory files are loaded and to diagnose inconsistent behaviour across sessions. /memory inspects the live hierarchy; compaction, deletion, or asking the model are indirect and unreliable.\n- **A** (correct): /memory is the diagnostic command for the configuration hierarchy: it shows which user-level, project-level, and directory-level memory files the current session has loaded, which directly confirms or rules out the suspected loading difference.\n- **B** (incorrect): /compact summarises the conversation to free context; it does not reload or report configuration files. CLAUDE.md content survives compaction, so this neither diagnoses nor fixes a loading difference.",
-    "mockEligible": true,
-    "section": "3.1 claude-md-hierarchy",
-    "topic": "memory-command",
     "scenarioTag": "s9"
   },
   {
@@ -29596,38 +29180,6 @@
     ],
     "correct": "C",
     "explanation": "When deterministic tool restriction is required, prompt text is insufficient because the model can still choose a forbidden tool; the `allowed-tools` frontmatter enforces the restriction at the harness level, scoped exactly to this skill. Stronger prose (option A) is still an instruction the model may ignore, which is the observed failure. Plan mode adds friction to every run and relies on the human catching the bad action rather than preventing it. A global PreToolUse hook is the right idea at the wrong scope — it would police every session's edits when the problem is confined to one skill, and `allowed-tools` is the purpose-built, skill-scoped mechanism.",
-    "mockEligible": true
-  },
-  {
-    "id": "cca-f-practice60-015",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "practice-exam-60",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "hard",
-    "prompt": "A shared `/scaffold-component` skill expects a component-name argument, but telemetry shows teammates invoke it with no argument or a malformed one about a third of the time, producing empty or misnamed scaffolds. What is the most effective way to reduce these malformed invocations?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Add an `argument-hint` field to the skill's SKILL.md frontmatter so the expected argument and format are shown at the invocation prompt"
-      },
-      {
-        "id": "B",
-        "text": "Document the correct usage in the project CLAUDE.md so it is always loaded into context"
-      },
-      {
-        "id": "C",
-        "text": "Rename the skill to `/scaffold-component-with-name` so the required input is implied by the name"
-      },
-      {
-        "id": "D",
-        "text": "Have the skill body instruct Claude to ask the user for the name whenever it is missing"
-      }
-    ],
-    "correct": "A",
-    "explanation": "`argument-hint` is the frontmatter field designed precisely to surface the expected argument and format at the moment of invocation, guiding the caller before a malformed run happens. Documenting usage in CLAUDE.md (option B) helps the model but does not present the hint to the human at invocation time, where the mistake occurs. Renaming (option C) is a cosmetic nudge that neither shows the format nor prevents empty calls. A body instruction to ask when missing (option D) is a runtime fallback that adds a round-trip and still does not communicate the expected format up front — the direct, purpose-built fix is `argument-hint`.",
     "mockEligible": true
   },
   {
@@ -33693,44 +33245,6 @@
     "roleContext": "Role: Platform Architect Designing Enterprise Tool Gateways"
   },
   {
-    "id": "cca-f-community-d3-001",
-    "exam": "cca-f",
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "prompt": "A team wants testing conventions to apply to all `*.test.ts` files throughout their codebase, which has tests scattered across many directories. What is the most maintainable approach?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Create a single rule file in `.claude/rules/` with `paths: [\"/*.test.ts\"]` frontmatter"
-      },
-      {
-        "id": "B",
-        "text": "Add a CLAUDE.md in every directory that contains test files"
-      },
-      {
-        "id": "C",
-        "text": "Add testing rules to the project-level CLAUDE.md"
-      },
-      {
-        "id": "D",
-        "text": "Create a `tests/` directory and put all tests there with a CLAUDE.md"
-      }
-    ],
-    "correct": "A",
-    "explanation": "Path-specific rules in `.claude/rules/` are superior to directory-level CLAUDE.md when conventions span multiple directories. A single rule file with glob patterns covers all matching files without duplication.",
-    "sourceId": "community-architecture-guide",
-    "sourceLocator": ".data/exams/cca-f/raw/study-guides/claude-architect-community-guide/domains/d3-claude-code-config.md#Q1",
-    "sourceHash": "sha256:cb0d655333d9f3a80cfe265936bcc6544deb6bd454a7600e21802d6cd940a555",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "mockEligible": true,
-    "contentVersion": 1,
-    "difficulty": "intermediate",
-    "section": "Claude Code Rules & Scope",
-    "topic": "rules-hierarchy",
-    "topicBrief": "Topic Brief: Scoping Repository Rules for Testing Patterns",
-    "roleContext": "Role: Senior Developer Configuring Repository Guidelines"
-  },
-  {
     "id": "cca-f-community-d3-003",
     "exam": "cca-f",
     "domain": "D3 Claude Code Configuration & Workflows",
@@ -34991,40 +34505,6 @@
     "explanation": "Multi-tool workflows with strict data dependencies must be sequenced across turns. By withholding dependent tools until prerequisite resources are created and returned in prior tool results, out-of-order execution is rendered impossible."
   },
   {
-    "id": "cca-f-deficit-026",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D2 Tool Design & MCP Integration",
-    "difficulty": "advanced",
-    "section": "Tool Choice & Sequencing",
-    "topic": "dependent-workflows",
-    "prompt": "Scenario: Structured Invoice Extraction Pipeline. Situation: A document processing pipeline must extract financial data and guarantees structured output. In 15% of cases, Claude outputs conversational acknowledgments ('Here is your invoice summary:') without invoking the required save_extracted_invoice tool, causing downstream parse failures. How should tool_choice be configured?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Remove the tool and parse markdown using regular expressions."
-      },
-      {
-        "id": "B",
-        "text": "Set tool_choice: 'auto' and write 'PLEASE USE THE TOOL' in the prompt."
-      },
-      {
-        "id": "C",
-        "text": "Configure tool_choice: { type: 'tool', name: 'save_extracted_invoice' } to enforce deterministic tool invocation and prevent conversational output."
-      },
-      {
-        "id": "D",
-        "text": "Set temperature to 0.9."
-      }
-    ],
-    "correct": "C",
-    "explanation": "Setting tool_choice to a specific tool definition forces the model to emit a tool call for that specific tool, completely eliminating conversational text and guaranteeing structured schema compliance."
-  },
-  {
     "id": "cca-f-deficit-027",
     "exam": "cca-f",
     "status": "ready",
@@ -35229,40 +34709,6 @@
     "explanation": "Goal-oriented instructions empower the subagent to leverage exploration tools dynamically, following code references and import graphs to locate issues rather than being restricted to an arbitrary file checklist."
   },
   {
-    "id": "cca-f-deficit-033",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "difficulty": "advanced",
-    "section": "CI/CD Invocations",
-    "topic": "non-interactive-flags",
-    "prompt": "Scenario: Nightly Automated Test Maintenance Pipeline. Situation: A CI/CD pipeline runs Claude Code headlessly to generate regression tests for newly merged code. On two occasions, the pipeline hung indefinitely waiting for terminal input, and on another occasion, it entered a runaway loop costing $400 in API credits. What CLI invocation flags prevent these failures?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Run Claude Code inside an interactive screen session and check it every morning."
-      },
-      {
-        "id": "B",
-        "text": "Invoke with non-interactive flags (e.g. -p/--print), set a hard cost ceiling (--cost-limit), and cap the maximum iterations (--max-turns) with timeout guards."
-      },
-      {
-        "id": "C",
-        "text": "Remove Claude Code from CI and require developers to write tests manually."
-      },
-      {
-        "id": "D",
-        "text": "Increase API rate limits to allow unlimited executions."
-      }
-    ],
-    "correct": "B",
-    "explanation": "Headless CI invocations must use non-interactive mode (-p) to prevent blocking on user stdin, combined with cost ceilings (--cost-limit), iteration bounds (--max-turns), and CI timeouts to stop runaway execution loops."
-  },
-  {
     "id": "cca-f-deficit-034",
     "exam": "cca-f",
     "status": "ready",
@@ -35431,40 +34877,6 @@
     ],
     "correct": "C",
     "explanation": "Claude Opus excels at high-order reasoning, strategic task decomposition, and resolving contradictory claims in high-stakes environments. Pairing an Opus coordinator with specialized Sonnet/Haiku extraction workers optimizes reasoning depth where it matters while bounding execution costs."
-  },
-  {
-    "id": "cca-f-deficit-039",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "section": "CI/CD Pipeline Architecture",
-    "topic": "claude-code-cli-automation",
-    "difficulty": "advanced",
-    "prompt": "Scenario: Pull Request Security Gate in GitLab CI. Situation: An engineering team integrates Claude Code CLI into their CI pipeline to audit merge requests. The CI runner must execute autonomously without hanging on human confirmation prompts, fail the pipeline if severe vulnerabilities exist, and export machine-readable metrics. Which CLI invocation command satisfies these requirements?",
-    "options": [
-      {
-        "id": "A",
-        "text": "cat diff.txt | claude --stdin-only --loop-indefinitely"
-      },
-      {
-        "id": "B",
-        "text": "claude interactive --verbose --auto-approve-all-scripts"
-      },
-      {
-        "id": "C",
-        "text": "claude review --format markdown | grep -i 'vulnerability'"
-      },
-      {
-        "id": "D",
-        "text": "claude -p 'Audit diff for OWASP vulnerabilities' --output-format json --json-schema /schemas/vuln.json --max-turns 5 --cost-limit 2.00"
-      }
-    ],
-    "correct": "D",
-    "explanation": "Automated CI/CD invocations require headless mode (-p/--print) to eliminate interactive blocking, structured output enforcement (--output-format json and --json-schema) for deterministic downstream parsing, and safety bounds (--max-turns and --cost-limit) to prevent runaway execution costs."
   },
   {
     "id": "cca-f-deficit-040",
@@ -35871,43 +35283,6 @@
     "explanation": "When a single prompt combines competing review concerns (security, style, business logic), the model experiences attention trade-offs and recall degradation. Partitioning the audit into dedicated, specialized review passes with focused prompts and few-shot examples restores high recall for critical safety and security defects."
   },
   {
-    "id": "cca-f-deficit-051",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "section": "Truncation Failure Recovery",
-    "topic": "splitting-large-outputs-vs-max-tokens",
-    "difficulty": "advanced",
-    "topicBrief": "Topic Brief: Structured Output Truncation & Chunk Splitting",
-    "roleContext": "Role: Senior Backend Engineer Handling High-Volume JSON APIs",
-    "scenario": "Your application requests an exhaustive security audit of a 5,000-line microservice, expecting a single structured JSON response containing findings across all modules. The API call frequently aborts with `stop_reason: \"max_tokens\"`, generating incomplete, invalid JSON that crashes downstream JSON parsers. The developer on call proposes increasing `max_tokens` from 4,096 to 16,384.",
-    "prompt": "What is the correct architectural solution to resolve this structured output truncation failure?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Increase `max_tokens` to the maximum supported model limit and retry indefinitely on JSON parse error."
-      },
-      {
-        "id": "B",
-        "text": "Instruct the model in the prompt to compress its output by removing all spaces, punctuation, and keys from the JSON."
-      },
-      {
-        "id": "C",
-        "text": "Decompose the large audit task into smaller scoped review API calls (e.g. per module, file, or functional slice) that output bounded JSON structures, and programmatically merge the resulting structured objects in client-side orchestration code."
-      },
-      {
-        "id": "D",
-        "text": "Switch from JSON output to freeform conversational English text so that syntax errors cannot occur."
-      }
-    ],
-    "correct": "C",
-    "explanation": "Simply increasing max_tokens increases latency, risk of mid-generation timeout, and cost without guaranteeing immunity from schema truncation. The robust architectural pattern is task splitting (fan-out): evaluate individual modules in parallel or chunked API calls with bounded JSON schemas, then merge the structured objects deterministically."
-  },
-  {
     "id": "cca-f-deficit-052",
     "exam": "cca-f",
     "status": "ready",
@@ -35982,80 +35357,6 @@
     "explanation": "When an agent turn must trigger a specific structured output or API action without conversational preamble, `tool_choice: {\"type\": \"tool\", \"name\": \"...\"}` enforces deterministic tool invocation. Furthermore, multi-tool workflows must be sequenced so that prerequisite data extraction happens before exposing the dependent mutation tool."
   },
   {
-    "id": "cca-f-deficit-054",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "section": "Human-in-the-Loop Routing",
-    "topic": "confidence-based-review-routing",
-    "difficulty": "advanced",
-    "topicBrief": "Topic Brief: Human Review Routing & Ambiguity Triage",
-    "roleContext": "Role: Lead AI Solutions Architect Designing Document Extraction Systems",
-    "scenario": "You are architecting an automated insurance claims processing engine handling 50,000 claims daily. Regulators require human oversight, but human review capacity is capped at 5,000 claims per day (10%). The current system randomly routes 10% of all extractions to human reviewers, resulting in human reviewers approving straightforward clean claims while erroneous ambiguous extractions slip into production untouched.",
-    "prompt": "Which routing architecture maximizes audit efficacy and catches the highest volume of errors within the 5,000-claim review budget?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Double the human review team size so 20% of claims can be randomly sampled."
-      },
-      {
-        "id": "B",
-        "text": "Design a dynamic routing policy that calculates an extraction confidence score based on field-level ambiguity, model log-probabilities or self-reported field confidence flags, document quality indicators (e.g. low OCR resolution), and high-dollar thresholds, routing only the highest-risk / lowest-confidence claims to human reviewers."
-      },
-      {
-        "id": "C",
-        "text": "Route the first 5,000 claims received each morning to humans, and automatically approve all claims received in the afternoon."
-      },
-      {
-        "id": "D",
-        "text": "Instruct Claude in the prompt to guarantee 100% extraction accuracy so human review can be completely abolished."
-      }
-    ],
-    "correct": "B",
-    "explanation": "Human-in-the-loop review capacity is a scarce resource. Instead of random sampling, optimal architecture routes based on risk signals: field-level ambiguity, schema validation flags, low extraction confidence, document anomalies, and high-value claim thresholds."
-  },
-  {
-    "id": "cca-f-deficit-055",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "section": "Schema Design Patterns",
-    "topic": "optional-fields-and-nullables-anti-hallucination",
-    "difficulty": "advanced",
-    "topicBrief": "Topic Brief: Extraction Schemas & Preventing Value Fabrication",
-    "roleContext": "Role: Data Architect Designing Clinical Information Extraction",
-    "scenario": "You are designing a JSON extraction schema to extract patient demographics from unstructured medical discharge notes. In your schema, fields such as `emergency_contact_phone` and `secondary_insurance_id` are defined as required string properties. In evaluation tests on 1,000 records where patients did not have secondary insurance, Claude fabricated plausible 10-digit phone numbers and alphanumeric policy IDs in 28% of cases.",
-    "prompt": "Why is the model fabricating these values, and how should the JSON schema be modified to eliminate this hallucination vector?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Change the prompt to say: 'Please try your best not to invent fake phone numbers'."
-      },
-      {
-        "id": "B",
-        "text": "Add a few-shot example showing a patient who has secondary insurance."
-      },
-      {
-        "id": "C",
-        "text": "When a schema marks non-universal fields as strictly required non-null types, the model is forced to choose between schema violation and value fabrication; modify the schema to make missing fields optional or define them as nullable (`{\"type\": [\"string\", \"null\"]}`), and provide explicit prompt instructions to emit `null` when data is absent."
-      },
-      {
-        "id": "D",
-        "text": "Convert the schema from JSON Schema to YAML."
-      }
-    ],
-    "correct": "C",
-    "explanation": "Rigid schemas that mandate required values for attributes that may not exist in the source document force the model to hallucinate or fabricate values to satisfy schema validation constraints. Supporting nullable types (`type: ['string', 'null']`), optional properties, and explicit enums (`'UNKNOWN'`, `'NOT_APPLICABLE'`) allows the model to faithfully report missing data."
-  },
-  {
     "id": "cca-f-deficit-056",
     "exam": "cca-f",
     "status": "ready",
@@ -36093,80 +35394,6 @@
     "explanation": "Rigid procedural instructions make agents brittle to unexpected environmental errors. Goal-oriented delegation establishes the objective, constraints, and success criteria, empowering the subagent to dynamically pivot (e.g. switching from ICMP ping to TCP/DNS checks) while maintaining coordinator governance through structured milestone reporting."
   },
   {
-    "id": "cca-f-deficit-057",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "section": "CI/CD Pipeline Automation",
-    "topic": "claude-code-cli-flags-and-limits",
-    "difficulty": "advanced",
-    "topicBrief": "Topic Brief: Claude Code CLI Non-Interactive CI/CD Invocations",
-    "roleContext": "Role: Lead Platform Architect Managing CI/CD Infrastructure",
-    "scenario": "You are configuring a headless nightly documentation updater in GitLab CI using Claude Code CLI. In an initial test run without safeguards, a bug in an MCP server caused the agent to enter an infinite loop of failing tool retries, running for 6 hours and consuming $450 in API credits before the CI runner timed out.",
-    "prompt": "Which Claude Code CLI invocation parameters and flags must be configured to prevent runaway execution in automated headless pipelines?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Invoke `claude -p '<prompt>'` with explicit cost and iteration limits: `--max-turns <N>` (or SDK turn cap), `--max-cost <USD>`, and configure a hard CI job timeout in the runner definition."
-      },
-      {
-        "id": "B",
-        "text": "Run `claude` with `--dangerously-skip-permissions` and rely solely on the developer's honor not to write infinite loops."
-      },
-      {
-        "id": "C",
-        "text": "Set model temperature to 0.0 and assume deterministic models can never loop."
-      },
-      {
-        "id": "D",
-        "text": "Run the command in background mode with `nohup claude &` and disown the process."
-      }
-    ],
-    "correct": "A",
-    "explanation": "Automated CI/CD invocations of Claude Code must be strictly non-interactive (`-p`) and guarded by deterministic execution caps: `--max-turns` to limit agentic loop iterations, cost caps (`--max-cost`) to prevent budget exhaustion, and runner-level timeouts as a secondary fail-safe."
-  },
-  {
-    "id": "cca-f-deficit-058",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "section": "Explicit Prompt Boundaries",
-    "topic": "inclusion-and-exclusion-boundaries",
-    "difficulty": "advanced",
-    "topicBrief": "Topic Brief: Defining Explicit Inclusion & Exclusion Boundaries in Prompts",
-    "roleContext": "Role: Legal AI Architect Building Contract Analysis Agents",
-    "scenario": "You are developing a contract risk extraction prompt for an enterprise procurement team. The prompt instructs Claude: 'Identify all risks in the attached vendor contract.' During testing, Claude generates dozens of low-value, speculative findings regarding hypothetical macroeconomic inflation and force majeure asteroid strikes, drowning out actionable indemnity and confidentiality liabilities.",
-    "prompt": "How should the prompt criteria be designed to eliminate noise and focus extractions on high-reliability categories?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Instruct Claude to 'only extract important things' without defining what important means."
-      },
-      {
-        "id": "B",
-        "text": "Establish explicit inclusion criteria (e.g. uncapped indemnification, IP ownership transfer, confidentiality breaches exceeding standard terms) and strict exclusion boundaries (e.g. standard force majeure, general macroeconomic inflation, standard boilerplate governing law clauses), with negative few-shot examples illustrating non-reportable findings."
-      },
-      {
-        "id": "C",
-        "text": "Lower max_tokens to 100 so Claude only has room to type one sentence."
-      },
-      {
-        "id": "D",
-        "text": "Switch to Claude Opus without changing the prompt text."
-      }
-    ],
-    "correct": "B",
-    "explanation": "Open-ended extraction prompts ('extract all risks') cause high false-positive rates because LLMs will surface tangential or speculative findings to satisfy broad criteria. Defining explicit inclusion boundaries, explicit negative exclusions, and boundary few-shot examples anchors the model to actionable, high-precision findings."
-  },
-  {
     "id": "cca-f-deficit-059",
     "exam": "cca-f",
     "status": "ready",
@@ -36202,43 +35429,6 @@
     ],
     "correct": "A",
     "explanation": "In long multi-turn sessions (turn 40+), models suffer from context dilution and staleness as accumulated conversational turns compete for attention. Simply increasing context window size (Option B) only delays staleness. System prompt reminders (Option C) are weak because they compete with dozens of turns of conversational history. Re-pasting the entire codebase (Option D) is costly and inefficient. The winning architectural fix is a periodic re-grounding step that fetches fresh file state directly from live storage via tool reads."
-  },
-  {
-    "id": "cca-f-deficit-060",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "cca-f-exam-score-target",
-    "contentVersion": 1,
-    "mockEligible": true,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "section": "Schema Enforcement & Downstream Reliability",
-    "topic": "schema-validation-and-retry-loops",
-    "difficulty": "advanced",
-    "topicBrief": "Topic Brief: Downstream Parser Failures on Edge-Case Invoices",
-    "roleContext": "Role: Lead AI Architect Handling Document Processing Pipelines",
-    "scenario": "You have deployed an extraction agent using Claude to parse line items from scanned invoice PDFs into structured JSON for an automated downstream billing system. On standard digital invoices, the pipeline operates reliably. However, on invoices with non-standard table layouts, handwritten totals, and merged cells, the agent occasionally returns malformed JSON that crashes the downstream JSON parser.",
-    "prompt": "Which architectural solution provides the most reliable fix to guarantee downstream billing pipeline stability?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Enforce JSON schema validation at the output layer using tool use or strict schemas, coupled with an automated client-side validation check that programmatically triggers a correction retry loop before transmitting the payload to the billing system."
-      },
-      {
-        "id": "B",
-        "text": "Add a bold instruction to the system prompt: 'You are a billing extractor. You must ALWAYS return strictly valid JSON with no markdown formatting or natural language preamble'."
-      },
-      {
-        "id": "C",
-        "text": "Swap out Claude Sonnet for Claude Opus, as larger frontier models never emit syntactic JSON errors."
-      },
-      {
-        "id": "D",
-        "text": "Configure the downstream billing parser to ignore JSON syntax errors and infer missing commas and brackets using heuristic string replacement."
-      }
-    ],
-    "correct": "A",
-    "explanation": "Prompt instructions (Option B) work most of the time, but in production billing pipelines, occasional failures are unacceptable. Swapping in a larger model (Option C) does not guarantee syntax compliance under complex handwritten OCR layouts. The robust architectural pattern is schema enforcement at the output layer (tool use) combined with automated client-side schema validation and programmatic retry loops before downstream dispatch."
   },
   {
     "id": "cca-f-deficit-061",
@@ -38420,48 +37610,6 @@
     }
   },
   {
-    "id": "cca-f-curated-115",
-    "exam": "cca-f",
-    "examVersion": "v1.0",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "licensed-team-practice-2026-10",
-    "sourceLocator": "question-115",
-    "contentVersion": 1,
-    "domain": "D3 Claude Code Configuration & Workflows",
-    "section": "3.1 claude-md-hierarchy",
-    "difficulty": "intermediate",
-    "mockEligible": true,
-    "questionType": "single_choice",
-    "prompt": "You've documented API error handling conventions in a CLAUDE.md file at your project root, specifying that endpoint handlers should use a custom ApiError class. After several sessions, you notice Claude Code sometimes follows these conventions and sometimes uses generic try/catch blocks with string messages. The inconsistency appears random across different coding sessions. What's the most efficient first diagnostic step?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Add more detailed code examples to your CLAUDE.md showing the exact ApiError usage pattern for different endpoint types."
-      },
-      {
-        "id": "B",
-        "text": "Run /memory to check which memory files are loaded and verify your CLAUDE.md is included."
-      },
-      {
-        "id": "C",
-        "text": "Search for conflicting instructions in ~/.claude/CLAUDE.md or ~/.claude/rules/ that might override your project conventions."
-      },
-      {
-        "id": "D",
-        "text": "Create path-specific rules in claude/rules/handlers.md with YAML frontmatter scoping the error handling instructions to your API handler files."
-      }
-    ],
-    "correct": "B",
-    "explanation": "B. Run /memory to check which memory files are loaded and verify your CLAUDE.md is included. (Correct) The first and most efficient diagnostic step is to confirm whether the expected project-level context is actually being loaded. Since behavior is inconsistent across sessions, the most likely issue is not the rule content itself but context loading or memory inclusion. Checking /memory verifies whether CLAUDE.md and other relevant rules are being applied in the current session. A. Add more detailed code examples to your CLAUDE.md showing the exact ApiError usage pattern for different endpoint types. (Incorrect) This addresses rule clarity, but the issue is not necessarily lack of detail—it may be missing or conflicting context. C. Search for conflicting instructions in ~/.claude/CLAUDE.md or ~/.claude/rules/ that might override your project conventions. (Incorrect) This is a valid next step, but premature before confirming whether the project rules are even being loaded. D. Create path-specific rules in claude/rules/handlers.md with YAML frontmatter scoping the error handling instructions to your API handler files. (Incorrect) This is a structural fix, not a diagnostic step. You should first identify why the inconsistency is happening.",
-    "qualityReview": {
-      "code": "licensed-practice-curated",
-      "reason": "Extracted with OCR and embedded text comparison; key matched source explanation; mapped to CCAR-F v1.0 task. Practice item, not an official exam question.",
-      "guide": "CCAR-F Exam Guide v1.0, July 2026",
-      "reviewedOn": "2026-10-08"
-    }
-  },
-  {
     "id": "cca-f-curated-118",
     "exam": "cca-f",
     "examVersion": "v1.0",
@@ -38874,48 +38022,6 @@
     ],
     "correct": "A",
     "explanation": "A. Resume the analysis session with fork_session enabled, creating a separate branch for each testing strategy. (Correct) Forking the session is the most effective way to support parallel, independent exploration while preserving the full analysis context in-memory. Since the agent has already completed a heavy analysis phase (23 source files, request flows, error handling), that state should not be recomputed or exported—it should be reused directly. With fork_session, each branch inherits the same authoritative context and can independently explore end-to- end tests vs snapshot tests without interference, ordering bias, or redundant reprocessing. This makes it ideal for evaluating trade-offs under identical starting conditions. B. Export the analysis session's key findings to a file, then create two new sessions that reference this file. (Incorrect) This introduces unnecessary serialization and reconstruction overhead. It also risks losing subtle contextual relationships present in the live session state. C. Continue in the original session, developing end-to-end tests first, then snapshot tests sequentially. (Incorrect) Sequential execution prevents independent evaluation and introduces bias from the order of exploration. D. Start two fresh sessions, having each re-read the relevant source files before beginning. (Incorrect) This wastes computation by repeating the expensive 23-file analysis instead of reusing already established context.",
-    "qualityReview": {
-      "code": "licensed-practice-curated",
-      "reason": "Extracted with OCR and embedded text comparison; key matched source explanation; mapped to CCAR-F v1.0 task. Practice item, not an official exam question.",
-      "guide": "CCAR-F Exam Guide v1.0, July 2026",
-      "reviewedOn": "2026-10-08"
-    }
-  },
-  {
-    "id": "cca-f-curated-134",
-    "exam": "cca-f",
-    "examVersion": "v1.0",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "licensed-team-practice-2026-10",
-    "sourceLocator": "question-134",
-    "contentVersion": 1,
-    "domain": "D1 Agentic Architecture & Orchestration",
-    "section": "1.7 session-state-resumption",
-    "difficulty": "advanced",
-    "mockEligible": true,
-    "questionType": "single_choice",
-    "prompt": "An engineer used the agent yesterday to analyze a legacy authentication module, identifying two distinct refactoring approaches: extracting a microservice versus refactoring in-place. Today, they want to explore both approaches in depth-having the agent propose specific code changes for each-before deciding which to implement. What's the most effective way to structure this exploration?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Use fork_session to create two branches from yesterday's analysis, exploring one approach in each fork."
-      },
-      {
-        "id": "B",
-        "text": "Resume yesterday's session and explore both approaches sequentially within the same conversation thread."
-      },
-      {
-        "id": "C",
-        "text": "Resume yesterday's session to explore the first approach, then start a new session for the second, manually recreating the original context."
-      },
-      {
-        "id": "D",
-        "text": "Start two fresh sessions, manually providing a summary of yesterday's analysis findings to establish context."
-      }
-    ],
-    "correct": "B",
-    "explanation": "A. Use fork_session to create two branches from yesterday's analysis, exploring one approach in each fork. (Incorrect) Forking is best when you need parallel exploration of competing directions without shared context. In this case, both refactoring approaches are being evaluated from the same analytical baseline and are meant to be compared within a single continuous reasoning flow. Forking adds unnecessary fragmentation. B. Resume yesterday's session and explore both approaches sequentially within the same conversation thread. Correct) This preserves full historical context from the original analysis while allowing structured, step-by-step comparison of both refactoring strategies. Since both approaches depend on the same prior findings, keeping them in one session ensures consistency, reduces duplication, and makes trade-off evaluation easier. C. Resume yesterday's session to explore the first approach, then start a new session for the second, manually recreating the original context. (Incorrect) This introduces avoidable overhead and risks inconsistencies when manually reconstructing context. It also breaks continuity, making it harder to directly compare the two approaches under identical assumptions. D. Start two fresh sessions, manually providing a summary of yesterday's analysis findings to establish context. (Incorrect) This is the least efficient option. It relies entirely on manual summarization, which can omit important details and lead to context drift. It also duplicates effort and reduces reliability compared to continuing the original session.",
     "qualityReview": {
       "code": "licensed-practice-curated",
       "reason": "Extracted with OCR and embedded text comparison; key matched source explanation; mapped to CCAR-F v1.0 task. Practice item, not an official exam question.",
@@ -39478,8 +38584,8 @@
     "sourceId": "licensed-team-practice-2026-10",
     "sourceLocator": "question-163",
     "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
-    "section": "5.4 codebase-exploration",
+    "domain": "D2 Tool Design & MCP Integration",
+    "section": "2.4 mcp-server-integration",
     "difficulty": "intermediate",
     "mockEligible": true,
     "questionType": "single_choice",
@@ -39506,9 +38612,10 @@
     "explanation": "A. Incorrect Use the Bash tool with curl to call Jira’s REST API, including authentication headers and parsing JSON responses inline. This works, but it is brittle, requires manual authentication handling, and does not provide discoverable, reusable interfaces for the team. B. Incorrect Build a custom MCP server wrapping Jira’s API with tools designed specifically for this team’s code-review workflow. A custom server is appropriate only if existing solutions do not meet the need. The question asks for the most effective approach for standard Jira ticket access. C. Incorrect Export Jira tickets to Markdown files in the repository that the agent accesses using the Read tool. This creates synchronization overhead and loses live ticket updates, comments, and metadata. D. Correct Integrate an existing Jira MCP server that exposes tickets, comments, and metadata through discoverable tool interfaces. This is the best fit for the Agent SDK and MCP architecture. It provides structured, discoverable access to Jira data, avoids manual copy/paste, and enables the agent to retrieve ticket descriptions, acceptance criteria, comments, and metadata directly during code reviews. Final Answer: D",
     "qualityReview": {
       "code": "licensed-practice-curated",
-      "reason": "Extracted with OCR and embedded text comparison; key matched source explanation; mapped to CCAR-F v1.0 task. Practice item, not an official exam question.",
-      "guide": "CCAR-F Exam Guide v1.0, July 2026",
-      "reviewedOn": "2026-10-08"
+      "reason": "§5/Appendix A: choosing an existing Jira MCP server is official task 2.4 on the PDF domain list, not D5; section realigned from 5.4.",
+      "guide": "plan/cca-f-exam-director-audit-2026-10-17.md",
+      "reviewedOn": "2026-11-28",
+      "reviewedBy": "p04-quarantine-agent"
     }
   },
   {
@@ -39562,8 +38669,8 @@
     "sourceId": "licensed-team-practice-2026-10",
     "sourceLocator": "question-168",
     "contentVersion": 1,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "section": "4.6 multi-pass-review",
+    "domain": "D1 Agentic Architecture & Orchestration",
+    "section": "1.6 task-decomposition",
     "difficulty": "advanced",
     "mockEligible": true,
     "questionType": "single_choice",
@@ -39590,9 +38697,10 @@
     "explanation": "A. Incorrect Single comprehensive prompt—include all three instructions in one prompt and let the model handle all three aspects simultaneously. This is simpler, but it reduces structure and makes it harder to manage tool usage, intermediate results, and consistent output formatting across repeated reviews. B. Incorrect Orchestrator-workers—have a central LLM analyze each PR to dynamically determine which checks are needed, then delegate to specialized worker LLMs for each identified subtask. This pattern is useful when the required subtasks vary from one request to another. Here, the workflow is fixed and always includes the same three analyses. Correct Prompt chaining—break the review into sequential steps where each aspect (style, security, documentation) is analyzed separately, with outputs combined in a final synthesis step. Incorrect Routing—classify each PR by type (feature, bugfix, refactor) first, then route to different review prompts optimized for that category. Routing is useful when different request types require different workflows, but the question states that every PR follows the same three-step review process. Final Answer: C",
     "qualityReview": {
       "code": "licensed-practice-curated",
-      "reason": "Extracted with OCR and embedded text comparison; key matched source explanation; mapped to CCAR-F v1.0 task. Practice item, not an official exam question.",
-      "guide": "CCAR-F Exam Guide v1.0, July 2026",
-      "reviewedOn": "2026-10-08"
+      "reason": "§5/Appendix A: prompt chaining is official task 1.6 on the PDF domain list, not D4; section realigned from 4.6 and key left intact.",
+      "guide": "plan/cca-f-exam-director-audit-2026-10-17.md",
+      "reviewedOn": "2026-11-28",
+      "reviewedBy": "p04-quarantine-agent"
     }
   },
   {
@@ -39672,48 +38780,6 @@
     ],
     "correct": "D",
     "explanation": "A. Incorrect Spawn a sub-agent to explore physics independently, then manually synthesize its findings with the rendering knowledge accumulated in the main conversation. This helps with separation of concerns, but it does not address the fact that the main conversation is already suffering from context degradation. B. Incorrect Use /clear to reset context completely, then start fresh with physics exploration using file paths from the project's CLAUDE.md. Resetting without preserving the important rendering discoveries risks losing the specific VulkanPipeline and FrameGraph knowledge needed for accurate integration analysis. C. Incorrect Continue in the current context with more targeted prompts referencing the specific classes by name. The symptoms indicate that the current context is already becoming degraded. Adding more targeted prompts may not reliably restore the lost precision. D. Correct Summarize key rendering findings (including specific class names and architectural patterns), clear or reset the main context window (or delegate to a sub-agent seeded with that summary), then proceed with the physics integration exploration. This preserves the high-value, project-specific rendering knowledge while freeing context capacity for the new investigation. Seeding the next exploration with a concise architectural summary maintains accuracy across the subsystem transition. Final Answer: D",
-    "qualityReview": {
-      "code": "licensed-practice-curated",
-      "reason": "Extracted with OCR and embedded text comparison; key matched source explanation; mapped to CCAR-F v1.0 task. Practice item, not an official exam question.",
-      "guide": "CCAR-F Exam Guide v1.0, July 2026",
-      "reviewedOn": "2026-10-08"
-    }
-  },
-  {
-    "id": "cca-f-curated-172",
-    "exam": "cca-f",
-    "examVersion": "v1.0",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "licensed-team-practice-2026-10",
-    "sourceLocator": "question-172",
-    "contentVersion": 1,
-    "domain": "D1 Agentic Architecture & Orchestration",
-    "section": "1.7 session-state-resumption",
-    "difficulty": "advanced",
-    "mockEligible": true,
-    "questionType": "single_choice",
-    "prompt": "An engineer's exploration subagent spent 30 minutes analyzing a legacy payment system, reading 47 files and documenting data flows. The session was interrupted when the engineer's connection dropped. While away, a teammate merged a PR that renamed two utility functions. The engineer wants to continue the same exploration. What is the most effective approach to handle this situation?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Launch a fresh subagent and include the prior transcript in the initial prompt for context."
-      },
-      {
-        "id": "B",
-        "text": "Resume the subagent from its previous transcript without mentioning the changes—the architecture understanding remains valid."
-      },
-      {
-        "id": "C",
-        "text": "Launch a fresh subagent with a summary of prior findings."
-      },
-      {
-        "id": "D",
-        "text": "Resume the subagent from its previous transcript and inform it about the renamed functions."
-      }
-    ],
-    "correct": "D",
-    "explanation": "A. Incorrect Launch a fresh subagent and include the prior transcript in the initial prompt for context. Reinserting the entire transcript is inefficient and may consume a large amount of context with redundant details. B. Incorrect Resume the subagent from its previous transcript without mentioning the changes—the architecture understanding remains valid. The codebase changed while the engineer was away. Omitting the renamed functions risks inconsistent references and incorrect conclusions. C. Incorrect Launch a fresh subagent with a summary of prior findings. A summary can preserve high-level understanding, but it loses the detailed state accumulated during the 30- minute investigation across 47 files. D. Correct Resume the subagent from its previous transcript and inform it about the renamed functions. This preserves the rich investigation context already built by the subagent while updating it with the relevant code changes introduced by the merged PR. The architecture and data-flow analysis remain valuable, and the renamed utilities can be reconciled with the existing exploration. Final Answer: D",
     "qualityReview": {
       "code": "licensed-practice-curated",
       "reason": "Extracted with OCR and embedded text comparison; key matched source explanation; mapped to CCAR-F v1.0 task. Practice item, not an official exam question.",
@@ -40872,42 +39938,6 @@
     "topicBrief": "Topic: Auditing high-confidence errors",
     "roleContext": "Role: Claude Certified Architect & Agent Systems Engineer",
     "scenario": "Documents with extraction confidence below 85% go to review. A quarterly audit finds that 12% of high-confidence outputs also contain errors, often from comparison tables, appendices, and ambiguous phrasing. How can these errors be caught and improvement measured sustainably?"
-  },
-  {
-    "id": "cca-f-sdk-020",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "claude-code-agent-sdk-59",
-    "sourceLocator": "Assessment Question 20: Calibrating confidence",
-    "contentVersion": 1,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "difficulty": "exam",
-    "prompt": "An extraction pipeline reports confidence scores, and the team wants to automate high-confidence outputs while reviewing others. What validation is needed before deployment?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Run a one-week pilot reviewing a small fixed percentage of high-confidence outputs to estimate overall error rates."
-      },
-      {
-        "id": "B",
-        "text": "Average accuracy across document types and fields into one aggregate confidence estimate."
-      },
-      {
-        "id": "C",
-        "text": "Compare accuracy at different confidence thresholds against labeled validation data and calibrate the thresholds."
-      },
-      {
-        "id": "D",
-        "text": "Verify a high aggregate accuracy across document types and automate the remaining decisions."
-      }
-    ],
-    "correct": "C",
-    "explanation": "Confidence thresholds should be calibrated against observed correctness on labeled data. This photograph is especially blurred. The options are paraphrased; exact percentages in the distractors could not be confirmed.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Calibrating confidence",
-    "roleContext": "Role: Claude Certified Architect & Agent Systems Engineer",
-    "scenario": "An extraction pipeline reports confidence scores, and the team wants to automate high-confidence outputs while reviewing others. What validation is needed before deployment?"
   },
   {
     "id": "cca-f-sdk-021",
@@ -42602,42 +41632,6 @@
     "scenario": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK."
   },
   {
-    "id": "cca-f-set1-008",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set1",
-    "sourceLocator": "Practice Test 1 Question 8",
-    "contentVersion": 1,
-    "domain": "D1 Agentic Architecture & Orchestration",
-    "difficulty": "exam",
-    "prompt": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Your coordinator detects that one research subagent is making repeated incorrect tool calls. What is the most reliable way to enforce compliance at the architecture level?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Modify the subagent‘s system prompt to include stricter rules"
-      },
-      {
-        "id": "B",
-        "text": "Reduce the number of tools available to that subagent via allowedTools"
-      },
-      {
-        "id": "C",
-        "text": "Use a PostToolUse hook to validate tool calls before they execute"
-      },
-      {
-        "id": "D",
-        "text": "Add a validation step in the coordinator that rejects bad requests"
-      }
-    ],
-    "correct": "A",
-    "explanation": "The correct approach is: **Modify the subagent‘s system prompt to include stricter rules.** This aligns with best practices for _Agentic Architecture & Orchestration_, ensuring robust execution, predictable tool control, and proper context boundaries.\n\n* **The Exam Trap:**\n  * Distractor C mentions `PostToolUse`, but `PostToolUse` fires *after* execution has already occurred, meaning it cannot prevent incorrect tool invocations before they happen.\n  * Stripping tools (_Option B_) prevents the subagent from performing legitimate actions if those tools are required.\n\n* **Why Option A Succeeds:**\n  * **Behavioral Guidance:** Refining the subagent's system prompt with unambiguous negative constraints, schema rules, and tool usage criteria directly guides Claude's internal reasoning loop.\n\n* **Distractor Breakdown:**\n  * **Option A (_Stricter rules in system prompt_):** **Correct.** Directly corrects model behavior and tool selection criteria.\n  * **Option B (_Restrict allowedTools_):** *Trap.* Breaks subagent capability if the tool is actually required for the task.\n  * **Option C (_PostToolUse hook_):** *Trap.* Executes *after* the tool runs, failing to prevent invalid tool execution.\n  * **Option D (_Coordinator rejection step_):** *Trap.* Adds orchestrator latency instead of fixing the subagent's prompt.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 1 Question 8",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK."
-  },
-  {
     "id": "cca-f-set1-009",
     "exam": "cca-f",
     "status": "ready",
@@ -42962,42 +41956,6 @@
     "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK."
   },
   {
-    "id": "cca-f-set1-018",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set1",
-    "sourceLocator": "Practice Test 1 Question 18",
-    "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
-    "difficulty": "exam",
-    "prompt": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Engineers often want the agent to cross reference code changes with Jira tickets during reviews. The team wants the agent to access standard Jira data directly rather than via manual copy paste. What is the most effective approach?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Use Bash and curl directly against Jira‘s REST API."
-      },
-      {
-        "id": "B",
-        "text": "Integrate an existing Jira MCP server that exposes tickets, comments, and metadata as tools."
-      },
-      {
-        "id": "C",
-        "text": "Build a custom MCP server around Jira‘s API for this workflow."
-      },
-      {
-        "id": "D",
-        "text": "Export Jira tickets to markdown files in the repository."
-      }
-    ],
-    "correct": "B",
-    "explanation": "The correct approach is: **Integrate an existing Jira MCP server that exposes tickets, comments, and metadata as tools.** This aligns with best practices for _Context Management & Reliability_, ensuring robust execution, predictable tool control, and proper context boundaries.\n\n* **The Exam Trap:**\n  * Writing custom Bash curl scripts (_Option A_) or building custom MCP servers from scratch (_Option C_) reinvents the wheel and creates security and maintenance burdens.\n\n* **Why Option B Succeeds:**\n  * **Ecosystem Leverage:** Anthropic's Model Context Protocol (MCP) ecosystem features pre-built, production-tested connectors for major tools like Jira, GitHub, and Slack, providing turnkey schema validation and auth handling.\n\n* **Distractor Breakdown:**\n  * **Option A (_Bash and curl against REST API_):** *Trap.* Fragile, insecure, and exposes raw API tokens in shell logs.\n  * **Option B (_Pre-built Jira MCP server_):** **Correct.** Standard, secure, and ready to use without custom maintenance.\n  * **Option C (_Build custom MCP server_):** *Trap.* Unnecessary engineering overhead when standard servers already exist.\n  * **Option D (_Export tickets to markdown_):** *Trap.* Static, out-of-date data that lacks interactive querying capabilities.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 1 Question 18",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK."
-  },
-  {
     "id": "cca-f-set1-019",
     "exam": "cca-f",
     "status": "ready",
@@ -43142,42 +42100,6 @@
     "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK."
   },
   {
-    "id": "cca-f-set1-023",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set1",
-    "sourceLocator": "Practice Test 1 Question 23",
-    "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
-    "difficulty": "exam",
-    "prompt": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. When your codebase exploration agent uses the Glob tool to find files, what is the primary value of Glob over using Bash ‘find‘ command?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Glob is faster because it doesn‘t traverse directories"
-      },
-      {
-        "id": "B",
-        "text": "Glob can filter by file content, not just names"
-      },
-      {
-        "id": "C",
-        "text": "Glob works reliably across different operating systems with consistent pattern matching"
-      },
-      {
-        "id": "D",
-        "text": "Glob returns results sorted by modification time, making it easy to identify recently changed files"
-      }
-    ],
-    "correct": "D",
-    "explanation": "The correct approach is: **Glob returns results sorted by modification time, making it easy to identify recently changed files.** This aligns with best practices for _Context Management & Reliability_, ensuring robust execution, predictable tool control, and proper context boundaries.\n\n* **The Exam Trap:**\n  * Glob *does* traverse directories (disproving Option A) and does *not* inspect file contents (disproving Option B).\n\n* **Why Option D Succeeds:**\n  * **Modification Time Sorting:** In the Claude Agent SDK and Claude Code, Glob returns files ordered by modification time (`mtime`), giving agents immediate awareness of active, recently modified code files.\n\n* **Distractor Breakdown:**\n  * **Option A (_Doesn't traverse directories_):** *Trap.* False; glob patterns like `**/*.ts` traverse deep directory trees.\n  * **Option B (_Filters by file content_):** *Trap.* False; Glob matches file paths and names, not contents (Grep is for contents).\n  * **Option C (_OS consistency only_):** *Distractor.* While consistent, it is not the primary architectural differentiator.\n  * **Option D (_Sorted by modification time_):** **Correct.** Native mtime sorting provides valuable recency signals.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 1 Question 23",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK."
-  },
-  {
     "id": "cca-f-set1-024",
     "exam": "cca-f",
     "status": "ready",
@@ -43221,7 +42143,7 @@
     "sourceId": "udemy-cca-mock-dump-set1",
     "sourceLocator": "Practice Test 1 Question 25",
     "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
+    "domain": "D2 Tool Design & MCP Integration",
     "difficulty": "exam",
     "prompt": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Your agent encounters a large configuration file that the Bash ‘head‘ tool would normally read in pieces. Should the agent use Read tool instead?",
     "options": [
@@ -43247,7 +42169,14 @@
     "mockEligible": true,
     "topicBrief": "Topic: Practice Test 1 Question 25",
     "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK."
+    "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK.",
+    "qualityReview": {
+      "code": "original-editorial",
+      "reason": "§5/Appendix A: Read vs head built-in tool selection is official task 2.5 on the PDF domain list, not D5; key is sound.",
+      "guide": "plan/cca-f-exam-director-audit-2026-10-17.md",
+      "reviewedOn": "2026-11-28",
+      "reviewedBy": "p04-quarantine-agent"
+    }
   },
   {
     "id": "cca-f-set1-026",
@@ -43329,7 +42258,7 @@
     "sourceId": "udemy-cca-mock-dump-set1",
     "sourceLocator": "Practice Test 1 Question 28",
     "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
+    "domain": "D2 Tool Design & MCP Integration",
     "difficulty": "exam",
     "prompt": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Your agent is generating boilerplate code (a database migration script) and writes it to a file using the Write tool. After writing, what should the agent do?",
     "options": [
@@ -43355,43 +42284,14 @@
     "mockEligible": true,
     "topicBrief": "Topic: Practice Test 1 Question 28",
     "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK."
-  },
-  {
-    "id": "cca-f-set1-029",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set1",
-    "sourceLocator": "Practice Test 1 Question 29",
-    "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
-    "difficulty": "exam",
-    "prompt": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Your agent encounters an Edit tool failure: ‘old_string is not unique in the file‘. What‘s the best recovery strategy?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Ask the user to manually edit the file"
-      },
-      {
-        "id": "B",
-        "text": "Use Bash sed to make the change instead"
-      },
-      {
-        "id": "C",
-        "text": "Use Read to examine the file, then use Write with a complete file rewrite"
-      },
-      {
-        "id": "D",
-        "text": "Try Edit again with a larger substring that includes more context"
-      }
-    ],
-    "correct": "C",
-    "explanation": "The correct approach is: **Use Read to examine the file, then use Write with a complete file rewrite.** This aligns with best practices for _Context Management & Reliability_, ensuring robust execution, predictable tool control, and proper context boundaries.\n\n* **The Exam Trap:**\n  * Falling into repeated substring-matching retry loops (_Option D_) or resorting to fragile shell `sed` hacks (_Option B_).\n\n* **Why Option C Succeeds:**\n  * **Clean Rewrite Recovery:** When targeted substring replacement fails due to duplicate matches across repetitive code, reading the surrounding lines and performing a full file write avoids ambiguous matching errors cleanly.\n\n* **Distractor Breakdown:**\n  * **Option A (_Ask user to edit file manually_):** *Trap.* Punts a trivial editing task back to the human developer.\n  * **Option B (_Bash sed command_):** *Trap.* Prone to regex escaping errors and platform differences (GNU vs BSD sed).\n  * **Option C (_Read file, then perform complete rewrite_):** **Correct.** Robust recovery from duplicate string errors.\n  * **Option D (_Retry Edit with slightly larger string_):** *Trap.* Often fails repeatedly on repetitive files like configs or boilerplate.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 1 Question 29",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK."
+    "scenario": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK.",
+    "qualityReview": {
+      "code": "original-editorial",
+      "reason": "§5/Appendix A: Read-after-Write verification is built-in tool use under official task 2.5, not D5; key is sound.",
+      "guide": "plan/cca-f-exam-director-audit-2026-10-17.md",
+      "reviewedOn": "2026-11-28",
+      "reviewedBy": "p04-quarantine-agent"
+    }
   },
   {
     "id": "cca-f-set1-030",
@@ -45086,42 +43986,6 @@
     "scenario": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude."
   },
   {
-    "id": "cca-f-set2-017",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set2",
-    "sourceLocator": "Practice Test 2 Question 17",
-    "contentVersion": 1,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "difficulty": "exam",
-    "prompt": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. When designing a JSON schema for extracted data, what fields should always be included alongside the extracted data?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Extracted fields plus confidence_score, extraction_source, and extraction_timestamp for traceability"
-      },
-      {
-        "id": "B",
-        "text": "Full extraction logs for audit trails"
-      },
-      {
-        "id": "C",
-        "text": "Only the extracted fields needed by downstream systems"
-      },
-      {
-        "id": "D",
-        "text": "Extracted fields plus error_handling_metadata for debugging"
-      }
-    ],
-    "correct": "A",
-    "explanation": "Include metadata alongside extracted data. A complete extraction includes: the data itself, confidence scores (how certain the model is), extraction source (which document, which page), and timestamp. This metadata enables downstream systems to validate extractions (only accept products with confidence > 90%), debug issues (these extractions are from an old version), and maintain audit trails.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 2 Question 17",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude."
-  },
-  {
     "id": "cca-f-set2-018",
     "exam": "cca-f",
     "status": "ready",
@@ -45878,42 +44742,6 @@
     "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development."
   },
   {
-    "id": "cca-f-set2-039",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set2",
-    "sourceLocator": "Practice Test 2 Question 39",
-    "contentVersion": 1,
-    "domain": "D1 Agentic Architecture & Orchestration",
-    "difficulty": "exam",
-    "prompt": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. You want to restrict a subagent to use only specific tools: Grep, Glob, and Read. How do you configure this using AgentDefinition?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Create a skill with allowed-tools in the frontmatter"
-      },
-      {
-        "id": "B",
-        "text": "Use tool_choice to force only those tools"
-      },
-      {
-        "id": "C",
-        "text": "Add tool restrictions to CLAUDE.md for the subagent"
-      },
-      {
-        "id": "D",
-        "text": "Set allowedTools: [Grep, Glob, Read] in the AgentDefinition"
-      }
-    ],
-    "correct": "D",
-    "explanation": "AgentDefinition includes allowedTools configuration to restrict subagent access to specific tools. This scoped approach gives agents only role-relevant tools, improving focus and reducing errors. Subagents with restricted tool access are more reliable and predictable than agents with full tool access.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 2 Question 39",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development."
-  },
-  {
     "id": "cca-f-set2-040",
     "exam": "cca-f",
     "status": "ready",
@@ -45986,42 +44814,6 @@
     "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development."
   },
   {
-    "id": "cca-f-set2-042",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set2",
-    "sourceLocator": "Practice Test 2 Question 42",
-    "contentVersion": 1,
-    "domain": "D1 Agentic Architecture & Orchestration",
-    "difficulty": "exam",
-    "prompt": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. You are spawning a code analysis subagent using the Task tool. You want to limit it to reading files and searching patterns without modifying the codebase. What should you specify in the Task configuration?",
-    "options": [
-      {
-        "id": "A",
-        "text": "A CLAUDE.md file specifically for the subagent"
-      },
-      {
-        "id": "B",
-        "text": "allowedTools configuration restricting access to Grep, Glob, and Read only"
-      },
-      {
-        "id": "C",
-        "text": "A tool_choice configuration forbidding write operations"
-      },
-      {
-        "id": "D",
-        "text": "A restrictive system prompt instructing the subagent not to modify files"
-      }
-    ],
-    "correct": "B",
-    "explanation": "The Task tool spawns subagents with allowedTools configuration for scoped access. This is the proper way to restrict subagents to read-only operations. Hard restrictions via allowedTools are more reliable than soft instructions in prompts, and the Task tool is essential for creating isolated subagents in coordinator-subagent architectures.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 2 Question 42",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development."
-  },
-  {
     "id": "cca-f-set2-043",
     "exam": "cca-f",
     "status": "ready",
@@ -46029,7 +44821,7 @@
     "sourceId": "udemy-cca-mock-dump-set2",
     "sourceLocator": "Practice Test 2 Question 43",
     "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
+    "domain": "D1 Agentic Architecture & Orchestration",
     "difficulty": "exam",
     "prompt": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. A Claude Code session is running a complex refactor. Partway through, you need to pause and resume later. What should you use to continue the session?",
     "options": [
@@ -46055,7 +44847,14 @@
     "mockEligible": true,
     "topicBrief": "Topic: Practice Test 2 Question 43",
     "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development."
+    "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development.",
+    "qualityReview": {
+      "code": "original-editorial",
+      "reason": "§5/Appendix A: --resume session continuation is official task 1.7 on the PDF domain list, not D5; key is sound.",
+      "guide": "plan/cca-f-exam-director-audit-2026-10-17.md",
+      "reviewedOn": "2026-11-28",
+      "reviewedBy": "p04-quarantine-agent"
+    }
   },
   {
     "id": "cca-f-set2-044",
@@ -46162,42 +44961,6 @@
     "explanation": "Schema design should use required vs optional fields carefully and include an other field with a detail field for edge cases. This allows schemas to be strict for most cases while remaining flexible for unforeseen issues. Combining enum-based fields with optional catch-all fields balances predictability with resilience.",
     "mockEligible": true,
     "topicBrief": "Topic: Practice Test 2 Question 46",
-    "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development."
-  },
-  {
-    "id": "cca-f-set2-047",
-    "exam": "cca-f",
-    "status": "ready",
-    "reviewStatus": "approved",
-    "sourceId": "udemy-cca-mock-dump-set2",
-    "sourceLocator": "Practice Test 2 Question 47",
-    "contentVersion": 1,
-    "domain": "D4 Prompt Engineering & Structured Output",
-    "difficulty": "exam",
-    "prompt": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. You are processing thousands of code review requests in batch. The Message Batches API costs 50% less but has constraints. What is a key limitation to be aware of?",
-    "options": [
-      {
-        "id": "A",
-        "text": "Longer latency requiring 24-hour completion window"
-      },
-      {
-        "id": "B",
-        "text": "Requires pre-payment for all requests"
-      },
-      {
-        "id": "C",
-        "text": "No multi-turn tool calling; each request is independent"
-      },
-      {
-        "id": "D",
-        "text": "Cannot be used for code review tasks"
-      }
-    ],
-    "correct": "C",
-    "explanation": "The Message Batches API offers 50% cost savings for batch processing within a 24-hour window. The key limitation is no multi-turn tool calling; each request is independent. This makes it ideal for stateless tasks like code review and test generation, where you do not need back-and-forth interaction with the model.",
-    "mockEligible": true,
-    "topicBrief": "Topic: Practice Test 2 Question 47",
     "roleContext": "Role: Claude Certified Architect & Systems Engineer",
     "scenario": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development."
   },
@@ -46425,7 +45188,7 @@
     "sourceId": "udemy-cca-mock-dump-set2",
     "sourceLocator": "Practice Test 2 Question 54",
     "contentVersion": 1,
-    "domain": "D5 Context Management & Reliability",
+    "domain": "D3 Claude Code Configuration & Workflows",
     "difficulty": "exam",
     "prompt": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Your CI review comments are repeating issues that were already discussed in previous reviews. What is the best fix?",
     "options": [
@@ -46451,6 +45214,13 @@
     "mockEligible": true,
     "topicBrief": "Topic: Practice Test 2 Question 54",
     "roleContext": "Role: Claude Certified Architect & Systems Engineer",
-    "scenario": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline."
+    "scenario": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline.",
+    "qualityReview": {
+      "code": "original-editorial",
+      "reason": "§5/Appendix A: including prior review findings in CI context is official task 3.6 on the PDF domain list, not D5; key is sound.",
+      "guide": "plan/cca-f-exam-director-audit-2026-10-17.md",
+      "reviewedOn": "2026-11-28",
+      "reviewedBy": "p04-quarantine-agent"
+    }
   }
 ]
