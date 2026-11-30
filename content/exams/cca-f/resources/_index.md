@@ -1,6 +1,6 @@
 ---
 title: "Resources, Anti-Patterns & Flashcards"
-description: "Exam scenario breakdowns, common anti-patterns to avoid, term glossary, and external study resources."
+description: "Exam scenario breakdowns, common anti-patterns to avoid, term glossary, and flashcards."
 layout: "single"
 ---
 

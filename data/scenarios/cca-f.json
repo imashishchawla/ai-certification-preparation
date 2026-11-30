@@ -1,0 +1,248 @@
+{
+  "exam": "cca-f",
+  "version": 1,
+  "source": "static/assets/cca-f/pdfs/claude-architect-foundations-study-guide.pdf (July 2026 v1.0) §5",
+  "generatedAt": "2026-11-28",
+  "sources": {
+    "officialGuidePdf": "static/assets/cca-f/pdfs/claude-architect-foundations-study-guide.pdf",
+    "officialGuideSection": "5. Exam Scenarios",
+    "examDetailsSection": "3. Exam Details at a Glance (4 of 6 scenarios drawn per form; multiple-choice and multiple-response)",
+    "studyGuide": "content/exams/cca-f/study-guides/claudecertificationguide/scenarios.md",
+    "objectivesCatalog": "data/objectives/cca-f.json"
+  },
+  "domainCodes": {
+    "D1": "Agentic Architecture & Orchestration",
+    "D2": "Tool Design & MCP Integration",
+    "D3": "Claude Code Configuration & Workflows",
+    "D4": "Prompt Engineering & Structured Output",
+    "D5": "Context Management & Reliability"
+  },
+  "officialScenarios": [
+    {
+      "id": "off-1",
+      "number": 1,
+      "title": "Customer Support Resolution Agent",
+      "summary": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.",
+      "domains": ["D1", "D2", "D5"]
+    },
+    {
+      "id": "off-2",
+      "number": 2,
+      "title": "Code Generation with Claude Code",
+      "summary": "You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.",
+      "domains": ["D3", "D5"]
+    },
+    {
+      "id": "off-3",
+      "number": 3,
+      "title": "Multi-Agent Research System",
+      "summary": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.",
+      "domains": ["D1", "D2", "D5"]
+    },
+    {
+      "id": "off-4",
+      "number": 4,
+      "title": "Developer Productivity with Claude",
+      "summary": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.",
+      "domains": ["D2", "D3", "D1"]
+    },
+    {
+      "id": "off-5",
+      "number": 5,
+      "title": "Claude Code for Continuous Integration",
+      "summary": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.",
+      "domains": ["D3", "D4"]
+    },
+    {
+      "id": "off-6",
+      "number": 6,
+      "title": "Structured Data Extraction",
+      "summary": "You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.",
+      "domains": ["D4", "D5"]
+    }
+  ],
+  "legacyTagCrosswalk": {
+    "s1": {
+      "scenarioId": "off-1",
+      "confidence": "direct",
+      "evidence": "Title match: study-guide S1 Customer Support Resolution Agent; 22/35 prompts mention support and the rest use refund/escalation cases."
+    },
+    "s2": {
+      "scenarioId": "off-3",
+      "confidence": "direct",
+      "evidence": "SWAP: 16/30 prompts explicitly mention research and samples describe coordinator + web/document/synthesis subagents; this is PDF scenario 3, not 2."
+    },
+    "s3": {
+      "scenarioId": "off-2",
+      "confidence": "direct",
+      "evidence": "SWAP: 9/15 prompts mention Claude Code and samples concern CLAUDE.md/configuration; this is PDF scenario 2, not 3."
+    },
+    "s4": {
+      "scenarioId": "off-4",
+      "confidence": "high",
+      "evidence": "Content: developer-tool agents with built-in tools and MCP; study-guide S4 Developer Productivity Tools; PDF scenario 4. NOT off-5."
+    },
+    "s5": {
+      "scenarioId": "off-5",
+      "confidence": "high",
+      "evidence": "Content: 12/30 prompts mention pipeline and 9 mention CI/CD; study-guide S5 CI/CD Pipeline Integration; PDF scenario 5."
+    },
+    "s6": {
+      "scenarioId": "off-6",
+      "confidence": "high",
+      "evidence": "Content: 19/22 prompts mention extraction; study-guide S6 Structured Data Extraction Pipeline; PDF scenario 6."
+    },
+    "s7": {
+      "scenarioId": "unoff-s7",
+      "confidence": "direct",
+      "official": false,
+      "evidence": "Study-guide S7 Enterprise Data Platform with Federated Queries; no such scenario in official PDF §5."
+    },
+    "s8": {
+      "scenarioId": "unoff-s8",
+      "confidence": "direct",
+      "official": false,
+      "evidence": "Study-guide S8 Large-Scale Codebase Refactoring with Multi-Agent Claude Code; no such scenario in official PDF §5."
+    },
+    "s9": {
+      "scenarioId": "unoff-s9",
+      "confidence": "direct",
+      "official": false,
+      "evidence": "Study-guide S9 Technical Documentation Maintenance System; no such scenario in official PDF §5."
+    },
+    "s10": {
+      "scenarioId": "unoff-s10",
+      "confidence": "direct",
+      "official": false,
+      "evidence": "Study-guide S10 Content Moderation and Classification System; no such scenario in official PDF §5."
+    }
+  },
+  "freeTextTags": [
+    {
+      "tag": "Code Generation with Claude Code",
+      "records": 4,
+      "scenarioId": "off-2",
+      "confidence": "high",
+      "ids": ["cca-f-scenario-004", "cca-f-scenario-048", "cca-f-scenario-053", "cca-f-calibration-002"]
+    },
+    {
+      "tag": "Multi-agent Research System",
+      "records": 5,
+      "scenarioId": "off-3",
+      "confidence": "high",
+      "ids": ["cca-f-scenario-008", "cca-f-scenario-014", "cca-f-scenario-015", "cca-f-scenario-020", "cca-f-scenario-027"]
+    },
+    {
+      "tag": "Multi-file Code Review",
+      "records": 1,
+      "scenarioId": "unoff-code-review",
+      "confidence": "unofficial",
+      "official": false,
+      "note": "Not an official PDF §5 scenario; do not force-map to off-5 without content review.",
+      "ids": ["cca-f-scenario-012"]
+    },
+    {
+      "tag": "Claude Code for Continuous Integration",
+      "records": 5,
+      "scenarioId": "off-5",
+      "confidence": "high",
+      "ids": ["cca-f-scenario-033", "cca-f-scenario-036", "cca-f-scenario-040", "cca-f-scenario-042", "cca-f-calibration-005"]
+    },
+    {
+      "tag": "Customer Support Agent",
+      "records": 4,
+      "scenarioId": "off-1",
+      "confidence": "high",
+      "ids": ["cca-f-scenario-062", "cca-f-scenario-064", "cca-f-scenario-066", "cca-f-scenario-068"]
+    },
+    {
+      "tag": "Conversational AI Architecture Patterns",
+      "records": 4,
+      "scenarioId": "unoff-conversational-ai",
+      "confidence": "unofficial",
+      "official": false,
+      "note": "Not an official PDF §5 scenario; study guide has no matching context.",
+      "ids": ["cca-f-scenario-073", "cca-f-scenario-084", "cca-f-scenario-086", "cca-f-scenario-088"]
+    },
+    {
+      "tag": "Customer Support Resolution Agent",
+      "records": 1,
+      "scenarioId": "off-1",
+      "confidence": "high",
+      "ids": ["cca-f-calibration-001"]
+    },
+    {
+      "tag": "Multi-Agent Research System",
+      "records": 1,
+      "scenarioId": "off-3",
+      "confidence": "high",
+      "ids": ["cca-f-calibration-003"]
+    },
+    {
+      "tag": "Developer Productivity with Claude",
+      "records": 1,
+      "scenarioId": "off-4",
+      "confidence": "high",
+      "ids": ["cca-f-calibration-004"]
+    },
+    {
+      "tag": "Structured Data Extraction",
+      "records": 1,
+      "scenarioId": "off-6",
+      "confidence": "high",
+      "ids": ["cca-f-calibration-006"]
+    }
+  ],
+  "unofficialScenarios": [
+    {
+      "id": "unoff-s7",
+      "studyGuideId": "S7",
+      "title": "Enterprise Data Platform with Federated Queries",
+      "official": false
+    },
+    {
+      "id": "unoff-s8",
+      "studyGuideId": "S8",
+      "title": "Large-Scale Codebase Refactoring with Multi-Agent Claude Code",
+      "official": false
+    },
+    {
+      "id": "unoff-s9",
+      "studyGuideId": "S9",
+      "title": "Technical Documentation Maintenance System",
+      "official": false
+    },
+    {
+      "id": "unoff-s10",
+      "studyGuideId": "S10",
+      "title": "Content Moderation and Classification System",
+      "official": false
+    },
+    {
+      "id": "unoff-code-review",
+      "studyGuideId": null,
+      "title": "Multi-file Code Review",
+      "official": false
+    },
+    {
+      "id": "unoff-conversational-ai",
+      "studyGuideId": null,
+      "title": "Conversational AI Architecture Patterns",
+      "official": false
+    }
+  ],
+  "unofficialTags": [
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "Multi-file Code Review",
+    "Conversational AI Architecture Patterns"
+  ],
+  "verificationNotes": [
+    "Official titles and contexts transcribed verbatim from PDF §5; PDF §3 confirms 4 of 6 scenarios drawn per form and both item formats.",
+    "S2/S3 swap confirmed by published-bank prompt content: s2 = multi-agent research = off-3; s3 = Claude Code generation/configuration = off-2.",
+    "Study-guide S7-S10 appear in a 10-scenario practice bank but not in the official PDF §5 set; all four are marked unofficial here.",
+    "All 20 published scenarioTag values (10 sN + 10 free text; 271 records) are covered by this registry."
+  ]
+}

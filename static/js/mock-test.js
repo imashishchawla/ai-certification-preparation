@@ -7,7 +7,10 @@
   var pathPrefix = window.location.pathname.startsWith('/ai-certification-preparation') ? '/ai-certification-preparation' : '';
   var fetchUrl = pathPrefix + '/data/exams/' + encodeURIComponent(examId) + '/mock-pool.json';
 
-  var STORAGE_KEY = examId + '_mock_attempt_v2';
+  var STORAGE_KEY = examId + '_mock_attempt_v3';
+  var LEGACY_STORAGE_KEY = examId + '_mock_attempt_v2';
+  var SNAPSHOT_FIELDS = ['id', 'domain', 'difficulty', 'prompt', 'options', 'correct', 'explanation', 'questionType', 'responseCount', 'scenarioId', 'objective'];
+  var LEGACY_METADATA_FIELDS = ['domain', 'difficulty', 'questionType', 'responseCount', 'scenarioId', 'objective'];
   var TOTAL_TEST_QUESTIONS = Number(container.dataset.questionCount) || 60;
   var TEST_DURATION_MINUTES = Number(container.dataset.durationMinutes) || 120;
   var PASS_PERCENT = Number(container.dataset.practicePassPercent) || 70;
@@ -27,6 +30,7 @@
   var exitWarningDismissed = false;
   var activeResultFilter = 'all';
   var focusBeforeModal = null;
+  var attemptNotice = '';
 
   function isFullscreen() {
     return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
@@ -232,27 +236,87 @@
       container.innerHTML = '<p style="color: var(--wrong-fg); padding: 1rem; border: 2px solid var(--wrong-border);">Failed to load mock exam data (' + err.message + '). Check static path.</p>';
     });
 
+  function copySnapshotValue(value) {
+    return value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value;
+  }
+
+  function snapshotQuestion(question) {
+    var source = question || {};
+    var snapshot = {};
+    SNAPSHOT_FIELDS.forEach(function(field) {
+      if (!Object.prototype.hasOwnProperty.call(source, field)) return;
+      snapshot[field] = copySnapshotValue(source[field]);
+    });
+    return snapshot;
+  }
+
+  function coerceLegacyQuestion(question, liveQuestion) {
+    var snapshot = snapshotQuestion(question);
+    if (!liveQuestion) return snapshot;
+    // A v2 body predates these declared fields; fill only metadata from the live
+    // bank. Prompt, options, correct key and explanation stay frozen from v2.
+    LEGACY_METADATA_FIELDS.forEach(function(field) {
+      if (!Object.prototype.hasOwnProperty.call(snapshot, field) && Object.prototype.hasOwnProperty.call(liveQuestion, field)) {
+        snapshot[field] = copySnapshotValue(liveQuestion[field]);
+      }
+    });
+    return snapshot;
+  }
+
+  function showAttemptNotice(message) {
+    if (!message) return;
+    var notice = document.createElement('p');
+    notice.className = 'mock-attempt-notice';
+    notice.setAttribute('role', 'status');
+    notice.style.cssText = 'color: var(--wrong-fg); padding: 1rem; border: 2px solid var(--wrong-border);';
+    notice.textContent = message;
+    container.insertBefore(notice, container.firstChild);
+  }
+
+  function dropSavedAttempt(message) {
+    sessionStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(LEGACY_STORAGE_KEY);
+    attemptNotice = message;
+  }
+
   function initApp() {
     var saved = sessionStorage.getItem(STORAGE_KEY);
+    var legacySaved = false;
+    if (!saved) {
+      saved = sessionStorage.getItem(LEGACY_STORAGE_KEY);
+      legacySaved = !!saved;
+    }
+
     if (saved) {
       try {
         var parsed = JSON.parse(saved);
         if (parsed && parsed.examId === examId && parsed.questions && parsed.questions.length === TOTAL_TEST_QUESTIONS) {
           var currentById = new Map(allQuestions.map(function(question) { return [question.id, question]; }));
-          var savedIds = parsed.questions.map(function(question) { return question.id; });
-          if (new Set(savedIds).size === TOTAL_TEST_QUESTIONS && savedIds.every(function(id) { return currentById.has(id); })) {
-            parsed.questions = savedIds.map(function(id) { return currentById.get(id); });
+          var savedIds = parsed.questions.map(function(question) { return question && question.id; });
+          var idsValid = new Set(savedIds).size === TOTAL_TEST_QUESTIONS && savedIds.every(function(id) { return !!id && currentById.has(id); });
+          var needsMigration = legacySaved || parsed.schemaVersion !== 3;
+          // v3 bodies are frozen; v2 bodies are coerced into a schemaVersion 3 snapshot.
+          var frozenBodiesValid = needsMigration || parsed.questions.every(function(question) { return Array.isArray(question.options); });
+          if (idsValid && frozenBodiesValid) {
+            parsed.schemaVersion = 3;
+            // Keep the saved bodies: never rebind a restored attempt to live allQuestions.
+            parsed.questions = parsed.questions.map(function(question, index) {
+              return needsMigration ? coerceLegacyQuestion(question, currentById.get(savedIds[index])) : snapshotQuestion(question);
+            });
             parsed.flags = parsed.flags || {};
             parsed.reviewMode = !!parsed.reviewMode;
             parsed.reviewFilter = ['all', 'incomplete', 'flagged'].includes(parsed.reviewFilter) ? parsed.reviewFilter : 'all';
             activeAttempt = parsed;
             saveState();
+            sessionStorage.removeItem(LEGACY_STORAGE_KEY);
           } else {
-            sessionStorage.removeItem(STORAGE_KEY);
+            dropSavedAttempt('Your saved practice test could not be restored (question IDs are missing or no longer published). A new test is ready.');
           }
+        } else {
+          dropSavedAttempt('Your saved practice test could not be restored. A new test is ready.');
         }
       } catch (e) {
-        sessionStorage.removeItem(STORAGE_KEY);
+        dropSavedAttempt('Your saved practice test could not be restored. A new test is ready.');
       }
     }
 
@@ -271,6 +335,7 @@
     } else {
       renderStartView(false);
     }
+    showAttemptNotice(attemptNotice);
   }
 
   function shuffle(array) {
@@ -309,11 +374,12 @@
 
     var now = Date.now();
     activeAttempt = {
+      schemaVersion: 3,
       attemptId: 'att_' + now + '_' + Math.floor(Math.random() * 1000),
       examId: examId,
       startedAt: now,
       deadlineTimestamp: now + (TEST_DURATION_MINUTES * 60 * 1000),
-      questions: selected,
+      questions: selected.map(snapshotQuestion),
       answers: {},
       flags: {},
       currentIndex: 0,
@@ -329,6 +395,7 @@
 
   function saveState() {
     if (activeAttempt) {
+      activeAttempt.schemaVersion = 3;
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(activeAttempt));
     }
   }

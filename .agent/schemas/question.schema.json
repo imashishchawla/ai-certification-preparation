@@ -36,7 +36,8 @@
     },
     "objective": {
       "type": "string",
-      "description": "Official task statement code within the domain (e.g. 1.1 through 5.6)"
+      "pattern": "^[1-5]\\.[1-7]$",
+      "description": "Official task statement code within the domain (task codes 1.1 through 1.7; domains D2-D5 through 5.6)"
     },
     "section": {
       "type": "string",
@@ -48,11 +49,22 @@
     },
     "scenarioTag": {
       "type": "string",
-      "description": "Optional scenario identifier (e.g. Customer Support Agent or s6)"
+      "description": "Optional legacy scenario identifier (e.g. Customer Support Agent or s6)"
+    },
+    "scenarioId": {
+      "type": ["string", "null"],
+      "description": "Registry ID of an official scenario; null means the question is standalone"
     },
     "questionType": {
       "type": "string",
-      "enum": ["true_false", "single_choice", "multiple_choice"]
+      "enum": ["true_false", "single_choice", "multiple_choice", "multiple_response"],
+      "description": "single_choice is the canonical single-answer type; multiple_choice is a legacy alias retained for older banks"
+    },
+    "responseCount": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4,
+      "description": "Number of correct options on a multiple_response item; never derived from correct.length"
     },
     "prompt": {
       "type": "string",
@@ -100,6 +112,10 @@
       "enum": ["ready", "released", "quarantined", "pending-review", "rejected"],
       "description": "ready = passes all gates; quarantined = failed validation"
     },
+    "supersededBy": {
+      "type": "string",
+      "description": "ID of the canonical question that replaces this one; superseded questions stay out of every pool"
+    },
     "reviewStatus": {
       "type": "string",
       "enum": ["approved", "needs-review", "needs-rewrite", "quarantined"],
@@ -146,6 +162,61 @@
         "duplicateOf": {
           "type": "string",
           "description": "Canonical question ID when code is duplicate"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Recorded two-reviewer decision; disagreement forces decision quarantined (validator rule)",
+      "required": ["task", "decision", "reviewers"],
+      "properties": {
+        "task": {
+          "type": "string",
+          "pattern": "^[1-5]\\.[1-7]$",
+          "description": "Official task code that governs this decision"
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["confirmed", "rekeyed", "quarantined", "retained"]
+        },
+        "reviewers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["url", "task", "reviewedOn", "reviewedBy", "verdict"],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^(https?://|file:)\\S+$"
+              },
+              "task": {
+                "type": "string",
+                "pattern": "^[1-5]\\.[1-7]$"
+              },
+              "reviewedOn": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "reviewedBy": {
+                "type": "string",
+                "description": "Distinct named reviewer, e.g. reviewer-1:<name>"
+              },
+              "verdict": {
+                "type": "string",
+                "enum": ["supports-key", "rejects-key", "revise-key", "quarantine", "revise-wording"]
+              },
+              "note": {
+                "type": "string",
+                "description": "Optional reviewer note"
+              }
+            }
+          }
+        },
+        "disagreement": {
+          "type": "string",
+          "description": "Written unresolved disagreement; requires decision quarantined"
         }
       }
     },

@@ -20,6 +20,13 @@ export const STUDY_ONLY_CODES = new Set(['recall-only', 'short-without-scenario'
 
 const schemaPath = new URL('../.agent/schemas/question.schema.json', import.meta.url);
 const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+const objectivesPath = new URL('../data/objectives/cca-f.json', import.meta.url);
+const objectivesCatalog = JSON.parse(fs.readFileSync(objectivesPath, 'utf8'));
+const objectiveCodes = new Set(
+  objectivesCatalog.domains.flatMap(domain => (domain.objectives || []).map(objective => objective.code))
+);
+const questionTypes = new Set(schema.properties.questionType.enum);
+const objectivePattern = /^[1-5]\.[1-7]$/;
 const answerLeak = /✔|✅|\[CORRECT\]|^\s*\(?(?:Correct|Answer|Explanation)\s*[:\)]/i;
 const leakedPrefix = /^(?:\s*\d+\s*·\s*D[1-5]\b|\s*\d+\.\d+\s+[^/]+\s*\/[^·]+·\s*\*\*Difficulty:|\s*\(Scenario:\s*[^)]+\)\s*Situation:\*\*)/i;
 
@@ -28,7 +35,8 @@ const leakedPrefix = /^(?:\s*\d+\s*·\s*D[1-5]\b|\s*\d+\.\d+\s+[^/]+\s*\/[^·]+�
 export function validateSchema(value, rule = schema, location = '$') {
   const errors = [];
   const actualType = Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
-  if (rule.type && (rule.type === 'integer' ? !Number.isInteger(value) : actualType !== rule.type)) {
+  const allowedTypes = rule.type ? (Array.isArray(rule.type) ? rule.type : [rule.type]) : null;
+  if (allowedTypes && !allowedTypes.some(type => type === 'integer' ? Number.isInteger(value) : actualType === type)) {
     return [`${location}: expected ${rule.type}, found ${actualType}`];
   }
   if (rule.enum && !rule.enum.includes(value)) errors.push(`${location}: value is outside the allowed set`);
@@ -38,6 +46,9 @@ export function validateSchema(value, rule = schema, location = '$') {
   }
   if (typeof value === 'number' && rule.minimum !== undefined && value < rule.minimum) {
     errors.push(`${location}: below minimum`);
+  }
+  if (typeof value === 'number' && rule.maximum !== undefined && value > rule.maximum) {
+    errors.push(`${location}: above maximum`);
   }
   if (Array.isArray(value)) {
     if (rule.minItems && value.length < rule.minItems) errors.push(`${location}: too few items`);
@@ -117,6 +128,37 @@ export function validateQuestionBank(questions, examId, options = {}) {
     if (question.exam !== examId) errors.push(`${label}: exam does not match ${examId}`);
     if (seen.has(question.id)) errors.push(`${label}: duplicate ID`);
     seen.add(question.id);
+
+    if (Object.hasOwn(question, 'questionType') && !questionTypes.has(question.questionType)) {
+      errors.push(`${label}: questionType must be one of ${[...questionTypes].join(', ')}`);
+    }
+    if (Object.hasOwn(question, 'responseCount')) {
+      if (question.questionType !== 'multiple_response') {
+        errors.push(`${label}: responseCount requires questionType multiple_response`);
+      }
+      if (!Array.isArray(question.correct) || question.correct.length !== question.responseCount) {
+        errors.push(`${label}: responseCount ${question.responseCount} must equal the number of correct options`);
+      }
+    }
+    if (Object.hasOwn(question, 'objective')) {
+      if (!objectivePattern.test(question.objective)) {
+        errors.push(`${label}: objective must be a task code from 1.1 through 1.7 (D2-D5 through 5.6)`);
+      } else if (!objectiveCodes.has(question.objective)) {
+        console.warn(`${label}: objective ${question.objective} is not in data/objectives/cca-f.json`);
+      }
+    }
+    if (Object.hasOwn(question, 'evidence')) {
+      errors.push(...validateSchema(question.evidence, schema.properties.evidence, `${label}.evidence`));
+      const reviewers = question.evidence?.reviewers;
+      if (Array.isArray(reviewers) && new Set(reviewers.map(reviewer => reviewer?.reviewedBy)).size !== reviewers.length) {
+        errors.push(`${label}: evidence requires two distinct reviewers`);
+      }
+      if (question.evidence && typeof question.evidence === 'object' &&
+          Object.hasOwn(question.evidence, 'disagreement') && question.evidence.decision !== 'quarantined') {
+        errors.push(`${label}: evidence with a disagreement requires decision quarantined`);
+      }
+    }
+
     const active = question.status === 'ready' || question.status === 'released';
     if (examId === 'cca-f') {
       const code = question.qualityReview?.code;

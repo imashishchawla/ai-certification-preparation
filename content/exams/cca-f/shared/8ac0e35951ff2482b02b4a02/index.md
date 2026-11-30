@@ -29,4 +29,4 @@ A focused collection of **54 scenario-based practice questions** from Practice T
   Looking for the full bank? <a href="/ai-certification-preparation/exams/cca-f/sample-questions/">Browse all published practice questions</a> across all domains and difficulty levels.
 </p>
 
-<script src="/ai-certification-preparation/js/question-reveal.js"></script>
+{{< question-reveal-script >}}

@@ -105,3 +105,95 @@ test('legacy flag lists migrate cleanly into record data', () => {
   assert.equal(summary.mismatches, 2);
   assert.equal(summary.unexplained, 0);
 });
+
+const reviewer = {
+  url: 'file:static/assets/cca-f/pdfs/claude-architect-foundations-study-guide.pdf#task-1.1',
+  task: '1.1',
+  reviewedOn: '2026-11-28',
+  reviewedBy: 'reviewer-1:test',
+  verdict: 'supports-key'
+};
+const validEvidence = {
+  task: '1.1',
+  decision: 'confirmed',
+  reviewers: [reviewer, { ...reviewer, reviewedBy: 'reviewer-2:test', verdict: 'revise-wording' }]
+};
+
+test('questionType must be one of the declared enum values', () => {
+  assert.deepEqual(validateQuestionBank([{ ...sample, questionType: 'single_choice' }], 'cca-f'), []);
+  assert.match(
+    validateQuestionBank([{ ...sample, questionType: 'radio' }], 'cca-f').join('\n'),
+    /questionType must be one of/
+  );
+});
+
+test('responseCount requires multiple_response and an exact correct-answer count', () => {
+  const missingType = { ...sample, responseCount: 2 };
+  assert.match(validateQuestionBank([missingType], 'cca-f').join('\n'), /responseCount requires questionType multiple_response/);
+
+  const wrongLength = { ...sample, questionType: 'multiple_response', correct: ['A', 'B'], responseCount: 3 };
+  assert.match(validateQuestionBank([wrongLength], 'cca-f').join('\n'), /responseCount 3 must equal the number of correct options/);
+
+  const outOfRange = { ...sample, questionType: 'multiple_response', correct: ['A', 'B'], responseCount: 5 };
+  assert.match(validateQuestionBank([outOfRange], 'cca-f').join('\n'), /\.responseCount: above maximum/);
+
+  const validMulti = {
+    ...sample,
+    id: 'multi-probe',
+    exam: 'terraform-associate',
+    questionType: 'multiple_response',
+    correct: ['A', 'B'],
+    responseCount: 2
+  };
+  assert.deepEqual(validateQuestionBank([validMulti], 'terraform-associate'), []);
+});
+
+test('objective must be a task code and unknown codes only warn', () => {
+  assert.deepEqual(validateQuestionBank([{ ...sample, objective: '1.1' }], 'cca-f'), []);
+  assert.deepEqual(validateQuestionBank([{ ...sample, objective: '1.7' }], 'cca-f'), []);
+  for (const badCode of ['1.8', '6.1']) {
+    assert.match(
+      validateQuestionBank([{ ...sample, objective: badCode }], 'cca-f').join('\n'),
+      /objective must be a task code from 1.1 through 1.7/
+    );
+  }
+
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = (...args) => warnings.push(args.join(' '));
+  try {
+    assert.deepEqual(validateQuestionBank([{ ...sample, objective: '2.6' }], 'cca-f'), []);
+  } finally {
+    console.warn = originalWarn;
+  }
+  assert.equal(warnings.some(warning => /not in data\/objectives\/cca-f\.json/.test(warning)), true);
+});
+
+test('evidence must have two distinct reviewers and a shape-compatible decision', () => {
+  assert.deepEqual(validateQuestionBank([{ ...sample, evidence: validEvidence }], 'cca-f'), []);
+
+  const task17 = { ...validEvidence, task: '1.7', reviewers: validEvidence.reviewers.map(item => ({ ...item, task: '1.7' })) };
+  assert.deepEqual(validateQuestionBank([{ ...sample, evidence: task17 }], 'cca-f'), []);
+  assert.match(
+    validateQuestionBank([{ ...sample, evidence: { ...validEvidence, task: '1.8' } }], 'cca-f').join('\n'),
+    /evidence\.task: invalid format/
+  );
+  assert.match(
+    validateQuestionBank([{ ...sample, evidence: { ...validEvidence, reviewers: validEvidence.reviewers.map(item => ({ ...item, task: '1.8' })) } }], 'cca-f').join('\n'),
+    /evidence\.reviewers\[0\]\.task: invalid format/
+  );
+
+  const oneReviewer = { ...sample, evidence: { ...validEvidence, reviewers: [reviewer] } };
+  assert.match(validateQuestionBank([oneReviewer], 'cca-f').join('\n'), /evidence\.reviewers: too few items/);
+
+  const noUrl = { ...reviewer };
+  delete noUrl.url;
+  const missingUrl = { ...validEvidence, reviewers: [noUrl, validEvidence.reviewers[1]] };
+  assert.match(validateQuestionBank([{ ...sample, evidence: missingUrl }], 'cca-f').join('\n'), /evidence\.reviewers\[0\]\.url: required field missing/);
+
+  const duplicateReviewers = { ...sample, evidence: { ...validEvidence, reviewers: [reviewer, { ...reviewer }] } };
+  assert.match(validateQuestionBank([duplicateReviewers], 'cca-f').join('\n'), /evidence requires two distinct reviewers/);
+
+  const unresolved = { ...sample, evidence: { ...validEvidence, disagreement: 'R2 rejects the key', decision: 'confirmed' } };
+  assert.match(validateQuestionBank([unresolved], 'cca-f').join('\n'), /evidence with a disagreement requires decision quarantined/);
+});

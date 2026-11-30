@@ -10,6 +10,7 @@ legacy_ready_published = true
 official_source = "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification"
 duration_minutes = 120
 total_seat_minutes = 135
+exam_items = 60
 practice_pass_percent = 72
 pass_score = 720
 price_usd = 125

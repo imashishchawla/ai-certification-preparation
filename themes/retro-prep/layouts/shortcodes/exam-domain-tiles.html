@@ -1,0 +1,21 @@
+{{- $examID := .Get "exam" | default "cca-f" -}}
+{{- $exam := index (where hugo.Data.exams.exams "id" $examID) 0 -}}
+{{- if not $exam -}}{{- errorf "exam-domain-tiles shortcode: unknown exam %q" $examID -}}{{- end -}}
+{{- if not $exam.domain_weights -}}{{- errorf "exam-domain-tiles shortcode: exam %q has no domain_weights" $examID -}}{{- end -}}
+{{- if not $exam.exam_items -}}{{- errorf "exam-domain-tiles shortcode: exam %q has no exam_items" $examID -}}{{- end -}}
+{{- $total := 0 -}}
+<div class="domain-tiles">
+{{- range $name, $weight := $exam.domain_weights }}
+  {{- $code := index (split $name " ") 0 -}}
+  {{- $label := strings.TrimPrefix (printf "%s " $code) $name -}}
+  {{- $items := math.Round (div (mul (float $weight) $exam.exam_items) 100) -}}
+  {{- $total = add $total $weight }}
+  <div class="domain-tile">
+    <p class="domain-tile-weight">{{ $weight }}%</p>
+    <p class="domain-tile-name"><span class="domain-tile-code">{{ $code }}</span> {{ $label }}</p>
+    <p class="domain-tile-count">≈{{ int $items }} of {{ $exam.exam_items }} items</p>
+    <p class="domain-tile-links"><a href="{{ printf "exams/%s/domains/%s/" $examID (lower $code) | relURL }}">Study</a> <a href="{{ printf "exams/%s/sample-questions/?domain=%s" $examID $code | relURL }}">Practise</a></p>
+  </div>
+{{- end }}
+</div>
+<p class="domain-tiles-note">Weights total {{ $total }}% across {{ $exam.exam_items }} exam items. Per-domain item counts are approximate.</p>

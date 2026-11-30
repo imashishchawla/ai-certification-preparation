@@ -345,6 +345,24 @@ th {
   margin-bottom: 0.5rem;
 }
 
+/* Exam landing page (content/exams/<id>/_index.md) */
+.exam-lead { font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.5rem; color: var(--fg); max-width: 74ch; }
+.exam-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0 0 2rem; }
+.domain-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 0.75rem; }
+@media (min-width: 720px) { .domain-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .domain-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.domain-tile { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem; text-align: center; background: var(--card); border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--border); border-radius: 2px; }
+.domain-tile p { margin: 0; }
+.domain-tile-weight { font: 700 2.25rem/1 var(--font-heading); color: var(--accent); }
+.domain-tile-name { font-size: 0.9rem; font-weight: 600; color: var(--fg); }
+.domain-tile-code { font-family: var(--font-heading); color: var(--muted); }
+.domain-tile-count { font-size: 0.8rem; color: var(--muted); }
+.domain-tile .domain-tile-links { margin-top: auto; padding-top: 0.5rem; display: flex; justify-content: center; gap: 0.75rem; font: 700 0.82rem var(--font-heading); }
+.domain-tiles-note { margin: 0 0 2rem; font-size: 0.85rem; color: var(--muted); }
+.card-primary { border-left: 6px solid var(--accent); }
+.card-secondary { border-left: 6px solid var(--focus-ring); }
+.exam-disclaimer { margin-top: 3rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.85rem; color: var(--muted); }
+
 /* Question Component Styles */
 .question-card {
   background: var(--card);

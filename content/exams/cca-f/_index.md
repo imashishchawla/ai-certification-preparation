@@ -4,9 +4,13 @@ description: "Exam guide, study materials, practice questions, and mock tests fo
 layout: "single"
 ---
 
-<p class="lead" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--fg);">
-  Comprehensive study guide and practice exam library for the Anthropic <strong>Claude Certified Architect — Foundations (CCAR-F)</strong> certification (formerly CCA-F). Master agentic architecture, tool design, Model Context Protocol (MCP), Claude Code workflows, and prompt engineering with {{< published-question-count exam="cca-f" >}} realistic practice questions.
-</p>
+<p class="exam-lead">Study guide and practice library for the Anthropic <strong>Claude Certified Architect — Foundations (CCAR-F)</strong> certification (formerly CCA-F). Practise agentic architecture, tool design, Model Context Protocol (MCP), Claude Code workflows, and prompt engineering with {{< published-question-count exam="cca-f" >}} practice questions.</p>
+
+<div class="exam-cta-row">
+  <a class="reveal-btn" href="{{< relref "/exams/cca-f/sample-questions/_index.md" >}}">Start practising</a>
+  <a class="btn" href="{{< relref "/exams/cca-f/mock-test/_index.md" >}}">Take a timed mock test</a>
+  <a class="btn" href="{{< relref "/exams/cca-f/domains/_index.md" >}}">Choose a domain</a>
+</div>
 
 ## Exam Specifications
 
@@ -24,100 +28,60 @@ layout: "single"
 
 ## Official Exam Domains & Weights
 
-<div class="domains-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; margin-bottom: 1.5rem;">
-  <div style="padding: 1.5rem; border: 2px solid var(--border); background: var(--bg); text-align: center; border-radius: 0.375rem;">
-    <div style="font-size: 2.5rem; font-weight: bold; font-family: var(--font-heading); color: var(--accent); line-height: 1;">27%</div>
-    <div style="font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; color: var(--fg);">D1 Architecture</div>
-    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">≈16 Questions</div>
-  </div>
-  <div style="padding: 1.5rem; border: 2px solid var(--border); background: var(--bg); text-align: center; border-radius: 0.375rem;">
-    <div style="font-size: 2.5rem; font-weight: bold; font-family: var(--font-heading); color: var(--accent); line-height: 1;">18%</div>
-    <div style="font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; color: var(--fg);">D2 Tool Design</div>
-    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">≈11 Questions</div>
-  </div>
-  <div style="padding: 1.5rem; border: 2px solid var(--border); background: var(--bg); text-align: center; border-radius: 0.375rem;">
-    <div style="font-size: 2.5rem; font-weight: bold; font-family: var(--font-heading); color: var(--accent); line-height: 1;">20%</div>
-    <div style="font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; color: var(--fg);">D3 Claude Code</div>
-    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">≈12 Questions</div>
-  </div>
-  <div style="padding: 1.5rem; border: 2px solid var(--border); background: var(--bg); text-align: center; border-radius: 0.375rem;">
-    <div style="font-size: 2.5rem; font-weight: bold; font-family: var(--font-heading); color: var(--accent); line-height: 1;">20%</div>
-    <div style="font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; color: var(--fg);">D4 Prompts & JSON</div>
-    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">≈12 Questions</div>
-  </div>
-</div>
-
-<div class="domains-grid-bottom" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0;">
-  <div style="padding: 1.5rem; border: 2px solid var(--border); background: var(--bg); text-align: center; border-radius: 0.375rem;">
-    <div style="font-size: 2.5rem; font-weight: bold; font-family: var(--font-heading); color: var(--accent); line-height: 1;">15%</div>
-    <div style="font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; color: var(--fg);">D5 Context & Relevance</div>
-    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">≈9 Questions</div>
-  </div>
-  <div style="padding: 1.5rem; border: 2px solid var(--accent); background: var(--bg); text-align: center; border-radius: 0.375rem;">
-    <div style="font-size: 2.5rem; font-weight: bold; font-family: var(--font-heading); color: var(--fg); line-height: 1;">100%</div>
-    <div style="font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; color: var(--fg);">Total Exam</div>
-    <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">60 Questions</div>
-  </div>
-</div>
+{{< exam-domain-tiles exam="cca-f" >}}
 
 ---
 
-## 1. Study Material
+## 1. Practice Library
 
 <div class="card-grid">
-  <a href="/ai-certification-preparation/exams/cca-f/study-guides/" class="card">
-    <span class="tag" style="background: var(--accent); color: var(--accent-contrast);">UPDATED OCTOBER 2026</span>
-    <h3>Study Guides & Lessons</h3>
-    <p>Comprehensive theory deep-dives covering agentic loops, hooks, multi-agent pipelines, MCP, and session state. <em>Recently updated with Pearson VUE exam UI breakdown and test-taker scenario insights.</em></p>
-  </a>
-
-  <a href="/ai-certification-preparation/exams/cca-f/domains/" class="card">
-    <span class="tag">DOMAIN PATHS</span>
-    <h3>Explore the Five Domains</h3>
-    <p>Start with a focused overview of each subject area, then move into study material and practice questions.</p>
-  </a>
-
-  <a href="/ai-certification-preparation/exams/cca-f/exam-notes/" class="card">
-    <span class="tag">NOTES & HACKS</span>
-    <h3>Exam Notes</h3>
-    <p>Notes about exams, structure, questions, and quick hacks to solve exam patterns and task statements efficiently.</p>
-  </a>
-
-  <a href="/ai-certification-preparation/exams/cca-f/articles/" class="card">
-    <span class="tag">ARTICLES & BLOGS</span>
-    <h3>Technical Articles</h3>
-    <p>Includes external articles and blogs downloaded to show exam structure, cost breakdown, and useful community guides.</p>
-  </a>
-
-  <a href="/ai-certification-preparation/exams/cca-f/study-materials/" class="card">
-    <span class="tag">PDFs & DOCS</span>
-    <h3>Official Documents & PDFs</h3>
-    <p>Includes list of all official exam guide PDFs, scraped engineering docs, and reference specification files.</p>
-  </a>
-
-  <a href="/ai-certification-preparation/exams/cca-f/resources/" class="card">
-    <span class="tag">RESOURCES & FLASHCARDS</span>
-    <h3>Resources & Anti-Patterns</h3>
-    <p>Flashcards, canonical wrong-answer anti-patterns, domain glossary, and scenario walkthroughs.</p>
-  </a>
-</div>
-
----
-
-## 2. Practice Library
-
-<div class="card-grid">
-  <a href="/ai-certification-preparation/exams/cca-f/sample-questions/" class="card" style="border-left: 6px solid var(--accent);">
+  <a href="{{< relref "/exams/cca-f/sample-questions/_index.md" >}}" class="card card-primary">
     <span class="tag">PRACTICE ({{< published-question-count exam="cca-f" >}} Qs)</span>
-    <h3>Sample Questions (Domain Categorized)</h3>
-    <p>Browse {{< published-question-count exam="cca-f" >}} practice questions across five domains. Filter by topic and difficulty, then reveal answer explanations.</p>
+    <h3>Sample Questions by Domain</h3>
+    <p>Browse every published practice question across the five domains. Filter by domain and difficulty, then reveal the answer explanation.</p>
   </a>
-
-  <a href="/ai-certification-preparation/exams/cca-f/mock-test/" class="card" style="border-left: 6px solid var(--focus-ring);">
+  <a href="{{< relref "/exams/cca-f/mock-test/_index.md" >}}" class="card card-secondary">
     <span class="tag">TIMED PRACTICE</span>
     <h3>Timed Mock Test (60Q / 120M)</h3>
     <p>Practise with 60 questions, approximate official domain weights, and a 120-minute timer. The current mock uses independent single-answer items rather than the exam's shared scenario blocks and multiple-response format.</p>
   </a>
 </div>
 
-<p class="muted" style="margin-top: 3rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.85rem;">Disclaimer: This is an unofficial, independent preparation handbook. It is not affiliated with or endorsed by Anthropic.</p>
+---
+
+## 2. Study Material
+
+<div class="card-grid">
+  <a href="{{< relref "/exams/cca-f/domains/_index.md" >}}" class="card">
+    <span class="tag">DOMAIN PATHS</span>
+    <h3>Explore the Five Domains</h3>
+    <p>Start with a focused overview of each subject area, then move into study material and domain practice.</p>
+  </a>
+  <a href="{{< relref "/exams/cca-f/study-guides/_index.md" >}}" class="card">
+    <span class="tag">GUIDES & LESSONS</span>
+    <h3>Study Guides & Lessons</h3>
+    <p>Theory deep-dives on agentic loops, hooks, multi-agent pipelines, MCP, and session state, plus a walkthrough of the Pearson VUE exam interface.</p>
+  </a>
+  <a href="{{< relref "/exams/cca-f/exam-notes/_index.md" >}}" class="card">
+    <span class="tag">NOTES & HACKS</span>
+    <h3>Exam Notes</h3>
+    <p>Notes on exam structure and question patterns, with quick methods for working through task statements.</p>
+  </a>
+  <a href="{{< relref "/exams/cca-f/resources/_index.md" >}}" class="card">
+    <span class="tag">RESOURCES & FLASHCARDS</span>
+    <h3>Resources & Anti-Patterns</h3>
+    <p>Flashcards, canonical wrong-answer anti-patterns, domain glossary, and scenario walkthroughs.</p>
+  </a>
+  <a href="{{< relref "/exams/cca-f/study-materials/_index.md" >}}" class="card">
+    <span class="tag">PDFs & DOCS</span>
+    <h3>Official Documents & PDFs</h3>
+    <p>The official exam guide PDFs and reference copies of engineering documentation and specification files.</p>
+  </a>
+  <a href="{{< relref "/exams/cca-f/articles/_index.md" >}}" class="card">
+    <span class="tag">ARTICLES</span>
+    <h3>Technical Articles</h3>
+    <p>Summaries of community write-ups on exam structure, cost, and preparation, hosted on this site.</p>
+  </a>
+</div>
+
+<p class="exam-disclaimer">Disclaimer: This is an unofficial, independent preparation handbook. It is not affiliated with or endorsed by Anthropic.</p>
