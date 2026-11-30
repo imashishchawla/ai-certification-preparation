@@ -17,9 +17,9 @@
 ---
 
 <!-- WEEKLY-METRICS:START -->
-### Weekly platform update · 2026-W47 · 16 Nov–22 Nov
+### Weekly platform update · 2026-W48 · 23 Nov–29 Nov
 
-| Metric | 2026-W46 · 9 Nov–15 Nov | 2026-W47 · 16 Nov–22 Nov | This week |
+| Metric | 2026-W47 · 16 Nov–22 Nov | 2026-W48 · 23 Nov–29 Nov | This week |
 | --- | --- | --- | --- |
 | Questions | 1,435 | 1,435 | 0 |
 | Markdown documents | 141 | 141 | 0 |
@@ -30,7 +30,7 @@ Site size: 26.45 MiB (0.00 MiB); includes 9.42 MiB of downloadable files (8 PDF,
 
 **What changed:** Questions: +0 added, -0 removed, 0 revised; Markdown documents: +0 added, -0 removed, 0 revised; Rendered Pages: +0 added, -0 removed, 0 revised; PDF & Other documents: +0 added, -0 removed, 0 revised.  
 **New sources:** None.  
-**Status:** verified · Measured 2026-11-23T11:58:08.403Z · Source 8da03319cf0dedb29d521f56c14466debbf4eb4f · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/45169858117.
+**Status:** verified · Measured 2026-11-30T13:07:46.466Z · Source e5be432d224cbc39ee695545ebe88ba146400886 · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/46425216529.
 <!-- WEEKLY-METRICS:END -->
 
 ---
