@@ -18,20 +18,20 @@
 ---
 
 <!-- WEEKLY-METRICS:START -->
-### Weekly platform update · 2026-W45 · 2 Nov–8 Nov
+### Weekly platform update · 2026-W48 · 23 Nov–29 Nov
 
-| Metric | 2026-W44 · 26 Oct–1 Nov | 2026-W45 · 2 Nov–8 Nov | This week |
+| Metric | 2026-W47 · 16 Nov–22 Nov | 2026-W48 · 23 Nov–29 Nov | This week |
 | --- | --- | --- | --- |
 | Published questions | 1,283 | 1,283 | 0 |
-| Markdown documents | 119 | 119 | 0 |
-| Rendered Pages | 133 | 133 | 0 |
+| Markdown documents | 141 | 141 | 0 |
+| Rendered Pages | 155 | 155 | 0 |
 | PDF & Other documents | 8 | 8 | 0 |
 
-Site size: 24.68 MiB (0.00 MiB); includes 9.42 MiB of downloadable files (8 PDF, 0 other).
+Site size: 26.45 MiB (0.00 MiB); includes 9.42 MiB of downloadable files (8 PDF, 0 other).
 
 **What changed:** Questions: +0 added, -0 removed, 0 revised; Markdown documents: +0 added, -0 removed, 0 revised; Rendered Pages: +0 added, -0 removed, 0 revised; PDF & Other documents: +0 added, -0 removed, 0 revised.  
 **New sources:** None.  
-**Status:** verified · Measured 2026-11-09T11:03:56.178Z · Source e4782e09e4cb6cfc2b074cd05f1e94a5b857a25e · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/42605925000.
+**Status:** verified · Measured 2026-11-30T13:07:46.466Z · Source e5be432d224cbc39ee695545ebe88ba146400886 · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/46425216529.
 <!-- WEEKLY-METRICS:END -->
 > The weekly-report generator rewrites this block from `data/weekly-ledger.json`; keep the published-question row synced to the marker above.
 
