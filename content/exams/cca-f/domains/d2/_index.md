@@ -2,6 +2,7 @@
 title: "D2: Tool Design and MCP Integration"
 description: "Study clear tool contracts, MCP integration choices, and reliable error handling for CCAF."
 domain: "D2"
+layout: "single"
 ---
 
 Good tools give the model enough structure to choose and call them correctly. This domain asks you to reason about tool descriptions, input schemas, permission boundaries, and the shape of successful and failed responses. MCP adds a standard way to expose capabilities, but the same design decisions still matter.

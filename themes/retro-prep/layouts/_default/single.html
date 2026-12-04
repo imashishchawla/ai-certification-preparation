@@ -7,6 +7,9 @@
     {{ with .Params.domain }}
       <span class="tag">{{ . }}</span>
     {{ end }}
+    {{ if not .Lastmod.IsZero }}
+      <p class="muted" style="font-size: 0.88rem; margin-top: 0.4rem;">By <a href="{{ "about/" | relLangURL }}" rel="author">Ashish Chawla</a> · Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></p>
+    {{ end }}
   </header>
 
   <div class="content">

@@ -71,6 +71,7 @@ frequency = "weekly"
 id = "anthropic"
 name = "Anthropic"
 official_url = "https://anthropic-partners.skilljar.com/"
+free_training_url = "https://academy.claude.com/"
 registry_type = "skilljar_digital_credential"
 frequency = "weekly"
 
@@ -229,4 +230,19 @@ id = "intel"
 name = "Intel"
 official_url = "https://partneruniversity.intel.com"
 credly_issuer_url = "https://www.credly.com/organizations/intel/badges"
+frequency = "weekly"
+
+[[brands]]
+id = "openai"
+name = "OpenAI"
+official_url = "https://academy.openai.com/public/courses"
+credly_issuer_url = "https://www.credly.com/organizations/openai/badges"
+registry_type = "accredible_and_credly"
+frequency = "weekly"
+
+[[brands]]
+id = "higgsfield"
+name = "Higgsfield"
+official_url = "https://higgsfield.ai/academy"
+registry_type = "academy"
 frequency = "weekly"

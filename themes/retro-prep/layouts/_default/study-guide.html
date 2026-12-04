@@ -6,6 +6,8 @@
     <h1>{{ .Title }}</h1>
     {{ with .Params.guide_summary }}<p class="study-guide-summary">{{ . }}</p>{{ else }}{{ with .Description }}<p class="study-guide-summary">{{ . }}</p>{{ end }}{{ end }}
     <div class="study-guide-meta">
+      <span>By <a href="{{ "about/" | relLangURL }}" rel="author">Ashish Chawla</a></span>
+      {{ if not .Lastmod.IsZero }}<span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>{{ end }}
       {{ with .Params.study_time }}<span>Read time: {{ . }}</span>{{ end }}
       {{ with .Params.exam_lens }}<span>Exam focus: {{ . }}</span>{{ end }}
       <a href="#guide-content">Skip to guide ↓</a>

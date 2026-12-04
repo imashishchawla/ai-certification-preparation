@@ -2,6 +2,7 @@
 title: "D4: Prompt Engineering and Structured Output"
 description: "Study prompt clarity, constraints, and validation of structured Claude responses."
 domain: "D4"
+layout: "single"
 ---
 
 This domain is about making a request clear enough to produce a useful result and checking that the result meets its contract. Structured output is valuable when another system must consume the response. A good design specifies the required fields, handles missing or invalid values, and avoids relying on prose that a parser must guess at.

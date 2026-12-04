@@ -1,6 +1,6 @@
 # ── CERTIFICATIONS DIRECTORY DATASET ──────────────────────────────────────────
 # Controlled catalog of verified industry certifications and badges.
-# Total Curated Entries: 64
+# Total Curated Entries: 81
 
 [[certifications]]
 id = "github-foundations"
@@ -2021,3 +2021,81 @@ badge_url = "https://www.credly.com/org/intel/badge/cloud-principles"
 is_external = true
 has_practice = false
 description = "Covers cloud workload placement, orchestration architectures, Software-Defined Networking (SDN), Software-Defined Storage (SDS), and VPC design."
+
+[[certifications]]
+id = "anthropic-ai-fluency"
+name = "AI Fluency: Framework & Foundations"
+brand = "anthropic"
+brand_name = "Anthropic"
+brand_logo = "images/brands/anthropic.svg"
+category = "ai"
+category_label = "AI & ML"
+price = "free"
+price_label = "FREE"
+type = "non-proctored"
+type_label = "NON-PROCTORED"
+audience = "students"
+audience_label = "Students & Pros"
+expiration = "lifetime"
+expiration_label = "Valid Lifetime"
+badge = "others"
+badge_label = "Claude Academy Badge"
+format = "mcq"
+format_label = "14 Lessons & Quiz (4 hrs)"
+url = "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+badge_url = "https://academy.claude.com/courses/ai-fluency-framework-foundations"
+is_external = true
+has_practice = false
+description = "Official Anthropic course teaching the 4D AI Fluency Framework (Delegation, Description, Discernment, and Diligence) for collaborating effectively, ethically, and safely with generative AI and LLMs."
+
+[[certifications]]
+id = "openai-ai-foundations"
+name = "OpenAI Academy: AI Foundations"
+brand = "openai"
+brand_name = "OpenAI"
+brand_logo = "images/brands/openai.svg"
+category = "ai"
+category_label = "AI & ML"
+price = "free"
+price_label = "FREE"
+type = "non-proctored"
+type_label = "NON-PROCTORED"
+audience = "students"
+audience_label = "Students & Pros"
+expiration = "lifetime"
+expiration_label = "Valid Lifetime"
+badge = "others"
+badge_label = "OpenAI Academy Badge"
+format = "mcq"
+format_label = "Self-Paced Course & Assessment"
+url = "https://academy.openai.com/public/courses/ai-foundations-dnq5w"
+badge_url = "https://academy.openai.com/public/courses/ai-foundations-dnq5w"
+is_external = true
+has_practice = false
+description = "Official OpenAI Academy foundational course covering LLM basics, structured prompting, context management, output evaluation, and responsible human-in-the-loop AI workflows."
+
+[[certifications]]
+id = "higgsfield-generative-ai-academy"
+name = "Higgsfield Generative AI Academy: AI Creation"
+brand = "higgsfield"
+brand_name = "Higgsfield"
+brand_logo = "images/brands/higgsfield.svg"
+category = "ai"
+category_label = "AI & ML"
+price = "free"
+price_label = "FREE"
+type = "non-proctored"
+type_label = "NON-PROCTORED"
+audience = "students"
+audience_label = "Students & Creators"
+expiration = "lifetime"
+expiration_label = "Valid Lifetime"
+badge = "others"
+badge_label = "Higgsfield Certificate"
+format = "hands-on"
+format_label = "8 Lessons & Hands-on Tasks"
+url = "https://higgsfield.ai/academy/courses/ai-creation"
+badge_url = "https://higgsfield.ai/academy/certification"
+is_external = true
+has_practice = false
+description = "Official Higgsfield Generative AI Academy starter track (AI Creation: First Steps) covering scene briefs, generative video and image prompting, character and product assets, and camera direction. Course and certificate are free (platform generation credits apply for hands-on homework renders)."

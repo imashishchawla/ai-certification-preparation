@@ -1,6 +1,6 @@
 ---
-title: "Free Certifications with Badges (2026) — 78 Free IT & Cloud Credentials"
-description: "Explore 78 verified free IT certifications, exams, and digital badge programs across 32 leading tech brands including AWS, Microsoft, Google Cloud, GitHub, Red Hat, Linux Foundation, and Neo4j. Earn verified Credly and LinkedIn badges at $0 cost."
+title: "Free Certifications with Badges (2026) — 81 Verified IT & AI Credentials"
+description: "Explore 81 verified IT, Cloud, and AI credentials (75 free) across 34 tech brands including AWS, Microsoft, Google Cloud, Anthropic, OpenAI, and GitHub."
 layout: "list"
 sitemap:
   priority: 0.9
@@ -21,7 +21,7 @@ Every credential cataloged in our directory has been verified to meet three stri
 ## Top Tech Academies Offering $0 Credentials
 
 - **Cloud Infrastructure & Architecture:** AWS Educate and AWS Skill Builder award Credly badges for cloud operations and architecture quizzes. Google Cloud Skills Boost issues digital badges for Vertex AI, Gemini, and GCP computing foundations. Oracle MyLearn provides foundational associate tracks.
-- **Artificial Intelligence & Machine Learning:** Neo4j GraphAcademy certifies vector search and GraphRAG pipelines with Credly badges. MongoDB University issues Credly badges for Atlas Vector Search and RAG application architectures. Chainguard Academy certifies AI/ML supply chain security.
+- **Artificial Intelligence & Machine Learning:** Anthropic Claude Academy offers *AI Fluency: Framework & Foundations* (4D framework) with a completion badge, OpenAI Academy offers *AI Foundations* with an assessment badge, and Higgsfield Generative AI Academy offers *AI Creation: First Steps* with a free course certificate. Neo4j GraphAcademy certifies vector search and GraphRAG pipelines with Credly badges. MongoDB University issues Credly badges for Atlas Vector Search and RAG application architectures. Chainguard Academy certifies AI/ML supply chain security.
 - **Cybersecurity & Threat Detection:** Cisco Skills for All offers complete career paths (Junior Cybersecurity Analyst, Network Defense) with Credly badges. Qualys provides free vulnerability management (VMDR) and web application scanning (WAS) certifications. RangeForce offers hands-on SOC cyber range badges. OpenSSF and The Linux Foundation grant secure software development badges.
 - **DevOps, Containers & eBPF:** Tigera (Project Calico) and Isovalent (Cilium eBPF) offer free interactive terminal labs and Credly certifications. Intel Partner University issues Cloud DevOps badges. Kong Academy certifies modern API gateway operations.
 
@@ -50,4 +50,4 @@ When you pass a credential assessment:
 3. Click **Share** -> **Add to LinkedIn Profile**. The badge platform automatically populates the certification name, issuing organization, issue date, credential ID, and public verification URL.
 
 ### Are these certifications truly free, or do they require paid subscriptions?
-All 78 credentials listed in this directory are **100% free ($0)** for individuals. None require entering a credit card or converting from a temporary free trial.
+75 of the 81 credentials listed in this directory are **100% free ($0)** for individuals (filterable with the **Free ($0)** facet), alongside 6 proctored paid certifications clearly marked with their exam fees. Free listings do not require paying for exam attempts, though optional hands-on video generation homework in Higgsfield Academy uses platform generation credits while its lessons and completion certificate remain free.

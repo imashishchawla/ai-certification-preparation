@@ -4,11 +4,18 @@
 {{- range $active -}}
   {{- $totalQuestions = add $totalQuestions (partial "published-question-count.html" .) -}}
 {{- end -}}
+{{- $dirCerts := hugo.Data.certifications_directory.certifications -}}
+{{- $dirTotal := len $dirCerts -}}
+{{- $dirBrands := dict -}}
+{{- range $dirCerts -}}
+  {{- $dirBrands = merge $dirBrands (dict .brand true) -}}
+{{- end -}}
+{{- $dirBrandCount := len $dirBrands -}}
 
 <div class="directory-hero">
   <p class="eyebrow">One place to prepare</p>
   <h1>{{ if .IsHome }}Certification Prep — Practice Library{{ else }}All Certifications{{ end }}</h1>
-  <p class="directory-intro">Prepare for professional certifications in one place. Find focused study guides, practice questions, exam notes, and timed mock tests, organized into a clear learning path for each available certification.</p>
+  <p class="directory-intro"><strong>Certification Prep — Practice Library</strong> is a free, open-access technical certification study platform published by <a href="https://www.revendum.com" target="_blank" rel="noopener noreferrer">Revendum</a> and maintained by <a href="{{ "about/" | relLangURL }}">Ashish Chawla</a>. The library provides structured study guides, exam notes, timed mock simulators, and <strong>{{ $totalQuestions }}</strong> published practice questions across two active tracks—Anthropic's Claude Certified Architect — Foundations (CCAR-F) and HashiCorp Certified: Terraform Associate (004)—with Certified Kubernetes Administrator (CKA) and Terraform Infrastructure Engineer Professional (002) in development. Every published question includes a four-part rationale covering the key concept, distractor analysis, technical deep dive, and official vendor documentation links. Alongside exam tracks, the <a href="{{ "certifications/" | relLangURL }}">Certifications Directory</a> indexes <strong>{{ $dirTotal }}</strong> verified credentials across <strong>{{ $dirBrandCount }}</strong> tech brands with direct links to official portals and Credly or LinkedIn badge programs.</p>
   <div class="directory-stats" aria-label="Library status">
     <span><strong>{{ len $active }}</strong> active {{ if eq (len $active) 1 }}track{{ else }}tracks{{ end }}</span>
     <span><strong>{{ $totalQuestions }}</strong> published practice questions</span>
@@ -46,7 +53,7 @@
       <p class="eyebrow">Verified Catalog</p>
       <h2 id="certifications-library">Certifications Library</h2>
     </div>
-    <p>Explore, compare, and filter 78 verified industry credentials and free digital badge programs across 32 leading technology brands.</p>
+    <p>Explore, compare, and filter {{ $dirTotal }} verified industry credentials and free digital badge programs across {{ $dirBrandCount }} leading technology brands.</p>
   </div>
   <div class="card-grid single-active">
     <article class="cert-card cert-card-active cert-card-directory-highlight">
@@ -56,8 +63,8 @@
           <span class="status-label status-active">Active</span>
         </div>
         <h3><a href="{{ "certifications/" | relLangURL }}">Certifications Directory</a></h3>
-        <p>Explore, compare, and filter 78 verified industry credentials and free digital badge programs across AWS, Microsoft, Google Cloud, GitHub, Red Hat, Linux Foundation, MongoDB, Snowflake, Neo4j, Datadog, Cisco, and more.</p>
-        <p class="cert-meta">78 Industry Credentials · 32 Tech Brands · 100% Free &amp; Paid · Proctored &amp; Self-Paced</p>
+        <p>Explore, compare, and filter {{ $dirTotal }} verified industry credentials and free digital badge programs across AWS, Microsoft, Google Cloud, Anthropic, OpenAI, Higgsfield, GitHub, Red Hat, Linux Foundation, MongoDB, Snowflake, Neo4j, Datadog, Cisco, and more.</p>
+        <p class="cert-meta">{{ $dirTotal }} Industry Credentials · {{ $dirBrandCount }} Tech Brands · 100% Free &amp; Paid · Proctored &amp; Self-Paced</p>
       </div>
       <a href="{{ "certifications/" | relLangURL }}" class="reveal-btn cert-action">Explore Directory <span aria-hidden="true">→</span></a>
     </article>

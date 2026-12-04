@@ -3,7 +3,7 @@
 > Base URL: https://imashishchawla.github.io/ai-certification-preparation/
 
 ## Overview
-Certification Prep — Practice Library is a free, ad-free educational platform designed for engineers preparing for cloud, DevOps, and artificial intelligence certifications. All study materials, question banks, and timed mock tests are open access.
+Certification Prep — Practice Library is a free, ad-free educational platform maintained by Ashish Chawla and published by Revendum (https://www.revendum.com) for engineers preparing for cloud, DevOps, and artificial intelligence certifications. All study materials, question banks, and timed mock tests are open access.
 
 ---
 
@@ -11,13 +11,15 @@ Certification Prep — Practice Library is a free, ad-free educational platform 
 - **Official Title:** Claude Certified Architect — Foundations
 - **Certification Provider:** Anthropic
 - **Exam Status:** Active
-- **Total Published Questions:** 1,322 validated questions
+- **Total Published Questions:** 1,283 validated questions
 - **Exam Format:** 60 questions, multiple choice, multiple response
 - **Duration:** 120 minutes testing time (135 minutes total seat time)
 - **Passing Score:** 720 / 1000 scaled score (~72%)
 - **Official Fee:** $125 USD
 - **Hub URL:** https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/
 - **Practice Test URL:** https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/sample-questions/
+- **Study Guides URL:** https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/study-guides/
+- **Domain Overviews:** https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/domains/
 - **Timed Mock Simulator:** https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/mock-test/
 - **Curriculum Domains & Weights:**
   - Domain 1: Agentic Architecture & Orchestration (27%)
@@ -42,6 +44,7 @@ Certification Prep — Practice Library is a free, ad-free educational platform 
 - **Practice Pass Target:** 70%
 - **Hub URL:** https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-associate/
 - **Practice Test URL:** https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-associate/sample-questions/
+- **Study Guides URL:** https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-associate/study-guides/
 - **Timed Mock Simulator:** https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-associate/mock-test/
 - **Curriculum Domains & Weights:**
   - Domain 1: Infrastructure as Code (IaC) with Terraform (8%)
@@ -60,7 +63,7 @@ Certification Prep — Practice Library is a free, ad-free educational platform 
 - **Exam Code:** CKA
 - **Tested Engine Version:** Kubernetes v1.31+
 - **Certification Provider:** Cloud Native Computing Foundation (CNCF) / The Linux Foundation
-- **Exam Status:** In Development (Onboarding)
+- **Exam Status:** In Development (Onboarding — question bank and mock simulator not yet published)
 - **Exam Format:** 15–20 performance-based tasks on live clusters via terminal
 - **Duration:** 120 minutes
 - **Passing Score:** 66%
@@ -75,14 +78,26 @@ Certification Prep — Practice Library is a free, ad-free educational platform 
 
 ---
 
-## 4. Free Certifications & Digital Badges Directory
+## 4. Terraform Infrastructure Engineer Professional (002)
+- **Official Title:** Terraform Infrastructure Engineer Professional (002)
+- **Tested Engine Version:** Terraform v1.15
+- **Certification Provider:** HashiCorp
+- **Exam Status:** In Development (Onboarding)
+- **Exam Format:** Multiple choice and multiple answer (online proctored)
+- **Duration:** 90 minutes
+- **Official Fee:** $200 USD
+- **Hub URL:** https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-infrastructure-engineer-professional/
+
+---
+
+## 5. Certifications & Digital Badges Directory
 - **Hub URL:** https://imashishchawla.github.io/ai-certification-preparation/certifications/
-- **Total Credentials Cataloged:** 78 verified industry certifications
-- **Brands Represented (32):** AWS, Microsoft, Google Cloud, GitHub, Red Hat, CNCF / The Linux Foundation, MongoDB, Snowflake, Datadog, Cisco, Neo4j, Qualys, ClickHouse, NASA, Intel, Isovalent, Tigera, Kong, Postman, Fortinet, IBM, PMI, APIsec University, AttackIQ Academy, RangeForce, Chainguard, freeCodeCamp, HashiCorp, Anthropic.
-- **Badge Verification Platforms:** Credly, LinkedIn, Hyperstack, Accredible, Badgr.
-- **Pricing:** Filterable by 100% Free ($0) certifications, non-proctored skill badges, and student/1MCC vouchers.
+- **Total Credentials Cataloged:** 81 verified industry certifications (75 free, 6 paid proctored)
+- **Brands Represented (34):** GitHub, Red Hat, The Linux Foundation / CNCF, HashiCorp, Amazon Web Services, Microsoft, Cisco, ISC2, Anthropic, Tigera, freeCodeCamp, Neo4j GraphAcademy, Snowflake, RangeForce, Chainguard, AttackIQ Academy, APIsec University, Datadog, Fortinet, IBM, Isovalent (Cisco), Kong, Oracle, Project Management Institute (PMI), Postman, Google Cloud, MongoDB, Apollo GraphQL, Qualys, ClickHouse, NASA Open Science, Intel, OpenAI, Higgsfield.
+- **Badge Verification Platforms:** Credly, LinkedIn, Hyperstack, Accredible, Badgr, and Vendor Academies.
+- **Pricing:** Filterable by 100% Free ($0) certifications, non-proctored skill badges, paid proctored exams, and student vouchers.
 - **Key Categories:**
-  - Artificial Intelligence & Machine Learning (Vertex AI, Gemini, Prompt Engineering, GraphRAG, MongoDB Vector Search)
+  - Artificial Intelligence & Machine Learning (Anthropic AI Fluency, OpenAI AI Foundations, Higgsfield Generative AI Academy, Vertex AI, Gemini, Prompt Engineering, GraphRAG, MongoDB Vector Search)
   - Cloud Architecture & Infrastructure (AWS Skill Builder, Microsoft Azure, Google Cloud Computing Foundations, Oracle Cloud)
   - DevSecOps, Containers & eBPF (Calico, Cilium, Intel Cloud DevOps, Kong Gateway)
   - Cybersecurity & Threat Modeling (Cisco Network Defense, Qualys VMDR/WAS, AttackIQ MITRE ATT&CK, RangeForce SOC, OpenSSF Secure Software Development)
@@ -91,9 +106,14 @@ Certification Prep — Practice Library is a free, ad-free educational platform 
 
 ---
 
-## Pedagogical Standard & Question Structure
+## Pedagogical Standard & Governance
 Every question in the practice library follows a structured 4-part rationale format:
 1. **Key Concept:** The foundational architectural principle tested.
 2. **Distractor Analysis:** Explicit explanation for why each incorrect option is flawed.
 3. **Deep Dive:** Technical elaboration with concrete CLI snippets or code examples.
 4. **Reference:** Direct link to official vendor documentation.
+
+- **About & Maintainer:** https://imashishchawla.github.io/ai-certification-preparation/about/ (Ashish Chawla — https://www.linkedin.com/in/imashishchawla/ | https://github.com/imashishchawla)
+- **Editorial Policy:** https://imashishchawla.github.io/ai-certification-preparation/editorial-policy/
+- **Privacy Policy:** https://imashishchawla.github.io/ai-certification-preparation/privacy/
+- **Publisher:** Revendum (https://www.revendum.com)

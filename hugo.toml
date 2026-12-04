@@ -2,7 +2,7 @@ baseURL = 'https://imashishchawla.github.io/ai-certification-preparation/'
 title = 'Certification Prep — Practice Library'
 theme = 'retro-prep'
 defaultContentLanguage = 'en'
-enableGitInfo = false
+enableGitInfo = true
 relativeURLs = false
 canonifyURLs = false
 
@@ -22,7 +22,7 @@ canonifyURLs = false
 
 [params]
   description  = 'Prepare for professional certifications in one place with focused study guides, practice questions, exam notes, and timed mock tests.'
-  author       = 'AI Cert Prep'
+  author       = 'Ashish Chawla'
   show_toc     = true
 
   # ── Analytics (injected by CI — never hardcode values here) ─────────────────

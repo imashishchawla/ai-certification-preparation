@@ -7,7 +7,47 @@
   <p class="muted">Practice {{ $count }} published questions across the {{ $exam.name }} subject areas. Choose an answer, then reveal the explanation.</p>
   <p id="practiceStatus" class="sr-only" role="status" aria-live="polite"></p>
   <div id="domainFilters" aria-label="Question filters"></div>
-  <div id="questionsContainer" data-exam-id="{{ $exam.id }}"><p class="muted">Loading practice questions...</p></div>
+  <div id="questionsContainer" data-exam-id="{{ $exam.id }}">
+    {{- $examData := index hugo.Data.questions $exam.id -}}
+    {{- $allQs := slice -}}
+    {{- if $examData -}}
+      {{- $allQs = index $examData "questions" | default slice -}}
+    {{- end -}}
+    {{- $seenDomains := dict -}}
+    {{- $previewQs := slice -}}
+    {{- range $allQs -}}
+      {{- if and (or (eq .status "ready") (eq .status "released")) .explanation (lt (len $previewQs) 5) -}}
+        {{- $dom := .domain | default "General" -}}
+        {{- if not (index $seenDomains $dom) -}}
+          {{- $seenDomains = merge $seenDomains (dict $dom true) -}}
+          {{- $previewQs = $previewQs | append . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $previewQs) 0 -}}
+      <div class="ssr-sample-preview">
+        <p class="muted">Showing {{ len $previewQs }} domain-representative sample questions while the full {{ $count }}-question interactive bank initializes.</p>
+        {{- range $idx, $q := $previewQs }}
+        <article class="question-card" style="margin-bottom: 1.5rem;">
+          <p class="question-meta"><strong>Sample {{ add $idx 1 }}</strong> · {{ $q.domain }}</p>
+          <p class="question-prompt">{{ $q.prompt | markdownify }}</p>
+          <ul>
+            {{- range $q.options }}
+            <li><strong>{{ .id }}.</strong> {{ .text | markdownify }}</li>
+            {{- end }}
+          </ul>
+          <details>
+            <summary>Reveal verified answer &amp; rationale</summary>
+            <p><strong>Correct answer:</strong> {{ if reflect.IsSlice $q.correct }}{{ delimit $q.correct ", " }}{{ else }}{{ $q.correct }}{{ end }}</p>
+            <div class="question-explanation">{{ $q.explanation | markdownify }}</div>
+          </details>
+        </article>
+        {{- end }}
+      </div>
+    {{- else -}}
+      <p class="muted">Loading practice questions...</p>
+    {{- end -}}
+  </div>
   <div id="paginationContainer" aria-label="Question pages"></div>
   <script src="{{ "js/question-reveal.js" | relLangURL }}?v={{ sha256 (readFile "static/js/question-reveal.js") }}"></script>
 {{ else }}

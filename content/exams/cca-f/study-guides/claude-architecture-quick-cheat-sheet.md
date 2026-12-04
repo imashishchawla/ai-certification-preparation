@@ -1,9 +1,10 @@
 ---
 title: "Architect Foundations One-Page Review"
+description: "Condensed one-page CCAR-F exam reference covering exam specs, domain weights, and test-day logistics."
 meta: "Condensed reference"
 tags: ["study", "guide"]
 ---
-# Cheat sheet: Architect – Foundations
+## Cheat sheet: Architect – Foundations
 
 Everything worth holding in your head the hour before the exam, on one page. Facts come from the [official exam guide](/ai-certification-preparation/exams/cca-f/study-materials/); the rules of thumb are the maintainer's, distilled from the official rationales.
 
@@ -102,4 +103,4 @@ Move on within the block and come back. Scenario questions are mutually reinforc
 
 ---
 
-Facts last verified against the official sources on 2026-09-18. [Study Guides](/ai-certification-preparation/exams/cca-f/study-guides/) · [Exam Notes](/ai-certification-preparation/exams/cca-f/exam-notes/) · [Sample Questions](/ai-certification-preparation/exams/cca-f/sample-questions/) · [Mock Test](/ai-certification-preparation/exams/cca-f/mock-test/) · [Exam Center](/ai-certification-preparation/)
+Facts last verified against the official sources on 2026-09-18. Official docs: [Anthropic Platform Docs](https://platform.claude.com/docs) · [Claude Code Docs](https://code.claude.com/docs) · [MCP Docs](https://modelcontextprotocol.io/docs). Site links: [Study Guides](/ai-certification-preparation/exams/cca-f/study-guides/) · [Exam Notes](/ai-certification-preparation/exams/cca-f/exam-notes/) · [Sample Questions](/ai-certification-preparation/exams/cca-f/sample-questions/) · [Mock Test](/ai-certification-preparation/exams/cca-f/mock-test/) · [Exam Center](/ai-certification-preparation/)

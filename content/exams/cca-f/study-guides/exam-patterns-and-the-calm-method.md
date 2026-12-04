@@ -6,8 +6,8 @@ tags: ["study-guide", "exam-patterns", "cheat-sheet", "calm-method", "cca-f"]
 weight: 5
 ---
 
-# Claude Certified Architect – Foundations
-## Exam Patterns, Cheat Sheet & The Calm Method
+## Claude Certified Architect – Foundations
+### Exam Patterns, Cheat Sheet & The Calm Method
 
 > **Read this first.**  
 > What follows is built from official Anthropic exam guide summaries and scenario-based certification architectural patterns. The patterns and questions are **practical architectural frameworks and original practice**, designed to test judgment and root-cause decision making. Sites that promise "real exam questions" are selling dumps: skip them. They break exam rules, and this exam tests judgment, so memorised answers will not help.  
@@ -26,9 +26,9 @@ The five domains and their weights:
 | Domain | Weight |
 |---|---|
 | 1. Agentic architecture & orchestration | 27% |
-| 2. Claude Code configuration & workflows | 20% |
-| 3. Prompt engineering & structured output | 20% |
-| 4. Tool design & MCP integration | 18% |
+| 2. Tool design & MCP integration | 18% |
+| 3. Claude Code configuration & workflows | 20% |
+| 4. Prompt engineering & structured output | 20% |
 | 5. Context management & reliability | ≈15% (the remainder) |
 
 Reported scenarios include a **customer support resolution agent**, a **multi-agent research system**, **Claude Code in CI**, and **structured data extraction**. Expect a random subset on test day, so study them all.
@@ -376,3 +376,11 @@ Panic makes smart people pick the flashy answer. A fixed routine keeps you stead
 - Flag and skip anything taking over 2 minutes.
 - In the final review pass, change an answer only when you can state the concrete reason in one sentence.
 - Remember: you are being asked, again and again, the same thing: *Which option fixes the real problem, reliably, without unnecessary complexity?*
+
+---
+
+## 12. Official Documentation References
+
+- [Claude API & Agent SDK Documentation](https://platform.claude.com/docs) — Official Anthropic API, tool use, structured outputs, and Agent SDK guides.
+- [Claude Code Documentation](https://code.claude.com/docs) — Official `CLAUDE.md` hierarchy, `.claude/rules/`, slash commands, hooks, and CI workflows.
+- [Model Context Protocol (MCP) Specification](https://modelcontextprotocol.io/docs) — Official MCP server, resource, tool schema, and transport architecture docs.

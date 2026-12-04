@@ -4,7 +4,7 @@ description: "Exam guide, study materials, practice questions, and mock tests fo
 layout: "single"
 ---
 
-<p class="exam-lead">Study guide and practice library for the Anthropic <strong>Claude Certified Architect — Foundations (CCAR-F)</strong> certification (formerly CCA-F). Practise agentic architecture, tool design, Model Context Protocol (MCP), Claude Code workflows, and prompt engineering with {{< published-question-count exam="cca-f" >}} practice questions.</p>
+<p class="exam-lead"><strong>Claude Certified Architect — Foundations (CCAR-F, formerly CCA-F)</strong> is Anthropic's proctored, foundations-level certification for engineers building production agentic systems and Model Context Protocol (MCP) integrations. Delivered through Pearson VUE, the official exam comprises 60 items in 120 minutes of testing time (~135 minutes seat time), costs $125 USD, and requires a scaled score of 720 on a 100–1000 scale across five domains: Agentic Architecture &amp; Orchestration (27%), Claude Code Configuration &amp; Workflows (20%), Prompt Engineering &amp; Structured Output (20%), Tool Design &amp; MCP Integration (18%), and Context Management &amp; Reliability (15%). This independent hub provides {{< published-question-count exam="cca-f" >}} practice questions, a timed mock test, and domain study guides grounded in <a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification" target="_blank" rel="noopener noreferrer">Anthropic's official certification portal</a> and <a href="https://platform.claude.com/docs" target="_blank" rel="noopener noreferrer">Claude API documentation</a>.</p>
 
 <div class="exam-cta-row">
   <a class="reveal-btn" href="{{< relref "/exams/cca-f/sample-questions/_index.md" >}}">Start practising</a>
@@ -83,5 +83,18 @@ layout: "single"
     <p>Summaries of community write-ups on exam structure, cost, and preparation, hosted on this site.</p>
   </a>
 </div>
+
+---
+
+## Frequently Asked Questions
+
+### What is the passing score and cost for Claude Certified Architect — Foundations (CCAR-F)?
+The CCAR-F exam requires a scaled passing score of **720 out of 1000** (100–1000 scale) and costs **$125 USD** per attempt through Pearson VUE. Each test attempt spans 120 minutes across 60 scenario-based items.
+
+### Which domain carries the highest weight on the CCAR-F exam?
+**Domain 1: Agentic Architecture &amp; Orchestration** carries the highest weight at **27%**, followed by **Claude Code Configuration &amp; Workflows (20%)** and **Prompt Engineering &amp; Structured Output (20%)**.
+
+### How do I practice for CCAR-F without memorizing exam dumps?
+Use scenario-first decision analysis (such as the CALM method and 21 Golden Rules) combined with the {{< published-question-count exam="cca-f" >}} practice questions and official [Claude Code](https://code.claude.com/docs) and [MCP](https://modelcontextprotocol.io/docs) documentation to reason deterministically about root causes.
 
 <p class="exam-disclaimer">Disclaimer: This is an unofficial, independent preparation handbook. It is not affiliated with or endorsed by Anthropic.</p>

@@ -3,13 +3,13 @@ title: "Architect Foundations Scenario & Theory Manual"
 meta: "3400 lines · API, Agent SDK, MCP, Claude Code, hooks, sessions"
 tags: ["study", "guide"]
 ---
-# Claude Certified Architect — Foundations Certification
+## Claude Certified Architect — Foundations Certification
 
-## Study Guide (Based on the Official Exam Guide)
+### Study Guide (Based on the Official Exam Guide)
 
 ---
 
-## Introduction
+### Introduction
 
 The **Claude Certified Architect — Foundations** certification confirms that a specialist can make sound trade-off decisions when implementing real-world Claude-based solutions. The exam assesses foundational knowledge of Claude Code, the Claude Agent SDK, the Claude API, and the Model Context Protocol (MCP)—the core technologies for building production applications with Claude.
 
@@ -17,7 +17,7 @@ The exam questions are based on realistic industry scenarios: building agentic s
 
 ---
 
-## Target Candidate
+### Target Candidate
 
 The ideal candidate is a **solution architect** who designs and ships production applications with Claude. You should have at least 6 months of hands-on experience with:
 
@@ -31,7 +31,7 @@ The ideal candidate is a **solution architect** who designs and ships production
 
 ---
 
-## Exam Format
+### Exam Format
 
 | Parameter | Value |
 |---|---|
@@ -42,7 +42,7 @@ The ideal candidate is a **solution architect** who designs and ships production
 
 ---
 
-## Exam Content: 5 Domains
+### Exam Content: 5 Domains
 
 | Domain | Weight |
 |---|---|
@@ -54,35 +54,35 @@ The ideal candidate is a **solution architect** who designs and ships production
 
 ---
 
-## Exam Scenarios
+### Exam Scenarios
 
-### Scenario 1: Customer Support Agent
+#### Scenario 1: Customer Support Agent
 You build an agent to handle returns, billing disputes, and account issues using the Claude Agent SDK. The agent uses MCP tools (`get_customer`, `lookup_order`, `process_refund`, `escalate_to_human`). The target is 80%+ first-contact resolution with appropriate escalation.
 
-### Scenario 2: Code Generation with Claude Code
+#### Scenario 2: Code Generation with Claude Code
 You use Claude Code to accelerate development: code generation, refactoring, debugging, documentation. You need to integrate it with custom slash commands and CLAUDE.md configuration, and understand when to use planning mode.
 
-### Scenario 3: Multi-Agent Research System
+#### Scenario 3: Multi-Agent Research System
 A coordinator agent delegates tasks to specialized subagents: web research, document analysis, synthesis, and report generation. The system must produce complete reports with citations.
 
-### Scenario 4: Developer Productivity Tools
+#### Scenario 4: Developer Productivity Tools
 The agent helps engineers explore unfamiliar codebases, generate boilerplate code, and automate routine tasks. Built-in tools (Read, Write, Bash, Grep, Glob) and MCP servers are used.
 
-### Scenario 5: Claude Code for Continuous Integration
+#### Scenario 5: Claude Code for Continuous Integration
 Integrate Claude Code into a CI/CD pipeline for automated code reviews, test generation, and pull request feedback. Prompts must be designed to minimize false positives.
 
-### Scenario 6: Structured Data Extraction
+#### Scenario 6: Structured Data Extraction
 The system extracts information from unstructured documents, validates output with JSON schemas, and maintains high accuracy. It must correctly handle edge cases.
 
-### Scenario 7: Conversational AI Architecture Patterns
+#### Scenario 7: Conversational AI Architecture Patterns
 You design multi-turn conversational systems covering context window management, instruction persistence across turns, memory strategies, tool design for safe execution, and handling ambiguous or conflicting user inputs.
 
-### Scenario 8: Agentic AI Tools *(content missing — help us fill it in!)*
-This scenario has been reported by exam candidates but is not yet covered in this guide. If you have encountered questions from this scenario on the real exam, please share them in repository issues so we can add full coverage. Your contribution will help everyone preparing for the exam.
+#### Scenario 8: Agentic AI Tools & MCP Integration Patterns
+You evaluate and design tool interfaces, Model Context Protocol (MCP) server integrations, tool description disambiguation, structured `isError` responses, and built-in Claude Code tool selection (`Read`, `Edit`, `Write`, `Grep`, `Glob`, `Bash`) to prevent tool-selection collisions and enforce deterministic input schemas.
 
 ---
 
-# Official Documentation
+## Official Documentation
 
 | Resource | URL |
 |---|---|
@@ -112,17 +112,17 @@ This scenario has been reported by exam candidates but is not yet covered in thi
 
 ---
 
-# PART I: THEORY FOUNDATIONS
+## PART I: THEORY FOUNDATIONS
 
 This part covers all the theory you need to pass the exam successfully. The material is organized by technologies and concepts rather than by exam domains—this helps you build a deeper understanding of each topic.
 
 ---
 
-# Chapter 1: Claude API — Fundamentals of Model Interaction
+## Chapter 1: Claude API — Fundamentals of Model Interaction
 
 > Documentation: [Messages API](https://platform.claude.com/docs/en/api/messages) | [Prompt Engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 
-## 1.1 API Request Structure
+### 1.1 API Request Structure
 
 The Claude API follows a request–response model. Each request to the Claude Messages API includes:
 
@@ -149,7 +149,7 @@ The Claude API follows a request–response model. Each request to the Claude Me
 - `tools` — definitions of available tools
 - `tool_choice` — tool selection strategy
 
-## 1.2 Message Roles
+### 1.2 Message Roles
 
 The `messages` array uses two conversational roles plus one instructional role:
 - `user` — user messages, including tool results (sent as a `tool_result` content block within a `user`-role message, not as a separate `tool` role)
@@ -179,7 +179,7 @@ Tool results are not sent as a role: `"tool"` message. They're sent as a `user`-
 
 **Critically important:** on every API request you must send the **full conversation history**. The model does not persist state between requests—each call is independent.
 
-## 1.3 The `stop_reason` Field in the Response
+### 1.3 The `stop_reason` Field in the Response
 
 The Claude API response includes `stop_reason`, which indicates why the model stopped generating:
 
@@ -192,7 +192,7 @@ The Claude API response includes `stop_reason`, which indicates why the model st
 
 For agentic systems, `"tool_use"` and `"end_turn"` are the most important—they control the agent loop.
 
-## 1.4 System Prompt
+### 1.4 System Prompt
 
 The system prompt is a special instruction that defines context and behavioral rules. It:
 - Is not part of the `messages` array; it is passed separately in the `system` field
@@ -202,7 +202,7 @@ The system prompt is a special instruction that defines context and behavioral r
 
 **Important for the exam:** system prompt wording can create unintended tool associations. For example, an instruction like “always verify the customer” can cause the model to overuse `get_customer`, even when it is unnecessary.
 
-## 1.5 Context Window
+### 1.5 Context Window
 
 The context window is the total amount of text (in tokens) the model can process at once. It includes:
 - The system prompt
@@ -220,15 +220,15 @@ The context window is the total amount of text (in tokens) the model can process
 
 ---
 
-# Chapter 2: Tools and `tool_use`
+## Chapter 2: Tools and `tool_use`
 
 > Documentation: [Tool Use](https://platform.claude.com/docs/en/build-with-claude/tool-use)
 
-## 2.1 What is `tool_use`
+### 2.1 What is `tool_use`
 
 `tool_use` is a mechanism that allows Claude to call external functions. The model does not run code directly—it generates a structured tool call request; your code executes it and returns the result.
 
-## 2.2 Tool Definition
+### 2.2 Tool Definition
 
 Each tool is defined using a JSON schema:
 
@@ -261,7 +261,7 @@ Each tool is defined using a JSON schema:
 
 4. **Built-in tools vs MCP tools:** agents may prefer built-in tools (Read, Grep) over MCP tools with similar functionality. To prevent this, strengthen MCP tool descriptions—highlight concrete advantages, unique data, or context that built-in tools cannot provide.
 
-## 2.3 The `tool_choice` Parameter
+### 2.3 The `tool_choice` Parameter
 
 `tool_choice` controls how the model selects tools:
 
@@ -275,7 +275,7 @@ Each tool is defined using a JSON schema:
 - `tool_choice: "any"` + multiple extraction tools → the model picks the best one, but you still get structured output
 - Forced selection → when you must guarantee a specific first action (e.g., `extract_metadata` before enrichment)
 
-## 2.4 JSON Schemas for Structured Output
+### 2.4 JSON Schemas for Structured Output
 
 Using `tool_use` with JSON schemas is the **most reliable** way to obtain structured output from Claude. It:
 - Guarantees syntactically valid JSON (no missing braces, no trailing commas)
@@ -320,7 +320,7 @@ Using `tool_use` with JSON schemas is the **most reliable** way to obtain struct
 3. **Enums with `"other"`:** add `"other"` + a detail string to avoid losing data outside your predefined categories.
 4. **Enum `"unclear"`:** for cases where the model cannot confidently pick a category—honest `"unclear"` is better than a wrong category.
 
-## 2.5 Syntax vs Semantic Errors
+### 2.5 Syntax vs Semantic Errors
 
 | Error type | Example | Mitigation |
 |---|---|---|
@@ -329,11 +329,11 @@ Using `tool_use` with JSON schemas is the **most reliable** way to obtain struct
 
 ---
 
-# Chapter 3: Claude Agent SDK — Building Agentic Systems
+## Chapter 3: Claude Agent SDK — Building Agentic Systems
 
 > Documentation: [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) | [Hooks](https://platform.claude.com/docs/en/agent-sdk/hooks) | [Subagents](https://platform.claude.com/docs/en/agent-sdk/subagents) | [Sessions](https://platform.claude.com/docs/en/agent-sdk/sessions)
 
-## 3.1 What is an Agentic Loop
+### 3.1 What is an Agentic Loop
 
 The agentic loop is the core pattern for autonomous task execution. The model doesn't just answer—it performs a sequence of actions:
 
@@ -355,7 +355,7 @@ The agentic loop is the core pattern for autonomous task execution. The model do
 
 **Correct approach:** the only reliable completion signal is `stop_reason == "end_turn"`.
 
-## 3.2 `AgentDefinition` Configuration
+### 3.2 `AgentDefinition` Configuration
 
 `AgentDefinition` is the agent configuration object in the Claude Agent SDK:
 
@@ -375,7 +375,7 @@ agent = AgentDefinition(
 - `system_prompt` — system prompt with instructions
 - `allowed_tools` — list of allowed tools (principle of least privilege)
 
-## 3.3 Hub-and-Spoke: Coordinator and Subagents
+### 3.3 Hub-and-Spoke: Coordinator and Subagents
 
 A multi-agent architecture is typically built as a hub-and-spoke topology:
 
@@ -400,7 +400,7 @@ A multi-agent architecture is typically built as a hub-and-spoke topology:
 - Subagents do not share memory across calls
 - All communication flows through the coordinator (for observability and error control)
 
-## 3.4 The `Task` Tool for Spawning Subagents
+### 3.4 The `Task` Tool for Spawning Subagents
 
 Subagents are spawned via the `Task` tool:
 
@@ -434,7 +434,7 @@ Task 3: "Search for articles about Z"
 # All three run concurrently
 ```
 
-## 3.5 Hooks in the Agent SDK
+### 3.5 Hooks in the Agent SDK
 
 Hooks allow interception and transformation at specific points in the agent lifecycle.
 
@@ -469,11 +469,11 @@ def enforce_refund_limit(tool_call):
 
 **Rule:** when failure has financial, legal, or safety consequences—use hooks, not prompts.
 
-# Chapter 4: Model Context Protocol (MCP)
+## Chapter 4: Model Context Protocol (MCP)
 
 > Documentation: [MCP](https://modelcontextprotocol.io/) | [Tools](https://modelcontextprotocol.io/docs/concepts/tools) | [Resources](https://modelcontextprotocol.io/docs/concepts/resources) | [Servers](https://modelcontextprotocol.io/docs/concepts/servers)
 
-## 4.1 What is MCP
+### 4.1 What is MCP
 
 The Model Context Protocol (MCP) is an open protocol for connecting external systems to Claude. MCP defines three primary resource types:
 
@@ -481,14 +481,14 @@ The Model Context Protocol (MCP) is an open protocol for connecting external sys
 2. **Resources** — data the agent can read for context (documentation, database schemas, content catalogs)
 3. **Prompts** — predefined prompt templates for common tasks
 
-## 4.2 MCP Servers
+### 4.2 MCP Servers
 
 An MCP server is a process that implements the MCP protocol and provides tools/resources. When you connect to an MCP server:
 - All tools are discovered automatically
 - Tools from all connected servers are available at once
 - Tool descriptions determine how the model will use them
 
-## 4.3 Configuring MCP Servers
+### 4.3 Configuring MCP Servers
 
 **Project configuration (`.mcp.json`)** — for team usage:
 
@@ -527,7 +527,7 @@ An MCP server is a process that implements the MCP protocol and provides tools/r
 - For standard integrations (Jira, GitHub, Slack), prefer existing community MCP servers
 - Build your own servers only for unique, team-specific workflows
 
-## 4.4 The `isError` Flag in MCP
+### 4.4 The `isError` Flag in MCP
 
 When an MCP tool encounters an error, it uses `isError: true` in the response. This signals to the agent that the call failed.
 
@@ -557,7 +557,7 @@ When an MCP tool encounters an error, it uses `isError: true` in the response. T
 
 A generic error gives the agent no information for decision-making—should it retry, change the query, or escalate?
 
-## 4.5 MCP Resources
+### 4.5 MCP Resources
 
 Resources are data that an agent can request to get context without taking actions:
 
@@ -570,11 +570,11 @@ Resources are data that an agent can request to get context without taking actio
 
 ---
 
-# Chapter 5: Claude Code — Configuration and Workflows
+## Chapter 5: Claude Code — Configuration and Workflows
 
 > Documentation: [Claude Code](https://code.claude.com/docs/en/overview) | [Memory / CLAUDE.md](https://code.claude.com/docs/en/memory) | [Skills](https://code.claude.com/docs/en/skills) | [MCP](https://code.claude.com/docs/en/mcp) | [Hooks](https://code.claude.com/docs/en/hooks) | [Sub-agents](https://code.claude.com/docs/en/sub-agents) | [GitHub Actions](https://code.claude.com/docs/en/github-actions) | [Headless](https://code.claude.com/docs/en/headless)
 
-## 5.1 The CLAUDE.md Hierarchy
+### 5.1 The CLAUDE.md Hierarchy
 
 CLAUDE.md is the instruction file(s) for Claude Code. There is a three-level hierarchy:
 
@@ -596,7 +596,7 @@ CLAUDE.md is the instruction file(s) for Claude Code. There is a three-level hie
 
 **Common mistake:** a new team member does not receive project instructions because they were placed in `~/.claude/CLAUDE.md` (user-level) instead of `.claude/CLAUDE.md` (project-level).
 
-## 5.2 `@path` Syntax (File Imports)
+### 5.2 `@path` Syntax (File Imports)
 
 CLAUDE.md can reference external files using `@path`, making configuration modular:
 
@@ -616,7 +616,7 @@ Project overview is in @README.md and dependencies are in @package.json
 
 This avoids duplication and lets each package include only relevant standards.
 
-## 5.3 The `.claude/rules/` Directory
+### 5.3 The `.claude/rules/` Directory
 
 `.claude/rules/` is an alternative to a monolithic CLAUDE.md, used to organize rules by topic:
 
@@ -658,7 +658,7 @@ Do not mock the database—use a test database.
 - `.claude/rules/` with `paths` — when conventions apply to files spread across many directories (tests, migrations)
 - Directory-level CLAUDE.md — when conventions are tied to a specific directory and are not needed elsewhere
 
-## 5.4 Custom Slash Commands and Skills
+### 5.4 Custom Slash Commands and Skills
 
 > **Note:** in the current Claude Code version, custom commands (`.claude/commands/`) are unified with skills (`.claude/skills/`). Both formats create `/name` commands. The exam guide references `.claude/commands/`—that format is still supported.
 
@@ -688,7 +688,7 @@ Slash commands are reusable prompt templates invoked via `/name`:
 - Personal commands not shared via VCS
 - For individual workflows
 
-## 5.5 Skills — `.claude/skills/`
+### 5.5 Skills — `.claude/skills/`
 
 Skills are advanced commands configured via SKILL.md frontmatter:
 
@@ -718,7 +718,7 @@ Output a report on dependencies and architectural patterns.
 **Personal skills (`~/.claude/skills/`):**
 - Create personal variants under different names so you don't affect teammates
 
-## 5.6 Planning Mode vs Direct Execution
+### 5.6 Planning Mode vs Direct Execution
 
 **Planning mode:**
 - The model only investigates and plans; it does not make changes
@@ -748,14 +748,14 @@ Output a report on dependencies and architectural patterns.
 - Returns only a summary
 - Prevents context-window exhaustion in multi-phase tasks
 
-## 5.7 The `/compact` Command
+### 5.7 The `/compact` Command
 
 `/compact` is a built-in command for compressing context:
 - Summarizes prior history to free up the context window
 - Used in long investigation sessions when the context fills up with verbose tool output
 - Risk: exact numeric values, dates, and specific details can be lost during summarization
 
-## 5.8 The `/memory` Command
+### 5.8 The `/memory` Command
 
 `/memory` is a built-in command for managing memory between sessions:
 - Opens the `CLAUDE.md` file for editing, allowing you to save notes, preferences, and context
@@ -763,7 +763,7 @@ Output a report on dependencies and architectural patterns.
 - Useful for storing project conventions, user preferences, frequently used commands, and current work context
 - Alternative to re-explaining the same instructions in every session
 
-## 5.9 Claude Code CLI for CI/CD
+### 5.9 Claude Code CLI for CI/CD
 
 **The `-p` (or `--print`) flag:**
 
@@ -791,7 +791,7 @@ The same Claude session that generated code is often less effective at reviewing
 **Preventing duplicate comments:**
 When re-reviewing after new commits, include prior review results in context and instruct Claude to report only new or unresolved issues.
 
-## 5.10 `fork_session` and Session Management
+### 5.10 `fork_session` and Session Management
 
 **`--resume <session-name>`** resumes a named session:
 
@@ -825,11 +825,11 @@ Redux            Context API
 
 ---
 
-# Chapter 6: Prompt Engineering — Advanced Techniques
+## Chapter 6: Prompt Engineering — Advanced Techniques
 
 > Documentation: [Prompt Engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) | [Anthropic Cookbook](https://github.com/anthropics/anthropic-cookbook)
 
-## 6.1 Few-shot Prompting
+### 6.1 Few-shot Prompting
 
 Few-shot prompting is the inclusion of 2–4 input/output examples in a prompt to demonstrate the expected behavior.
 
@@ -910,7 +910,7 @@ Normalization:
 
 This prevents semantic errors where the JSON is syntactically valid but values are inconsistent.
 
-## 6.2 Explicit Criteria vs Vague Instructions
+### 6.2 Explicit Criteria vs Vague Instructions
 
 **Bad (vague):**
 
@@ -949,7 +949,7 @@ LOW: Code quality
   Example: Duplication, suboptimal algorithm for small data
 ```
 
-## 6.3 Prompt Chaining
+### 6.3 Prompt Chaining
 
 Prompt chaining breaks a complex task into a sequence of focused steps:
 
@@ -973,7 +973,7 @@ Step 3: Integration pass (cross-file dependencies)
 - **Prompt chaining** — predictable, repeatable tasks (code review, file migrations)
 - **Dynamic decomposition** — open-ended investigations where subtasks become clear only during execution
 
-## 6.4 The “Interview” Pattern
+### 6.4 The “Interview” Pattern
 
 Before implementing a solution, Claude asks clarifying questions:
 
@@ -990,7 +990,7 @@ Claude: "Before implementing caching for the API, a few questions:
 - Tasks with non-obvious implications (cache strategies, failure modes)
 - Multiple viable approaches where the best choice depends on context
 
-## 6.5 Validation and Retry-with-Feedback
+### 6.5 Validation and Retry-with-Feedback
 
 When extracted data fails validation:
 
@@ -1019,7 +1019,7 @@ Pydantic is a Python library for schema-based data validation. For the exam, the
 - **Validate–retry loops:** on Pydantic validation failure, construct an error message and re-prompt Claude with the error context
 - **JSON Schema generation:** Pydantic models can generate JSON Schema for `tool_use`, providing a single source of truth
 
-## 6.6 Self-correction
+### 6.6 Self-correction
 
 A pattern for detecting internal contradictions:
 
@@ -1039,11 +1039,11 @@ The model extracts both the stated value and a computed value—if they differ, 
 
 ---
 
-# Chapter 7: Message Batches API
+## Chapter 7: Message Batches API
 
 > Documentation: [Message Batches](https://platform.claude.com/docs/en/build-with-claude/message-batches)
 
-## 7.1 Overview
+### 7.1 Overview
 
 The Message Batches API lets you submit batches of requests for asynchronous processing:
 
@@ -1054,7 +1054,7 @@ The Message Batches API lets you submit batches of requests for asynchronous pro
 | Multi-turn tool calling | **Not supported** (one request = one response) |
 | Correlation | `custom_id` field to link request and response |
 
-## 7.2 When to Use Batch API vs Synchronous API
+### 7.2 When to Use Batch API vs Synchronous API
 
 | Task | API | Why |
 |---|---|---|
@@ -1064,7 +1064,7 @@ The Message Batches API lets you submit batches of requests for asynchronous pro
 | Interactive code review | **Synchronous** | Immediate response required |
 | Processing 10,000 documents | **Batch** | Bulk processing; savings are significant |
 
-## 7.3 Using `custom_id`
+### 7.3 Using `custom_id`
 
 ```json
 {
@@ -1082,7 +1082,7 @@ The Message Batches API lets you submit batches of requests for asynchronous pro
 - On failure, re-submit only the failed documents
 - Avoid re-processing successful documents
 
-## 7.4 Handling Failures in Batches
+### 7.4 Handling Failures in Batches
 
 1. Submit a batch of 100 documents
 2. 95 succeed; 5 fail (context limit exceeded)
@@ -1090,7 +1090,7 @@ The Message Batches API lets you submit batches of requests for asynchronous pro
 4. Modify strategy (e.g., split long documents into chunks)
 5. Re-submit only the 5 failed documents
 
-## 7.5 SLA Planning
+### 7.5 SLA Planning
 
 If you need a result in 30 hours and the Batch API can take up to 24 hours:
 - Submission window: 30 - 24 = **6 hours**
@@ -1099,9 +1099,9 @@ If you need a result in 30 hours and the Batch API can take up to 24 hours:
 
 ---
 
-# Chapter 8: Task Decomposition Strategies
+## Chapter 8: Task Decomposition Strategies
 
-## 8.1 Fixed Pipelines (Prompt Chaining)
+### 8.1 Fixed Pipelines (Prompt Chaining)
 
 Each step is defined in advance:
 
@@ -1114,7 +1114,7 @@ Document -> Metadata extraction -> Data extraction -> Validation -> Enrichment -
 - All steps are known up front
 - You need stability and reproducibility
 
-## 8.2 Dynamic Adaptive Decomposition
+### 8.2 Dynamic Adaptive Decomposition
 
 Subtasks are generated based on intermediate results:
 
@@ -1132,7 +1132,7 @@ Subtasks are generated based on intermediate results:
 - When the full scope is unknown up front
 - When each step depends on the results of the previous step
 
-## 8.3 Multi-pass Code Review
+### 8.3 Multi-pass Code Review
 
 For pull requests with 10+ files:
 
@@ -1152,9 +1152,9 @@ Pass 2 (integration): Analyze relationships between files
 
 ---
 
-# Chapter 9: Escalation and Human-in-the-Loop
+## Chapter 9: Escalation and Human-in-the-Loop
 
-## 9.1 When to Escalate to a Human
+### 9.1 When to Escalate to a Human
 
 **Escalation triggers (clear rules):**
 
@@ -1174,7 +1174,7 @@ Pass 2 (integration): Analyze relationships between files
 | Model self-rated confidence (1–10) | The model can be confidently wrong; calibration is poor |
 | An automatic classifier | Overengineering; may require training data you don’t have |
 
-## 9.2 Escalation Patterns
+### 9.2 Escalation Patterns
 
 **Immediate escalation:**
 
@@ -1212,7 +1212,7 @@ Policy: covers price adjustments only on your own site
 Agent: [escalates — policy does not cover competitor price matching]
 ```
 
-## 9.3 Structured Handoff Protocols
+### 9.3 Structured Handoff Protocols
 
 On escalation, the agent should pass a structured summary to a human:
 
@@ -1236,7 +1236,7 @@ On escalation, the agent should pass a structured summary to a human:
 
 The human operator does not have access to the full conversation transcript—they only see this summary. Therefore it must be complete and self-contained.
 
-## 9.4 Confidence Calibration and Human Oversight
+### 9.4 Confidence Calibration and Human Oversight
 
 For data extraction systems:
 
@@ -1253,9 +1253,9 @@ For data extraction systems:
 
 ---
 
-# Chapter 10: Error Handling in Multi-agent Systems
+## Chapter 10: Error Handling in Multi-agent Systems
 
-## 10.1 Error Categories
+### 10.1 Error Categories
 
 | Category | Examples | Retryable | Agent action |
 |---|---|---|---|
@@ -1264,7 +1264,7 @@ For data extraction systems:
 | **Business** | Policy violation, threshold exceeded | No | Explain to the user; propose an alternative |
 | **Permission** | Access denied | No | Escalate |
 
-## 10.2 Error-handling Anti-patterns
+### 10.2 Error-handling Anti-patterns
 
 | Anti-pattern | Problem | Correct approach |
 |---|---|---|
@@ -1273,7 +1273,7 @@ For data extraction systems:
 | Aborting the whole workflow on one failure | You lose all partial results | Continue with partial results; annotate gaps |
 | Infinite retries inside a subagent | Latency and wasted resources | Local recovery (1–2 retries), then propagate to coordinator |
 
-## 10.3 A Structured Subagent Error
+### 10.3 A Structured Subagent Error
 
 ```json
 {
@@ -1297,7 +1297,7 @@ This provides the coordinator with the information needed to decide:
 - Delegate to a different subagent?
 - Continue without this section and annotate the gap?
 
-## 10.4 Coverage Annotations in the Final Synthesis
+### 10.4 Coverage Annotations in the Final Synthesis
 
 ```markdown
 ## Report: AI Impact on Creative Industries
@@ -1315,9 +1315,9 @@ This provides the coordinator with the information needed to decide:
 
 ---
 
-# Chapter 11: Context Management in Production Systems
+## Chapter 11: Context Management in Production Systems
 
-## 11.1 Extract Facts into a Separate Block
+### 11.1 Extract Facts into a Separate Block
 
 Instead of relying on conversation history (which degrades during summarization), extract key facts into a structured block:
 
@@ -1335,7 +1335,7 @@ Status: Pending manager approval
 
 Include this block in every prompt, regardless of how history is summarized.
 
-## 11.2 Trimming Tool Results
+### 11.2 Trimming Tool Results
 
 If `lookup_order` returns 40+ fields but you only need 5 for the current task:
 
@@ -1354,7 +1354,7 @@ def trim_order_fields(result):
 
 This conserves context and reduces noise.
 
-## 11.3 Position-aware Input
+### 11.3 Position-aware Input
 
 Place critical information with the lost-in-the-middle effect in mind:
 
@@ -1372,7 +1372,7 @@ Found 3 critical vulnerabilities...
 Priority: fix auth.ts vulnerabilities before merge.
 ```
 
-## 11.4 Scratchpad Files
+### 11.4 Scratchpad Files
 
 In long investigations, the agent can write key findings to a scratchpad file:
 
@@ -1387,7 +1387,7 @@ In long investigations, the agent can write key findings to a scratchpad file:
 
 When context degrades (or in a new session), the agent can consult the scratchpad instead of re-running discovery.
 
-## 11.5 Delegating to Subagents to Protect Context
+### 11.5 Delegating to Subagents to Protect Context
 
 ```
 Main agent: "Investigate dependencies of the payments module"
@@ -1405,7 +1405,7 @@ In multi-agent systems, each subagent operates within a limited context budget�
 - Instruct the subagent to return structured results, not raw data dumps
 - Use `allowedTools` to limit the subagent’s toolset—fewer tools means fewer distractions and lower context cost
 
-## 11.6 Structured State Persistence (for crash recovery)
+### 11.6 Structured State Persistence (for crash recovery)
 
 Each agent exports its state to a known location:
 
@@ -1434,9 +1434,9 @@ The coordinator loads a manifest on resume:
 
 ---
 
-# Chapter 12: Preserving Provenance
+## Chapter 12: Preserving Provenance
 
-## 12.1 The Attribution Loss Problem
+### 12.1 The Attribution Loss Problem
 
 When summarizing results from multiple sources, the “claim → source” link can be lost:
 
@@ -1453,7 +1453,7 @@ Good:
 }
 ```
 
-## 12.2 Handling Conflicting Data
+### 12.2 Handling Conflicting Data
 
 When two sources provide different values:
 
@@ -1481,7 +1481,7 @@ When two sources provide different values:
 
 Do not arbitrarily choose one value. Preserve both with attribution and let the coordinator decide.
 
-## 12.3 Include Dates for Correct Interpretation
+### 12.3 Include Dates for Correct Interpretation
 
 Without dates, temporal differences can be misinterpreted as contradictions:
 
@@ -1490,7 +1490,7 @@ Bad: "Source A says 10%, source B says 15%. Contradiction."
 Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth over a year."
 ```
 
-## 12.4 Render by Content Type
+### 12.4 Render by Content Type
 
 Don’t force everything into one format:
 - Financial data -> tables
@@ -1500,9 +1500,9 @@ Don’t force everything into one format:
 
 ---
 
-# Chapter 13: Claude Code Built-in Tools
+## Chapter 13: Claude Code Built-in Tools
 
-## 13.1 Tool Selection Reference
+### 13.1 Tool Selection Reference
 
 | Task | Tool | Example |
 |---|---|---|
@@ -1513,7 +1513,7 @@ Don’t force everything into one format:
 | Edit an existing file precisely | **Edit** | Replace a specific snippet via unique text match |
 | Run a shell command | **Bash** | git, npm, run tests, build |
 
-## 13.2 Incremental Investigation Strategy
+### 13.2 Incremental Investigation Strategy
 
 Do not read all files at once. Build understanding incrementally:
 
@@ -1525,7 +1525,7 @@ Do not read all files at once. Build understanding incrementally:
 5. Repeat until you have a complete picture
 ```
 
-## 13.3 Fallback: Read + Write Instead of Edit
+### 13.3 Fallback: Read + Write Instead of Edit
 
 When Edit fails due to a non-unique text match:
 1. Read — load the full file content
@@ -1534,251 +1534,251 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-# PART II: EXAM DOMAIN NOTES
+## PART II: EXAM DOMAIN NOTES
 
 ---
 
-# Domain 1: Agent Architecture and Orchestration (27%)
+## Domain 1: Agent Architecture and Orchestration (27%)
 
-## 1.1 Designing Agentic Loops for Autonomous Task Execution
+### 1.1 Designing Agentic Loops for Autonomous Task Execution
 
-### Key knowledge:
+#### Key knowledge:
 - Agent loop lifecycle: send a Claude request, check `stop_reason` (`"tool_use"` vs `"end_turn"`), execute tools, return results for the next iteration
 - Tool results are appended to the conversation history so the model can decide the next action
 - Model-driven decision making (Claude chooses the next tool) vs hard-coded decision trees
 
-### Key skills:
+#### Key skills:
 - Flow control: continue the loop when `stop_reason = "tool_use"` and stop on `"end_turn"`
 - Appending tool results to context between iterations
 - Anti-patterns to avoid: parsing assistant text for completion, using arbitrary iteration limits as the primary stopping mechanism
 
-## 1.2 Orchestrating Multi-agent Systems (Coordinator–Subagent)
+### 1.2 Orchestrating Multi-agent Systems (Coordinator–Subagent)
 
-### Key knowledge:
+#### Key knowledge:
 - Hub-and-spoke architecture: the coordinator owns all inter-agent communication, error handling, and routing
 - Subagents operate with isolated context—they do not automatically inherit the coordinator’s history
 - Coordinator responsibilities: task decomposition, delegation, result aggregation, dynamic selection of subagents
 - Risk of overly narrow decomposition by the coordinator
 
-### Key skills:
+#### Key skills:
 - Split research coverage among subagents to minimize duplication
 - Implement iterative refinement loops (coordinator evaluates synthesis and re-routes tasks)
 - Route all communication through the coordinator for observability
 
-## 1.3 Configuring Subagent Calls, Context Passing, and Spawning
+### 1.3 Configuring Subagent Calls, Context Passing, and Spawning
 
-### Key knowledge:
+#### Key knowledge:
 - `Task` tool spawns subagents; the coordinator’s `allowedTools` must include `"Task"`
 - Subagent context must be explicitly included in the prompt; subagents do not inherit parent context
 - `AgentDefinition` configuration: descriptions, system prompts, tool constraints
 - Session management via `fork_session` for exploring alternatives
 
-### Key skills:
+#### Key skills:
 - Include full outputs from prior agents in the subagent prompt
 - Use structured formats to separate data from metadata when passing context
 - Spawn parallel subagents via multiple `Task` calls in a single coordinator turn
 - Write coordinator prompts in terms of goals and quality criteria rather than step-by-step instructions
 
-## 1.4 Implementing Multi-step Workflows with Enforcement and Handoff Patterns
+### 1.4 Implementing Multi-step Workflows with Enforcement and Handoff Patterns
 
-### Key knowledge:
+#### Key knowledge:
 - The difference between **programmatic enforcement** (hooks, preconditions) and **prompt guidance** for ordering a workflow
 - When you need deterministic guarantees (e.g., identity verification before financial operations), prompts alone are insufficient
 - Structured handoff protocols during escalation (customer ID, reason, recommended action)
 
-### Key skills:
+#### Key skills:
 - Programmatic preconditions that block downstream calls until prior steps are complete (e.g., block `process_refund` until `get_customer` returns a verified ID)
 - Decompose multi-aspect customer requests into separate items
 - Produce structured summaries when escalating to a human
 
-## 1.5 Agent SDK Hooks for Intercepting Tool Calls and Normalizing Data
+### 1.5 Agent SDK Hooks for Intercepting Tool Calls and Normalizing Data
 
-### Key knowledge:
+#### Key knowledge:
 - Hook patterns (e.g., `PostToolUse`) to intercept tool results before the model consumes them
 - Hooks that intercept outgoing calls to enforce compliance rules (e.g., block refunds above a threshold)
 - Hooks provide **deterministic guarantees** vs prompt instructions that provide **probabilistic compliance**
 
-### Key skills:
+#### Key skills:
 - `PostToolUse` hooks for normalizing data formats (Unix timestamps, ISO 8601, numeric status codes)
 - Interception hooks to block policy-violating actions with redirection to escalation
 - Choose hooks over prompts when business rules require guaranteed compliance
 
-## 1.6 Task Decomposition Strategies for Complex Workflows
+### 1.6 Task Decomposition Strategies for Complex Workflows
 
-### Key knowledge:
+#### Key knowledge:
 - **Fixed pipelines** (prompt chaining) vs **dynamic adaptive decomposition** based on intermediate results
 - Prompt chaining: sequential steps (analyze each file separately, then run an integration pass)
 - Adaptive investigation plans that generate subtasks based on what was discovered
 
-### Key skills:
+#### Key skills:
 - Use prompt chaining for predictable multi-aspect reviews; use dynamic decomposition for open-ended investigations
 - Split large code reviews into per-file analysis plus a separate cross-file integration pass
 - Decompose open-ended tasks: map structure first, then build a prioritized plan
 
-## 1.7 Session State, Resuming, and Forking
+### 1.7 Session State, Resuming, and Forking
 
-### Key knowledge:
+#### Key knowledge:
 - `--resume <session-name>` to continue named sessions
 - `fork_session` to create independent investigation branches from shared context
 - The importance of informing the agent about file changes when resuming sessions
 - A new session with a structured summary can be more reliable than resuming with stale results
 
-### Key skills:
+#### Key skills:
 - Use `--resume` to continue named investigation sessions
 - Use `fork_session` to compare approaches in parallel
 - Choose between resuming (context still current) vs starting a new session (results stale)
 
 ---
 
-# Domain 2: Tool Design and MCP Integration (18%)
+## Domain 2: Tool Design and MCP Integration (18%)
 
-## 2.1 Designing Tool Interfaces with Clear Descriptions
+### 2.1 Designing Tool Interfaces with Clear Descriptions
 
-### Key knowledge:
+#### Key knowledge:
 - Tool descriptions are the **primary mechanism** an LLM uses to select tools; minimal descriptions lead to unreliable selection
 - The importance of including input formats, example queries, edge cases, and applicability boundaries
 - Ambiguous or overlapping descriptions cause misrouting
 - System prompt wording can create unintended associations with tools
 
-### Key skills:
+#### Key skills:
 - Write descriptions that clearly distinguish each tool from similar alternatives
 - Rename tools to eliminate functional overlap (e.g., `analyze_content` -> `extract_web_results`)
 - Split general-purpose tools into specialized ones with clear input/output contracts
 
-## 2.2 Implementing Structured Error Responses for MCP Tools
+### 2.2 Implementing Structured Error Responses for MCP Tools
 
-### Key knowledge:
+#### Key knowledge:
 - The `isError` flag in MCP tool responses
 - The difference between **transient errors** (timeouts), **validation errors** (bad input), **business errors** (policy violations), and **access/permission errors**
 - Generic errors ("Operation failed") prevent correct recovery decisions
 - The difference between retryable and non-retryable errors
 
-### Key skills:
+#### Key skills:
 - Return structured metadata such as `errorCategory` (transient/validation/permission), `isRetryable`, and a human-readable message
 - Use `retryable: false` for business-rule violations with clear user-facing explanations
 - Do local recovery inside subagents for transient failures; propagate only errors they cannot resolve
 - Distinguish access failures (retry decision) from valid empty results (no matches)
 
-## 2.3 Allocating Tools Across Agents and Configuring `tool_choice`
+### 2.3 Allocating Tools Across Agents and Configuring `tool_choice`
 
-### Key knowledge:
+#### Key knowledge:
 - Too many tools per agent (e.g., 18 instead of 4–5) **reduces** tool selection reliability
 - Agents with tools outside their specialization tend to misuse them
 - Scoped tool access: only role-relevant tools plus a limited set of cross-role utilities
 - `tool_choice`: `"auto"`, `"any"`, and forced tool selection (`{"type": "tool", "name": "..."}`)
 
-### Key skills:
+#### Key skills:
 - Restrict each subagent’s toolset to what is relevant for its role
 - Replace general tools with constrained alternatives (e.g., `fetch_url` -> `load_document`)
 - Use `tool_choice: "any"` to guarantee a tool call instead of a text answer
 - Force a specific tool to ensure execution order
 
-## 2.4 Integrating MCP Servers into Claude Code and Agent Workflows
+### 2.4 Integrating MCP Servers into Claude Code and Agent Workflows
 
-### Key knowledge:
+#### Key knowledge:
 - MCP server scope: project (`.mcp.json`) for teams vs user (`~/.claude.json`) for experiments
 - Environment variable substitution in `.mcp.json` (e.g., `${GITHUB_TOKEN}`) for secret management
 - Tools from all connected MCP servers are discovered on connection and are available simultaneously
 - MCP resources as “content catalogs” (task summaries, database schemas) to reduce exploratory tool calls
 
-### Key skills:
+#### Key skills:
 - Configure shared MCP servers in project `.mcp.json` with env-var-based tokens
 - Keep personal/experimental servers in `~/.claude.json`
 - Prefer community MCP servers over custom servers for standard integrations
 
-## 2.5 Selecting and Applying Built-in Tools (Read, Write, Edit, Bash, Grep, Glob)
+### 2.5 Selecting and Applying Built-in Tools (Read, Write, Edit, Bash, Grep, Glob)
 
-### Key knowledge:
+#### Key knowledge:
 - **Grep**: search within file contents (function names, error messages, imports)
 - **Glob**: find files by name/extension patterns
 - **Read/Write**: full-file operations; **Edit**: precise changes via unique text matches
 - If Edit fails due to non-unique matches, fall back to Read + Write
 
-### Key skills:
+#### Key skills:
 - Use Grep for content search and Glob for file discovery by patterns
 - Build understanding incrementally: Grep entry points, then Read to trace flows
 - Trace function usage through wrapper modules
 
 ---
 
-# Domain 3: Claude Code Configuration and Workflows (20%)
+## Domain 3: Claude Code Configuration and Workflows (20%)
 
-## 3.1 Configuring CLAUDE.md with Hierarchy, Scope, and Modular Organization
+### 3.1 Configuring CLAUDE.md with Hierarchy, Scope, and Modular Organization
 
-### Key knowledge:
+#### Key knowledge:
 - CLAUDE.md hierarchy: user (`~/.claude/CLAUDE.md`), project (`.claude/CLAUDE.md` or root `CLAUDE.md`), and directory-level (CLAUDE.md in subdirectories)
 - User-level settings apply only to one user and are not shared via VCS
 - `@path` syntax for referencing external files (e.g., `@./standards/coding-style.md`) to modularize CLAUDE.md
 - The `.claude/rules/` directory for topic-focused rule files instead of a monolithic CLAUDE.md
 
-### Key skills:
+#### Key skills:
 - Diagnose hierarchy issues (a new team member misses instructions because they are user-level instead of project-level)
 - Use `@path` (e.g., `@./standards/testing.md`) to selectively include standards in each package’s CLAUDE.md
 - Split large CLAUDE.md into multiple `.claude/rules/` files (testing.md, api-conventions.md, deployment.md)
 
-## 3.2 Creating and Configuring Custom Slash Commands and Skills
+### 3.2 Creating and Configuring Custom Slash Commands and Skills
 
-### Key knowledge:
+#### Key knowledge:
 - **Project commands** in `.claude/commands/` (shared via VCS) vs **user commands** in `~/.claude/commands/`
 - Skills in `.claude/skills/` with `SKILL.md` frontmatter: `context: fork`, `allowed-tools`, `argument-hint`
 - `context: fork` runs the skill in an isolated subagent context so it does not pollute the main session
 - Personal skill variants can live in `~/.claude/skills/` under different names
 
-### Key skills:
+#### Key skills:
 - Store project slash commands in `.claude/commands/` so the whole team gets them
 - Use `context: fork` to isolate skills with verbose output
 - Use `allowed-tools` to restrict what tools a skill can use
 - Use `argument-hint` to prompt developers for required parameters
 
-## 3.3 Using Path-specific Rules for Conditional Convention Loading
+### 3.3 Using Path-specific Rules for Conditional Convention Loading
 
-### Key knowledge:
+#### Key knowledge:
 - `.claude/rules/` files can include YAML frontmatter `paths` to activate rules based on glob patterns
 - Path-scoped rules load **only** when editing matching files, saving context and tokens
 - Glob-based path rules can be preferable to directory-level CLAUDE.md when conventions apply across many directories (e.g., tests)
 
-### Key skills:
+#### Key skills:
 - Create `.claude/rules/` files with `paths: ["terraform/**/*"]` to load only when working on matching files
 - Use glob patterns (`**/*.test.tsx`) to apply conventions by file type regardless of location
 - Prefer path-specific rules over directory-level CLAUDE.md when conventions span the codebase
 
-## 3.4 Deciding When to Use Planning Mode vs Direct Execution
+### 3.4 Deciding When to Use Planning Mode vs Direct Execution
 
-### Key knowledge:
+#### Key knowledge:
 - **Planning mode**: for complex tasks with large changes, multiple viable approaches, and architectural decisions
 - **Direct execution**: for simple, well-understood changes (e.g., adding a single validation)
 - Planning mode enables safe exploration of the codebase before making changes
 - Explore subagent isolates verbose discovery output
 
-### Key skills:
+#### Key skills:
 - Use planning mode for tasks with architectural consequences (microservices, migrations touching 45+ files)
 - Use direct execution for fixes with a clear stack trace and a single file
 - Use Explore subagent to prevent context-window exhaustion in multi-phase tasks
 - Combine approaches: plan for discovery, then execute for implementation
 
-## 3.5 Iterative Refinement for Progressive Improvement
+### 3.5 Iterative Refinement for Progressive Improvement
 
-### Key knowledge:
+#### Key knowledge:
 - Concrete input/output examples are the most effective way to communicate expectations
 - **Test-driven iteration**: write tests first, then iterate based on failures
 - The “interview” pattern: Claude asks questions to surface non-obvious design considerations
 - When to provide all issues in one message (interdependent) vs sequentially (independent)
 
-### Key skills:
+#### Key skills:
 - Provide 2–3 concrete input/output examples to clarify transformation requirements
 - Build test sets with expected behavior, edge cases, and performance requirements before implementation
 - Use the interview pattern to surface design aspects (cache invalidation, failure modes)
 - Provide concrete test cases with sample inputs and expected outputs for edge cases
 
-## 3.6 Integrating Claude Code into CI/CD Pipelines
+### 3.6 Integrating Claude Code into CI/CD Pipelines
 
-### Key knowledge:
+#### Key knowledge:
 - The `-p` (or `--print`) flag for non-interactive mode in automated pipelines
 - `--output-format json` and `--json-schema` for structured output in CI
 - CLAUDE.md provides project context (testing standards, review criteria) for CI-triggered Claude Code
 - **Session context isolation**: the same session that generated code is less effective at reviewing it than an independent instance
 
-### Key skills:
+#### Key skills:
 - Run Claude Code in CI with `-p` to avoid hanging on interactive input
 - Use `--output-format json` + `--json-schema` for structured results (e.g., inline PR comments)
 - Include prior review results when re-running after new commits (report only new/unfixed issues)
@@ -1787,172 +1787,172 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-# Domain 4: Prompt Engineering and Structured Output (20%)
+## Domain 4: Prompt Engineering and Structured Output (20%)
 
-## 4.1 Designing Prompts with Explicit Criteria to Improve Accuracy
+### 4.1 Designing Prompts with Explicit Criteria to Improve Accuracy
 
-### Key knowledge:
+#### Key knowledge:
 - Explicit criteria are more effective than vague instructions (e.g., “flag comments only when they contradict code” vs “check comment accuracy”)
 - Generic guidance like “be more conservative” works worse than concrete categorical criteria
 - The effect of false positives on developer trust: high false-positive rates in some categories undermine trust in accurate categories
 
-### Key skills:
+#### Key skills:
 - Define review criteria: what to report (bugs, security) vs what to ignore (minor style)
 - Temporarily disable categories with high false-positive rates
 - Define explicit severity criteria with code examples for each level
 
-## 4.2 Using Few-shot Prompting to Improve Output Consistency
+### 4.2 Using Few-shot Prompting to Improve Output Consistency
 
-### Key knowledge:
+#### Key knowledge:
 - Few-shot examples are the most effective method for producing consistently formatted, actionable output
 - Few-shot can demonstrate handling of ambiguous cases (tool selection, gaps in test coverage)
 - Few-shot helps the model generalize to new patterns rather than just repeating defaults
 - Few-shot can reduce hallucinations in extraction tasks
 
-### Key skills:
+#### Key skills:
 - Provide 2–4 targeted examples for ambiguous scenarios with rationale
 - Include few-shot examples that demonstrate the output format (location, issue, severity, suggested fix)
 - Provide examples that distinguish acceptable code patterns from real issues
 - Provide examples of correct extraction from documents with different structures
 
-## 4.3 Enforcing Structured Output with `tool_use` and JSON Schemas
+### 4.3 Enforcing Structured Output with `tool_use` and JSON Schemas
 
-### Key knowledge:
+#### Key knowledge:
 - `tool_use` with JSON Schemas is the most reliable way to guarantee schema-conformant output and eliminate JSON syntax errors
 - With `tool_choice: "auto"` the model can return text; with `"any"` it must call a tool; forced selection chooses a specific tool
 - Strict JSON Schemas eliminate syntax errors but do not prevent semantic errors (totals don’t add up; values in wrong fields)
 - Schema design: required vs optional fields; enums with “other” plus a detail string for extensibility
 
-### Key skills:
+#### Key skills:
 - Define extraction tools with JSON Schemas and parse data from `tool_use` results
 - Use `tool_choice: "any"` to guarantee structured output when multiple schemas exist
 - Force a specific tool call: `tool_choice: {"type": "tool", "name": "extract_metadata"}`
 - Make fields optional/nullable when the source may not contain information to avoid fabricating values
 - Use enum values like `"unclear"` and `"other"` plus detail fields for extensible categorization
 
-## 4.4 Implementing Validation, Retries, and Feedback Loops for Extraction Quality
+### 4.4 Implementing Validation, Retries, and Feedback Loops for Extraction Quality
 
-### Key knowledge:
+#### Key knowledge:
 - Retry-with-error-feedback: include concrete validation errors in the retry prompt to guide corrections
 - Retries are ineffective when the information is simply absent from the source
 - Feedback loop design: track the pattern that triggered a finding (`detected_pattern`)
 - Semantic errors (totals don’t reconcile) vs syntax errors (addressed by `tool_use`)
 
-### Key skills:
+#### Key skills:
 - Follow-up prompts with the original document, an incorrect extraction, and specific validation errors
 - Identify when retry will be ineffective (the required info is only in an external document)
 - Include `detected_pattern` fields in findings to analyze false positives
 - Design self-correction by extracting both `calculated_total` and `stated_total` to detect discrepancies
 
-## 4.5 Designing Efficient Batch Processing Strategies
+### 4.5 Designing Efficient Batch Processing Strategies
 
-### Key knowledge:
+#### Key knowledge:
 - Message Batches API: 50% savings, up to 24-hour processing window, no latency SLA guarantees
 - Batch processing is suitable for non-blocking tasks (overnight reports, audits) and not suitable for blocking tasks (pre-merge checks)
 - Batch API does not support multi-turn tool calling within a single request
 - `custom_id` fields correlate request/response within batches
 
-### Key skills:
+#### Key skills:
 - Use synchronous API for blocking checks; use Batch API for overnight/weekly workloads
 - Plan batch submission cadence based on SLA needs (e.g., 4-hour windows for a 30-hour guarantee with 24-hour processing)
 - Handle failures by re-submitting only failed documents (identified by `custom_id`)
 - Iterate on prompts using a sample before running large-scale processing
 
-## 4.6 Designing Multi-instance and Multi-pass Review Architectures
+### 4.6 Designing Multi-instance and Multi-pass Review Architectures
 
-### Key knowledge:
+#### Key knowledge:
 - Self-review limitations: the model retains its reasoning context and is less likely to challenge its own decisions
 - Independent review instances (without generation context) are better at finding subtle issues
 - Multi-pass review: per-file local analysis plus a cross-file integration pass to avoid attention dilution
 
-### Key skills:
+#### Key skills:
 - Use a second independent Claude instance to review changes without generation context
 - Split multi-file reviews into per-file passes plus integration passes for cross-file dataflow analysis
 - Use verification passes with self-rated confidence to route reviews in a calibrated way
 
 ---
 
-# Domain 5: Context Management and Reliability (15%)
+## Domain 5: Context Management and Reliability (15%)
 
-## 5.1 Managing Conversation Context to Preserve Critical Information
+### 5.1 Managing Conversation Context to Preserve Critical Information
 
-### Key knowledge:
+#### Key knowledge:
 - Risks of progressive summarization: numeric values, percentages, and dates get condensed into vague summaries
 - Lost-in-the-middle effect: models reliably process the start and end of long inputs, but may miss findings from the middle
 - Tool outputs can accumulate in context disproportionately to relevance (40+ fields when 5 are needed)
 - The importance of sending the full conversation history in subsequent API requests
 
-### Key skills:
+#### Key skills:
 - Extract transactional facts into a persistent “case facts” block outside the summarized history
 - Trim verbose tool outputs down to relevant fields
 - Place key findings at the beginning of aggregated data with explicit section headings
 - Require subagents to include metadata (dates, sources) in structured outputs
 
-## 5.2 Designing Effective Escalation Patterns and Resolving Ambiguity
+### 5.2 Designing Effective Escalation Patterns and Resolving Ambiguity
 
-### Key knowledge:
+#### Key knowledge:
 - Suitable escalation triggers: explicit request for a human, policy gaps/exceptions, inability to make progress
 - Immediate escalation (explicit request) vs attempt-to-resolve (within agent scope)
 - Sentiment analysis and model confidence self-ratings are unreliable proxies for case complexity
 - Multiple customer matches require asking for additional identifiers, not heuristic guessing
 
-### Key skills:
+#### Key skills:
 - Explicit escalation criteria with few-shot examples in the system prompt
 - Execute explicit requests for a human immediately without additional investigation
 - Escalate when policy is ambiguous or silent for a specific request
 - Ask for additional identifiers when tool results contain multiple matches
 
-## 5.3 Implementing Error Propagation Strategies in Multi-agent Systems
+### 5.3 Implementing Error Propagation Strategies in Multi-agent Systems
 
-### Key knowledge:
+#### Key knowledge:
 - Structured error context (failure type, query, partial results, alternatives) enables smarter coordinator recovery
 - Distinguish access failures (timeouts require a retry decision) from valid empty results (no matches)
 - Generic error statuses (“search unavailable”) hide valuable context from the coordinator
 - Silent suppression or aborting the whole workflow on a single failure are both anti-patterns
 
-### Key skills:
+#### Key skills:
 - Return structured error context: failure type, what was attempted, partial results, possible alternatives
 - Distinguish access failures from valid empty results
 - Perform local recovery in subagents for transient failures; propagate only non-recoverable errors with partial results
 - Annotate coverage in synthesis: what is well-supported vs where gaps remain
 
-## 5.4 Managing Context Efficiently When Investigating Large Codebases
+### 5.4 Managing Context Efficiently When Investigating Large Codebases
 
-### Key knowledge:
+#### Key knowledge:
 - Context degradation in long sessions: the model starts producing unstable answers and referring to “typical patterns” instead of specific classes
 - Scratchpad files preserve key findings across context boundaries
 - Delegating to subagents isolates verbose discovery output
 - Structured state persistence enables crash recovery
 
-### Key skills:
+#### Key skills:
 - Spawn subagents for specific questions while keeping high-level coordination in the main agent
 - Use scratchpad files to store key findings and reference them later
 - Summarize key findings before spawning next-phase subagents
 - Use `/compact` to reduce context usage during long investigations
 
-## 5.5 Designing Workflows with Human Oversight and Confidence Calibration
+### 5.5 Designing Workflows with Human Oversight and Confidence Calibration
 
-### Key knowledge:
+#### Key knowledge:
 - Aggregate metrics (e.g., 97% overall accuracy) can mask poor performance on specific document types or fields
 - Stratified random sampling measures error rates in high-confidence extractions
 - Field-level confidence calibration using labeled validation sets
 - Validate accuracy by document type and field segment before automating
 
-### Key skills:
+#### Key skills:
 - Implement stratified random sampling to detect new error patterns
 - Analyze accuracy by document type and field to validate stable performance
 - Output field-level confidence scores and calibrate review thresholds using labeled data
 - Route low-confidence or ambiguous-source extractions to human review
 
-## 5.6 Preserving Provenance and Handling Uncertainty in Multi-source Synthesis
+### 5.6 Preserving Provenance and Handling Uncertainty in Multi-source Synthesis
 
-### Key knowledge:
+#### Key knowledge:
 - Attribution is lost during summarization without preserving “claim → source” mappings
 - Structured mappings must be preserved during aggregation
 - Handle conflicting statistics by annotating conflicts with attribution rather than arbitrarily choosing one value
 - Include publication/collection dates to avoid misreading temporal differences as contradictions
 
-### Key skills:
+#### Key skills:
 - Require subagents to output “claim → source” mappings (URL, document name, quotes)
 - Structure reports to separate stable findings from disputed ones
 - Preserve conflicting values with annotations and pass them to the coordinator for reconciliation
@@ -1961,9 +1961,9 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-# Examples of Exam Questions with Explanations
+## Examples of Exam Questions with Explanations
 
-## Question 1 (Scenario: Customer Support Agent)
+### Question 1 (Scenario: Customer Support Agent)
 
 **Situation:** Data shows that in 12% of cases the agent skips `get_customer` and calls `lookup_order` using only the customer’s name, which leads to incorrect refunds.
 
@@ -1978,7 +1978,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 2 (Scenario: Customer Support Agent)
+### Question 2 (Scenario: Customer Support Agent)
 
 **Situation:** The agent often calls `get_customer` instead of `lookup_order` for order-related questions. Tool descriptions are minimal and similar.
 
@@ -1993,7 +1993,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 3 (Scenario: Customer Support Agent)
+### Question 3 (Scenario: Customer Support Agent)
 
 **Situation:** The agent resolves only 55% of issues with a target of 80%. It escalates simple cases and tries to handle complex policy exceptions autonomously.
 
@@ -2008,7 +2008,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 4 (Scenario: Code Generation with Claude Code)
+### Question 4 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You need a custom `/review` command for standard code review that is available to the whole team when they clone the repository.
 
@@ -2023,7 +2023,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 5 (Scenario: Code Generation with Claude Code)
+### Question 5 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You need to restructure a monolith into microservices (dozens of files, service-boundary decisions).
 
@@ -2038,7 +2038,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 6 (Scenario: Code Generation with Claude Code)
+### Question 6 (Scenario: Code Generation with Claude Code)
 
 **Situation:** A codebase has different conventions across areas (React, API, database). Tests are co-located with code. You want conventions to be applied automatically.
 
@@ -2053,7 +2053,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 7 (Scenario: Multi-agent Research System)
+### Question 7 (Scenario: Multi-agent Research System)
 
 **Situation:** The system researches “AI impact on creative industries,” but reports cover only visual art. The coordinator decomposed the topic into: “AI in digital art,” “AI in graphic design,” “AI in photography.”
 
@@ -2068,7 +2068,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 8 (Scenario: Multi-agent Research System)
+### Question 8 (Scenario: Multi-agent Research System)
 
 **Situation:** A web-search subagent times out while researching a complex topic. You need to design how error information is passed back to the coordinator.
 
@@ -2083,7 +2083,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 9 (Scenario: Multi-agent Research System)
+### Question 9 (Scenario: Multi-agent Research System)
 
 **Situation:** The synthesis agent often needs to verify specific claims while merging results. Currently, when verification is needed, the synthesis agent hands control back to the coordinator, which calls the web-search agent and then re-runs synthesis with the new results. This adds 2–3 extra round trips per task and increases latency by 40%. Your assessment shows that 85% of these checks are simple fact checks (dates, names, statistics), while 15% require deeper investigation.
 
@@ -2098,7 +2098,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 10 (Scenario: Claude Code for CI)
+### Question 10 (Scenario: Claude Code for CI)
 
 **Situation:** A pipeline runs `claude "Analyze this pull request for security issues"`, but hangs waiting for interactive input.
 
@@ -2113,7 +2113,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 11 (Scenario: Claude Code for CI)
+### Question 11 (Scenario: Claude Code for CI)
 
 **Situation:** The team wants to reduce API cost for automated analysis. Claude currently serves two workflows in real time: (1) a blocking pre-merge check that must complete before developers can merge a PR, and (2) a tech-debt report generated overnight for morning review. A manager proposes moving both to the Message Batches API to save 50%.
 
@@ -2128,7 +2128,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 12 (Scenario: Multi-file Code Review)
+### Question 12 (Scenario: Multi-file Code Review)
 
 **Situation:** A pull request changes 14 files in an inventory tracking module. A single-pass review of all files produces inconsistent results: detailed comments for some files but superficial ones for others, missed obvious bugs, and contradictory feedback (a pattern is flagged as problematic in one file but approved in identical code in another file).
 
@@ -2143,17 +2143,17 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-# Practice Test
+## Practice Test
 
 > 60 questions across 4 scenarios. Format and difficulty match the real exam.
 > 
 > Alternatively, you can practice these questions in an exam-like HTML file: [Practical Test (EN)](/ai-certification-preparation/exams/cca-f/sample-questions/)
 
-## Scenario: Multi-agent Research System
+### Scenario: Multi-agent Research System
 
 ---
 
-## Question 1 (Scenario: Multi-agent Research System)
+### Question 1 (Scenario: Multi-agent Research System)
 
 **Situation:** A document analysis agent discovers that two credible sources contain directly contradictory statistics for a key metric: a government report states 40% growth, while an industry analysis states 12%. Both sources look credible, and the discrepancy could materially affect the research conclusions. How should the document analysis agent handle this situation most effectively?
 
@@ -2168,7 +2168,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 2 (Scenario: Multi-agent Research System)
+### Question 2 (Scenario: Multi-agent Research System)
 
 **Situation:** The web-search and document-analysis agents have completed their tasks and returned results to the coordinator. What is the next step for creating an integrated research report?
 
@@ -2183,7 +2183,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 3 (Scenario: Multi-agent Research System)
+### Question 3 (Scenario: Multi-agent Research System)
 
 **Situation:** A document analysis subagent frequently fails when processing PDF files: some have corrupted sections that trigger parsing exceptions, others are password-protected, and sometimes the parsing library hangs on large files. Currently, any exception immediately terminates the subagent and returns an error to the coordinator, which must decide whether to retry, skip, or fail the whole task. This causes excessive coordinator involvement in routine error handling. What architectural improvement is most effective?
 
@@ -2198,7 +2198,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 4 (Scenario: Multi-agent Research System)
+### Question 4 (Scenario: Multi-agent Research System)
 
 **Situation:** After running the system on “AI impact on creative industries,” you observe that every subagent completes successfully: the web-search agent finds relevant articles, the document analysis agent summarizes them correctly, and the synthesis agent produces coherent text. However, final reports cover only visual art and completely miss music, literature, and film. In the coordinator logs, you see it decomposed the topic into three subtasks: “AI in digital art,” “AI in graphic design,” and “AI in photography.” What is the most likely root cause?
 
@@ -2213,7 +2213,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 5 (Scenario: Multi-agent Research System)
+### Question 5 (Scenario: Multi-agent Research System)
 
 **Situation:** The web-search subagent returns results for only 3 of 5 requested source categories (competitor sites and industry reports succeed, but news archives and social feeds time out). The document analysis subagent successfully processes all provided documents. The synthesis subagent must produce a summary from mixed-quality upstream inputs. Which error-propagation strategy is most effective?
 
@@ -2228,7 +2228,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 6 (Scenario: Multi-agent Research System)
+### Question 6 (Scenario: Multi-agent Research System)
 
 **Situation:** The document analysis subagent encounters a corrupted PDF file that it cannot parse. When designing the system’s error handling, what is the most effective way to handle this failure?
 
@@ -2243,7 +2243,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 7 (Scenario: Multi-agent Research System)
+### Question 7 (Scenario: Multi-agent Research System)
 
 **Situation:** Production logs show a persistent pattern: requests like “analyze the uploaded quarterly report” are routed to the web-search agent 45% of the time instead of the document analysis agent. Reviewing tool definitions, you find that the web-search agent has a tool `analyze_content` described as “analyzes content and extracts key information,” while the document analysis agent has a tool `analyze_document` described as “analyzes documents and extracts key information.” How should you fix the misrouting problem?
 
@@ -2258,7 +2258,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 8 (Scenario: Multi-agent Research System)
+### Question 8 (Scenario: Multi-agent Research System)
 
 **Situation:** A colleague proposes that the document analysis agent should send its results directly to the synthesis agent, bypassing the coordinator. What is the main advantage of keeping the coordinator as the central hub for all communication between subagents?
 
@@ -2273,7 +2273,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 9 (Scenario: Multi-agent Research System)
+### Question 9 (Scenario: Multi-agent Research System)
 
 **Situation:** The web-search subagent times out while researching a complex topic. You need to design how information about this failure is returned to the coordinator. Which error-propagation approach best enables intelligent recovery?
 
@@ -2288,7 +2288,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 10 (Scenario: Multi-agent Research System)
+### Question 10 (Scenario: Multi-agent Research System)
 
 **Situation:** In your system design, you gave the document analysis agent access to a general-purpose tool `fetch_url` so it could download documents by URL. Production logs show this agent now frequently downloads search engine results pages to perform ad hoc web search—behavior that should be routed through the web-search agent—causing inconsistent results. Which fix is most effective?
 
@@ -2303,7 +2303,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 11 (Scenario: Multi-agent Research System)
+### Question 11 (Scenario: Multi-agent Research System)
 
 **Situation:** While researching a broad topic, you observe that the web-search agent and the document analysis agent investigate the same subtopics, leading to substantial duplication in their outputs. Token usage nearly doubles without a proportional increase in research breadth or depth. What is the most effective way to address this?
 
@@ -2318,7 +2318,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 12 (Scenario: Multi-agent Research System)
+### Question 12 (Scenario: Multi-agent Research System)
 
 **Situation:** During research, the web-search subagent queries three source categories with different outcomes: academic databases return 15 relevant papers, industry reports return “0 results,” and patent databases return “Connection timeout.” When designing error propagation to the coordinator, which approach enables the best recovery decisions?
 
@@ -2333,7 +2333,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 13 (Scenario: Multi-agent Research System)
+### Question 13 (Scenario: Multi-agent Research System)
 
 **Situation:** Production monitoring shows inconsistent synthesis quality. When aggregated results are ~75K tokens, the synthesis agent reliably cites information from the first 15K tokens (web-search headlines/snippets) and the last 10K tokens (document analysis conclusions), but often misses critical findings in the middle 50K tokens—even when they directly answer the research question. How should you restructure the aggregated input?
 
@@ -2348,7 +2348,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 14 (Scenario: Multi-agent Research System)
+### Question 14 (Scenario: Multi-agent Research System)
 
 **Situation:** In testing, the combined output of the web-search agent (85K tokens including page content) and the document analysis agent (70K tokens including chains of thought) totals 155K tokens, but the synthesis agent performs best with inputs under 50K tokens. Which solution is most effective?
 
@@ -2363,7 +2363,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 15 (Scenario: Multi-agent Research System)
+### Question 15 (Scenario: Multi-agent Research System)
 
 **Situation:** In testing, you observe that the synthesis agent often needs to verify specific claims while merging results. Currently, when verification is needed, the synthesis agent returns control to the coordinator, which calls the web-search agent and then re-invokes synthesis with the results. This adds 2–3 extra loops per task and increases latency by 40%. Your assessment shows 85% of these verifications are simple fact checks (dates, names, stats) and 15% require deeper research. Which approach most effectively reduces overhead while preserving system reliability?
 
@@ -2378,11 +2378,11 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Scenario: Claude Code for Continuous Integration
+### Scenario: Claude Code for Continuous Integration
 
 ---
 
-## Question 16 (Scenario: Claude Code for Continuous Integration)
+### Question 16 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your CI pipeline runs the Claude Code CLI (in `--print` mode) using CLAUDE.md to provide project context for code review, and developers generally find the reviews substantive. However, they report that integrating findings into the workflow is difficult—Claude outputs narrative paragraphs that must be manually copied into PR comments. The team wants to automatically post each finding as a separate inline PR comment at the relevant place in code, which requires structured data with file path, line number, severity level, and suggested fix. Which approach is most effective?
 
@@ -2397,7 +2397,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 17 (Scenario: Claude Code for Continuous Integration)
+### Question 17 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your team uses Claude Code for generating code suggestions, but you notice a pattern: non-obvious issues—performance optimizations that break edge cases, cleanups that unexpectedly change behavior—are only caught when another team member reviews the PR. Claude’s reasoning during generation shows it considered these cases but concluded its approach was correct. Which approach directly addresses the root cause of this self-check limitation?
 
@@ -2412,7 +2412,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 18 (Scenario: Claude Code for Continuous Integration)
+### Question 18 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your code review component is iterative: Claude analyzes the changed file, then may request related files (imports, base classes, tests) via tool calls to understand context before providing final feedback. Your application defines a tool that lets Claude request file contents; Claude calls the tool, gets results, and continues analysis. You’re evaluating batch processing to reduce API cost. What is the primary technical limitation when considering batch processing for this workflow?
 
@@ -2427,7 +2427,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 19 (Scenario: Claude Code for Continuous Integration)
+### Question 19 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your CI/CD system runs three Claude-based analyses: (1) fast style checks on every PR that block merging until completion, (2) comprehensive weekly security audits of the entire codebase, and (3) nightly test-case generation for recently changed modules. The Message Batches API offers 50% savings but processing can take up to 24 hours. You want to optimize API cost while maintaining an acceptable developer experience. Which combination correctly matches each task to an API approach?
 
@@ -2442,7 +2442,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 20 (Scenario: Claude Code for Continuous Integration)
+### Question 20 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your automated reviews find real issues, but developers report the feedback is not actionable. Findings include phrases like “complex ticket routing logic” or “potential null pointer” without specifying what exactly to change. When you add detailed instructions like “always include concrete fix suggestions,” the model still produces inconsistent output—sometimes detailed, sometimes vague. Which prompting technique most reliably produces consistently actionable feedback?
 
@@ -2457,7 +2457,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 21 (Scenario: Claude Code for Continuous Integration)
+### Question 21 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your CI pipeline includes two Claude-based code review modes: a pre-merge-commit hook that blocks PR merge until completion, and a “deep analysis” that runs overnight, polls for batch completion, and posts detailed suggestions to the PR. You want to reduce API cost using the Message Batches API, which offers 50% savings but requires polling and can take up to 24 hours. Which mode should use batch processing?
 
@@ -2472,7 +2472,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 22 (Scenario: Claude Code for Continuous Integration)
+### Question 22 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your automated review analyzes comments and docstrings. The current prompt instructs Claude to “check that comments are accurate and up to date.” Findings often flag acceptable patterns (TODO markers, simple descriptions) while missing comments describing behavior the code no longer implements. What change addresses the root cause of this inconsistent analysis?
 
@@ -2487,7 +2487,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 23 (Scenario: Claude Code for Continuous Integration)
+### Question 23 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your automated code review system shows inconsistent severity ratings—similar issues like null pointer risks are rated “critical” in some PRs but only “medium” in others. Developer surveys show growing distrust—many start dismissing findings without reading because “half are wrong.” High-false-positive categories erode trust in accurate categories. Which approach best restores developer trust while improving the system?
 
@@ -2502,7 +2502,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 24 (Scenario: Claude Code for Continuous Integration)
+### Question 24 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your automated review generates test-case suggestions for each PR. Reviewing a PR that adds course completion tracking, Claude suggests 10 test cases, but developer feedback shows that 6 duplicate scenarios already covered by the existing test suite. What change most effectively reduces duplicate suggestions?
 
@@ -2517,7 +2517,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 25 (Scenario: Claude Code for Continuous Integration)
+### Question 25 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** After an initial automated review identifies 12 findings, a developer pushes new commits to address issues. Re-running review produces 8 findings, but developers report that 5 duplicate previous comments on code that was already fixed in the new commits. What is the most effective way to eliminate this redundant feedback while maintaining thoroughness?
 
@@ -2532,7 +2532,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 26 (Scenario: Claude Code for Continuous Integration)
+### Question 26 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your pipeline script runs `claude "Analyze this pull request for security issues"`, but the job hangs indefinitely. Logs show Claude Code is waiting for interactive input. What is the correct approach to run Claude Code in an automated pipeline?
 
@@ -2547,7 +2547,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 27 (Scenario: Claude Code for Continuous Integration)
+### Question 27 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** A pull request changes 14 files in an inventory tracking module. A single-pass review that analyzes all files together produces inconsistent results: detailed feedback on some files but shallow comments on others, missed obvious bugs, and contradictory feedback (a pattern is flagged in one file but identical code is approved in another file in the same PR). How should you restructure the review?
 
@@ -2562,7 +2562,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 28 (Scenario: Claude Code for Continuous Integration)
+### Question 28 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your automated code review averages 15 findings per pull request, and developers report a 40% false-positive rate. The bottleneck is investigation time: developers must click into each finding to read Claude’s rationale before deciding whether to fix or dismiss it. Your CLAUDE.md already contains comprehensive rules for acceptable patterns, and stakeholders rejected any approach that filters findings before developers see them. What change best addresses investigation time?
 
@@ -2577,7 +2577,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 29 (Scenario: Claude Code for Continuous Integration)
+### Question 29 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Analysis of your automated code review shows large differences in false-positive rates by finding category: security/correctness findings have 8% false positives, performance findings 18%, style/naming findings 52%, and documentation findings 48%. Developer surveys show growing distrust—many start dismissing findings without reading because “half are wrong.” High-false-positive categories erode trust in accurate categories. Which approach best restores developer trust while improving the system?
 
@@ -2592,7 +2592,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 30 (Scenario: Claude Code for Continuous Integration)
+### Question 30 (Scenario: Claude Code for Continuous Integration)
 
 **Situation:** Your team wants to reduce API costs for automated analysis. Currently, synchronous Claude calls support two workflows: (1) a blocking pre-merge check that must complete before developers can merge, and (2) a technical debt report generated overnight for review the next morning. Your manager proposes moving both to the Message Batches API to save 50%. How should you evaluate this proposal?
 
@@ -2607,11 +2607,11 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Scenario: Code Generation with Claude Code
+### Scenario: Code Generation with Claude Code
 
 ---
 
-## Question 31 (Scenario: Code Generation with Claude Code)
+### Question 31 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You asked Claude Code to implement a function that transforms API responses into an internal normalized format. After two iterations, the output structure still doesn’t match expectations—some fields are nested differently and timestamps are formatted incorrectly. You described requirements in prose, but Claude interprets them differently each time.
 
@@ -2626,7 +2626,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 32 (Scenario: Code Generation with Claude Code)
+### Question 32 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You need to add Slack as a new notification channel. The existing codebase has clear, established patterns for email, SMS, and push channels. However, Slack’s API offers fundamentally different integration approaches—incoming webhooks (simple, one-way), bot tokens (support delivery confirmation and programmatic control), or Slack Apps (two-way events, requires workspace approval). Your task says “add Slack support” without specifying integration method or requiring advanced features like delivery tracking.
 
@@ -2641,7 +2641,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 33 (Scenario: Code Generation with Claude Code)
+### Question 33 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your CLAUDE.md file has grown to 400+ lines containing coding standards, testing conventions, a detailed PR review checklist, deployment instructions, and database migration procedures. You want Claude to always follow coding standards and testing conventions, but apply PR review, deploy, and migration guidance only when doing those tasks.
 
@@ -2656,7 +2656,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 34 (Scenario: Code Generation with Claude Code)
+### Question 34 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You’re tasked with restructuring your team’s monolithic application into microservices. This impacts changes across dozens of files and requires decisions about service boundaries and module dependencies.
 
@@ -2671,7 +2671,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 35 (Scenario: Code Generation with Claude Code)
+### Question 35 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your team created a `/analyze-codebase` skill that performs deep code analysis—dependency scanning, test coverage counts, and code quality metrics. After running the command, team members report Claude becomes less responsive in the session and loses the context of the original task.
 
@@ -2686,7 +2686,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 36 (Scenario: Code Generation with Claude Code)
+### Question 36 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your team uses a `/commit` skill in `.claude/skills/commit/SKILL.md`. A developer wants to customize it for their personal workflow (different commit message format, extra checks) without affecting teammates.
 
@@ -2701,7 +2701,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 37 (Scenario: Code Generation with Claude Code)
+### Question 37 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your team has used Claude Code for months. Recently, three developers report Claude follows the guidance “always include comprehensive error handling,” but a fourth developer who just joined says Claude does not follow it. All four work in the same repo and have up-to-date code.
 
@@ -2716,7 +2716,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 38 (Scenario: Code Generation with Claude Code)
+### Question 38 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You find that including 2–3 full endpoint implementation examples as context significantly improves consistency when generating new API endpoints. However, this context is useful only when creating new endpoints—not when debugging, reviewing code, or other work in the API directory.
 
@@ -2731,7 +2731,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 39 (Scenario: Code Generation with Claude Code)
+### Question 39 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your team created a `/migration` skill that generates database migration files. It takes the migration name via `$ARGUMENTS`. In production you observe three issues: (1) developers often run the skill without arguments, causing poorly named files, (2) the skill sometimes uses database schema details from unrelated prior conversations, and (3) a developer accidentally ran destructive test cleanup when the skill had broad tool access.
 
@@ -2746,7 +2746,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 40 (Scenario: Code Generation with Claude Code)
+### Question 40 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your codebase contains areas with different coding conventions: React components use functional style with hooks, API handlers use async/await with specific error handling, and database models follow the repository pattern. Test files are distributed across the codebase next to the code under test (e.g., `Button.test.tsx` next to `Button.tsx`), and you want all tests to follow the same conventions regardless of location.
 
@@ -2761,7 +2761,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 41 (Scenario: Code Generation with Claude Code)
+### Question 41 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You want to create a custom slash command `/review` that runs your team’s standard code review checklist. It should be available to every developer when they clone or update the repository.
 
@@ -2776,7 +2776,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 42 (Scenario: Code Generation with Claude Code)
+### Question 42 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your team’s CLAUDE.md grew beyond 500 lines mixing TypeScript conventions, testing guidance, API patterns, and deployment procedures. Developers find it hard to locate and update the right sections.
 
@@ -2791,7 +2791,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 43 (Scenario: Code Generation with Claude Code)
+### Question 43 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You create a custom skill `/explore-alternatives` that your team uses to brainstorm and evaluate implementation approaches before choosing one. Developers report that after running the skill, subsequent Claude responses are influenced by the alternatives discussion—sometimes referencing rejected approaches or retaining exploration context that interferes with actual implementation.
 
@@ -2806,7 +2806,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 44 (Scenario: Code Generation with Claude Code)
+### Question 44 (Scenario: Code Generation with Claude Code)
 
 **Situation:** Your team wants to add a GitHub MCP server for searching PRs and checking CI status via Claude Code. Each of six developers has their own personal GitHub access token. You want consistent tooling across the team without committing credentials to version control.
 
@@ -2821,7 +2821,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 45 (Scenario: Code Generation with Claude Code)
+### Question 45 (Scenario: Code Generation with Claude Code)
 
 **Situation:** You’re adding error-handling wrappers around external API calls across a 120-file codebase. The work has three phases: (1) discover all call sites and patterns, (2) collaboratively design the error-handling approach, and (3) implement wrappers consistently. In Phase 1, Claude generates large output listing hundreds of call sites with context, quickly filling the context window before discovery finishes.
 
@@ -2836,11 +2836,11 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Scenario: Customer Support Agent
+### Scenario: Customer Support Agent
 
 ---
 
-## Question 46 (Scenario: Customer Support Agent)
+### Question 46 (Scenario: Customer Support Agent)
 
 **Situation:** While testing, you notice the agent often calls `get_customer` when users ask about order status, even though `lookup_order` would be more appropriate. What should you check first to address this problem?
 
@@ -2855,7 +2855,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 47 (Scenario: Customer Support Agent)
+### Question 47 (Scenario: Customer Support Agent)
 
 **Situation:** Your agent handles single-issue requests with 94% accuracy (e.g., “I need a refund for order #1234”). But when customers include multiple issues in one message (e.g., “I need a refund for order #1234 and also want to update the shipping address for order #5678”), tool selection accuracy drops to 58%. The agent usually solves only one issue or mixes parameters across requests. What approach most effectively improves reliability for multi-issue requests?
 
@@ -2870,7 +2870,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 48 (Scenario: Customer Support Agent)
+### Question 48 (Scenario: Customer Support Agent)
 
 **Situation:** Production logs show that for simple requests like “refund for order #1234,” your agent resolves the issue in 3–4 tool calls with 91% success. But for complex requests like “I was billed twice, my discount didn’t apply, and I want to cancel,” the agent averages 12+ tool calls with only 54% success—often investigating issues sequentially and fetching redundant customer data for each. What change most effectively improves handling of complex requests?
 
@@ -2885,7 +2885,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 49 (Scenario: Customer Support Agent)
+### Question 49 (Scenario: Customer Support Agent)
 
 **Situation:** Your agent achieves 55% first-contact resolution, well below the 80% target. Logs show it escalates simple cases (standard replacements for damaged goods with photo proof) while trying to handle complex situations requiring policy exceptions autonomously. What is the most effective way to improve escalation calibration?
 
@@ -2901,7 +2901,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 50 (Scenario: Customer Support Agent)
+### Question 50 (Scenario: Customer Support Agent)
 
 **Situation:** After calling `get_customer` and `lookup_order`, the agent has all available system data but still faces uncertainty. Which situation is the most justified trigger for calling `escalate_to_human`?
 
@@ -2916,7 +2916,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 51 (Scenario: Customer Support Agent)
+### Question 51 (Scenario: Customer Support Agent)
 
 **Situation:** Production logs show that in 12% of cases your agent skips `get_customer` and calls `lookup_order` directly using only the customer-provided name, sometimes leading to misidentified accounts and incorrect refunds. What change most effectively fixes this reliability problem?
 
@@ -2931,7 +2931,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 52 (Scenario: Customer Support Agent)
+### Question 52 (Scenario: Customer Support Agent)
 
 **Situation:** Production metrics show that when resolving complex billing disputes or multi-order returns, customer satisfaction scores are 15% lower than for simple cases—even when the resolution is technically correct. Root-cause analysis shows the agent provides accurate solutions but inconsistently explains rationale: sometimes omitting relevant policy details, sometimes missing timeline info or next steps. The specific context gaps vary case by case. You want to improve solution quality without adding human oversight. What approach is most effective?
 
@@ -2946,7 +2946,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 53 (Scenario: Customer Support Agent)
+### Question 53 (Scenario: Customer Support Agent)
 
 **Situation:** Production metrics show your agent averages 4+ API loops per resolution. Analysis reveals Claude often requests `get_customer` and `lookup_order` in separate sequential turns even when both are needed initially. What is the most effective way to reduce the number of loops?
 
@@ -2961,7 +2961,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 54 (Scenario: Customer Support Agent)
+### Question 54 (Scenario: Customer Support Agent)
 
 **Situation:** Production logs show a pattern: customers reference specific amounts (e.g., “the 15% discount I mentioned”), but the agent responds with incorrect values. Investigation shows these details were mentioned 20+ turns ago and condensed into vague summaries like “promotional pricing was discussed.” What fix is most effective?
 
@@ -2976,7 +2976,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 55 (Scenario: Customer Support Agent)
+### Question 55 (Scenario: Customer Support Agent)
 
 **Situation:** Your `get_customer` tool returns all matches when searching by name. Currently, when there are multiple results, Claude picks the customer with the most recent order, but production data shows this selects the wrong account 15% of the time for ambiguous matches. How should you address this?
 
@@ -2991,7 +2991,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 56 (Scenario: Customer Support Agent)
+### Question 56 (Scenario: Customer Support Agent)
 
 **Situation:** Production logs show a consistent pattern: when customers include the word “account” in their message (e.g., “I want to check my account for an order I made yesterday”), the agent calls `get_customer` first 78% of the time. When customers phrase similar requests without “account” (e.g., “I want to check an order I made yesterday”), it calls `lookup_order` first 93% of the time. Tool descriptions are clear and unambiguous. What is the most likely root cause of this discrepancy?
 
@@ -3006,7 +3006,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 57 (Scenario: Customer Support Agent)
+### Question 57 (Scenario: Customer Support Agent)
 
 **Situation:** Production logs show the agent often calls `get_customer` when users ask about orders (e.g., “check my order #12345”) instead of calling `lookup_order`. Both tools have minimal descriptions (“Gets customer information” / “Gets order details”) and accept similar-looking identifier formats. What is the most effective first step to improve tool selection reliability?
 
@@ -3021,7 +3021,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 58 (Scenario: Customer Support Agent)
+### Question 58 (Scenario: Customer Support Agent)
 
 **Situation:** You are implementing the agent loop for your support agent. After each Claude API call, you must decide whether to continue the loop (run requested tools and call Claude again) or stop (present the final answer to the customer). What determines this decision?
 
@@ -3036,7 +3036,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 59 (Scenario: Customer Support Agent)
+### Question 59 (Scenario: Customer Support Agent)
 
 **Situation:** Production logs show the agent misinterprets outputs from your MCP tools: Unix timestamps from `get_customer`, ISO 8601 dates from `lookup_order`, and numeric status codes (1=pending, 2=shipped). Some tools are third-party MCP servers you cannot modify. Which approach to data format normalization is most maintainable?
 
@@ -3051,7 +3051,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 60 (Scenario: Customer Support Agent)
+### Question 60 (Scenario: Customer Support Agent)
 
 **Situation:** Production logs show the agent sometimes chooses `get_customer` when `lookup_order` would be more appropriate, especially for ambiguous queries like “I need help with my recent purchase.” You decide to add few-shot examples to the system prompt to improve tool selection. Which approach most effectively addresses the problem?
 
@@ -3066,7 +3066,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 61 (Scenario: Conversational AI Architecture Patterns)
+### Question 61 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Your `remove_team_member` tool uses a `dry_run: boolean` parameter for previewing impacts before execution. Production monitoring shows the agent bypasses the preview step by calling with `dry_run=false` directly. You need to ensure every removal is preceded by a preview that the user explicitly confirms.
 
@@ -3081,7 +3081,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 62 (Scenario: Conversational AI Architecture Patterns)
+### Question 62 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Production monitoring shows your `search_catalog` tool fails 12% of the time: 8% are network timeouts that succeed when retried, and 4% are query syntax errors that never succeed regardless of retries. Currently both error types are returned identically, causing wasted retries.
 
@@ -3096,7 +3096,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 63 (Scenario: Conversational AI Architecture Patterns)
+### Question 63 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Over several turns discussing investment strategy, a user stated "I have a very low risk tolerance" and later "I want to maximize my returns." They now ask: "What should I invest in?"
 
@@ -3111,7 +3111,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 64 (Scenario: Conversational AI Architecture Patterns)
+### Question 64 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Users refine playlist preferences over multiple conversation turns. Two messages after a user said "I love jazz," Claude asks "What genres do you enjoy?"
 
@@ -3126,7 +3126,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 65 (Scenario: Conversational AI Architecture Patterns)
+### Question 65 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** After a 40-minute cooking session, the conversation reaches 78,000 tokens. History includes allergies, recipe scaling, clarified cooking terms, and general discussion. You must reduce tokens while preserving important information.
 
@@ -3141,7 +3141,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 66 (Scenario: Conversational AI Architecture Patterns)
+### Question 66 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Users report that during extended conversations the assistant loses track of earlier topics and preferences. Your current implementation keeps only the last 25 message pairs.
 
@@ -3156,7 +3156,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 67 (Scenario: Conversational AI Architecture Patterns)
+### Question 67 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Users report that latency increases and costs rise when conversations exceed 50 turns.
 
@@ -3171,7 +3171,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 68 (Scenario: Conversational AI Architecture Patterns)
+### Question 68 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** After three months of weekly sessions, conversation history grows to 85,000 tokens. When a user asks "What did we conclude about the theme of isolation?", the assistant gives generic answers instead of referencing previous discussions.
 
@@ -3186,7 +3186,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 69 (Scenario: Conversational AI Architecture Patterns)
+### Question 69 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** During QA testing, Claude follows system prompt guidelines for the first 10–15 turns, but later responses deviate. The conversation is still within token limits.
 
@@ -3201,7 +3201,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 70 (Scenario: Conversational AI Architecture Patterns)
+### Question 70 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Your AI tutor has a 2,800-token system prompt defining teaching methodology and adaptation rules. After 12 turns, the assistant starts ignoring proficiency levels.
 
@@ -3216,7 +3216,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 71 (Scenario: Conversational AI Architecture Patterns)
+### Question 71 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Your assistant must maintain an enthusiastic tone, explain its reasoning, and ask clarifying questions. Where should these behavioral guidelines be defined?
 
@@ -3231,7 +3231,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 72 (Scenario: Conversational AI Architecture Patterns)
+### Question 72 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Users report repetitive response openings like "Certainly!" and "I'd be happy to help!"
 
@@ -3246,7 +3246,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 73 (Scenario: Conversational AI Architecture Patterns)
+### Question 73 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** A webhook notifies your system that a user's package has shipped while the user is actively chatting. You want the assistant to incorporate this naturally into the next response.
 
@@ -3261,7 +3261,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 74 (Scenario: Conversational AI Architecture Patterns)
+### Question 74 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Users frequently send requests like "Book a venue for the party." The assistant asks 4+ clarifying questions, causing 35% abandonment.
 
@@ -3276,7 +3276,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 75 (Scenario: Conversational AI Architecture Patterns)
+### Question 75 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Your assistant uses a contractor-persona system prompt. Early turns follow the rules, but by turn 7 the assistant gives generic advice. Conversation length is only 2,500 tokens.
 
@@ -3291,7 +3291,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Question 76 (Scenario: Conversational AI Architecture Patterns)
+### Question 76 (Scenario: Conversational AI Architecture Patterns)
 
 **Situation:** Users ask vague requests like "Can you help with the report?" The assistant responds by asking multiple questions (which report? what help? deadline?), causing 40% abandonment.
 
@@ -3306,9 +3306,9 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-# Practical Exercises
+## Practical Exercises
 
-## Exercise 1: Multi-tool Agent with Escalation Logic
+### Exercise 1: Multi-tool Agent with Escalation Logic
 
 **Goal:** Design an agent loop with tool integration, structured error handling, and escalation.
 
@@ -3323,7 +3323,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Exercise 2: Configuring Claude Code for Team Development
+### Exercise 2: Configuring Claude Code for Team Development
 
 **Goal:** Configure CLAUDE.md, custom commands, path-specific rules, and MCP servers.
 
@@ -3338,7 +3338,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Exercise 3: Structured Data Extraction Pipeline
+### Exercise 3: Structured Data Extraction Pipeline
 
 **Goal:** JSON schemas, `tool_use` for structured output, validation/retry loops, batch processing.
 
@@ -3353,7 +3353,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-## Exercise 4: Designing and Debugging a Multi-agent Research Pipeline
+### Exercise 4: Designing and Debugging a Multi-agent Research Pipeline
 
 **Goal:** Subagent orchestration, context passing, error propagation, synthesis with source tracking.
 
@@ -3368,7 +3368,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-# Appendix: Technologies and Concepts
+## Appendix: Technologies and Concepts
 
 | Technology | Key aspects |
 |---|---|
@@ -3389,7 +3389,7 @@ When Edit fails due to a non-unique text match:
 
 ---
 
-# Out-of-Scope Topics
+## Out-of-Scope Topics
 
 The following adjacent topics will **NOT** be on the exam:
 
@@ -3412,7 +3412,7 @@ The following adjacent topics will **NOT** be on the exam:
 
 ---
 
-# Preparation Recommendations
+## Preparation Recommendations
 
 1. **Build an agent with the Claude Agent SDK** — implement a full agent loop with tool calling, error handling, and session management. Practice subagents and explicit context passing.
 

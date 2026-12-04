@@ -2,6 +2,7 @@
 title: "D5: Context Management and Reliability"
 description: "Study context limits, state persistence, and recovery for reliable Claude workflows."
 domain: "D5"
+layout: "single"
 ---
 
 Long-running work needs a way to preserve the facts that matter. This domain covers what belongs in the current context, what should be stored as durable state, and how a workflow can resume after interruption. Reliability also means making failures visible and setting clear limits on retries and tool use.

@@ -22,21 +22,22 @@
 {{ end }}
 
 {{/* ── Resolve dynamic page title ─────────────────────────────────────────── */}}
+{{ $brandSuffix := "AI Cert Prep" }}
 {{ $pageTitle := "" }}
 {{ if .IsHome }}
   {{ $pageTitle = .Site.Title }}
 {{ else if and $exam.code (not (eq .RelPermalink (printf "exams/%s/" $exam.id | relLangURL))) }}
   {{ if strings.Contains .RelPermalink "/sample-questions/" }}
-    {{ $pageTitle = printf "%s Practice Questions (%s) — Free Exam Prep | %s" $exam.name $exam.code .Site.Title }}
+    {{ $pageTitle = printf "%s Practice Questions (%s) | %s" $exam.name $exam.code $brandSuffix }}
   {{ else if strings.Contains .RelPermalink "/mock-test/" }}
-    {{ $pageTitle = printf "%s Mock Test & Simulator (%s) | %s" $exam.name $exam.code .Site.Title }}
-  {{ else if strings.Contains .RelPermalink "/study-guides/" }}
-    {{ $pageTitle = printf "%s Study Guides & Syllabus (%s) | %s" $exam.name $exam.code .Site.Title }}
+    {{ $pageTitle = printf "%s Mock Test (%s) | %s" $exam.name $exam.code $brandSuffix }}
+  {{ else if eq .RelPermalink (printf "exams/%s/study-guides/" $exam.id | relLangURL) }}
+    {{ $pageTitle = printf "%s Study Guides (%s) | %s" $exam.name $exam.code $brandSuffix }}
   {{ else }}
-    {{ $pageTitle = printf "%s — %s (%s) | %s" .Title $exam.name $exam.code .Site.Title }}
+    {{ $pageTitle = printf "%s — %s | %s" .Title $exam.code $brandSuffix }}
   {{ end }}
 {{ else }}
-  {{ $pageTitle = printf "%s | %s" .Title .Site.Title }}
+  {{ $pageTitle = printf "%s | %s" .Title $brandSuffix }}
 {{ end }}
 
 {{/* ── Resolve dynamic meta description ────────────────────────────────────── */}}
@@ -65,9 +66,15 @@
 {{/* ── Meta description ────────────────────────────────────────────────────── */}}
 <meta name="description" content="{{ $pageDesc }}">
 
-{{/* ── Author + robots ─────────────────────────────────────────────────────── */}}
+{{/* ── Author + robots + referrer ─────────────────────────────────────────── */}}
 {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
-<meta name="robots" content="{{ if .Params.noindex }}noindex, follow{{ else }}index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1{{ end }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{{ $isNoindex := or .Params.noindex (in (slice "taxonomy" "term") .Kind) }}
+<meta name="robots" content="{{ if $isNoindex }}noindex, follow{{ else }}index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1{{ end }}">
+{{ if eq .Kind "page" }}
+  {{ if not .PublishDate.IsZero }}<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+  {{ if not .Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+{{ end }}
 
 {{/* ── Canonical URL (prevents duplicate-content penalties) ─────────────────── */}}
 <link rel="canonical" href="{{ .Permalink }}">

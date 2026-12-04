@@ -2,7 +2,7 @@
   <div class="container">
     <div class="footer-nav-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: left; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px dashed var(--border);">
       <div>
-        <h4 style="margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Exam Tracks</h4>
+        <p class="footer-heading" style="margin: 0 0 0.85rem; font-size: 0.88rem; font-weight: 700; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Exam Tracks</p>
         <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
           <li><a href="{{ "exams/cca-f/" | relLangURL }}">Claude Certified Architect (CCAR-F)</a></li>
           <li><a href="{{ "exams/terraform-associate/" | relLangURL }}">HashiCorp Terraform Associate (004)</a></li>
@@ -11,25 +11,26 @@
         </ul>
       </div>
       <div>
-        <h4 style="margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Certifications</h4>
+        <p class="footer-heading" style="margin: 0 0 0.85rem; font-size: 0.88rem; font-weight: 700; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Certifications</p>
         <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
-          <li><a href="{{ "certifications/" | relLangURL }}">Free Certifications Directory</a></li>
+          <li><a href="{{ "certifications/" | relLangURL }}">Certifications Directory</a></li>
           <li><a href="{{ "exams/cca-f/sample-questions/" | relLangURL }}">CCAR-F Practice Questions</a></li>
           <li><a href="{{ "exams/terraform-associate/sample-questions/" | relLangURL }}">TA-004 Practice Questions</a></li>
           <li><a href="{{ "exams/cca-f/study-guides/" | relLangURL }}">Agentic Architecture Guides</a></li>
         </ul>
       </div>
       <div>
-        <h4 style="margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Practice Simulators</h4>
+        <p class="footer-heading" style="margin: 0 0 0.85rem; font-size: 0.88rem; font-weight: 700; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Practice &amp; Trust</p>
         <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
           <li><a href="{{ "exams/cca-f/mock-test/" | relLangURL }}">CCAR-F Timed Mock Test</a></li>
           <li><a href="{{ "exams/terraform-associate/mock-test/" | relLangURL }}">TA-004 Timed Mock Test</a></li>
-          <li><a href="{{ "exams/cca-f/exam-notes/" | relLangURL }}">CCAR-F Revision Notes</a></li>
-          <li><a href="{{ "exams/terraform-associate/exam-notes/" | relLangURL }}">TA-004 Revision Notes</a></li>
+          <li><a href="{{ "about/" | relLangURL }}">About &amp; Maintainer</a></li>
+          <li><a href="{{ "editorial-policy/" | relLangURL }}">Editorial Policy</a></li>
+          <li><a href="{{ "privacy/" | relLangURL }}" rel="privacy-policy">Privacy Policy</a></li>
         </ul>
       </div>
       <div>
-        <h4 style="margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Machine &amp; AI Feeds</h4>
+        <p class="footer-heading" style="margin: 0 0 0.85rem; font-size: 0.88rem; font-weight: 700; color: var(--fg); text-transform: uppercase; letter-spacing: 0.05em;">Machine &amp; AI Feeds</p>
         <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
           <li><a href="{{ "llms.txt" | absURL }}">LLM Manifest (llms.txt)</a></li>
           <li><a href="{{ "llms-full.txt" | absURL }}">Full LLM Manifest (llms-full.txt)</a></li>
@@ -39,8 +40,8 @@
       </div>
     </div>
     <div style="text-align: center;">
-      <p>&copy; {{ now.Year }} {{ .Site.Title }} · Certification study and practice in one place</p>
-      <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted);">Made with &hearts; by <a href="https://www.revendum.com" target="_blank" rel="noopener noreferrer">Revendum</a></p>
+      <p>&copy; {{ now.Year }} {{ .Site.Title }} · Maintained by <a href="{{ "about/" | relLangURL }}">Ashish Chawla</a></p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted);">Published with &hearts; by <a href="https://www.revendum.com" target="_blank" rel="noopener noreferrer">Revendum</a></p>
     </div>
   </div>
 </footer>

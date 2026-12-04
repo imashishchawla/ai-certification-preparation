@@ -20,13 +20,6 @@ Welcome to the **Technical Articles** collection. Read architecture deep dives a
 
   <div class="question-card" style="border-left: 6px solid var(--accent);">
     <span class="tag">ARTICLE</span>
-    <h3>Claude Architect Certification & Cost Guide</h3>
-    <p>Exam pricing, retake policies, certification validity, domain scoring rubrics, and preparation timelines.</p>
-    <a href="/ai-certification-preparation/exams/cca-f/articles/claudearchitectguide-certifications-and-cost/" class="btn" style="margin-top: 0.5rem; display: inline-block;">Read Article →</a>
-  </div>
-
-  <div class="question-card" style="border-left: 6px solid var(--accent);">
-    <span class="tag">ARTICLE</span>
     <h3>Termidy ClaudePrep Overview</h3>
     <p>System architecture review and scenario prep highlights for Claude Certified Architect Foundations.</p>
     <a href="/ai-certification-preparation/exams/cca-f/articles/termidy-claudeprep-home/" class="btn" style="margin-top: 0.5rem; display: inline-block;">Read Article →</a>

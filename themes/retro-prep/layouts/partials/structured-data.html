@@ -1,37 +1,232 @@
-{{/* Describe only features and content that are actually available. */}}
-{{ if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "{{ .Site.Title }}",
-  "url": "{{ .Site.BaseURL }}",
-  "description": "{{ .Site.Params.description }}"
-}
-</script>
-{{ else }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "{{ if eq .RelPermalink ("exams/" | relLangURL) }}CollectionPage{{ else }}WebPage{{ end }}",
-  "name": "{{ .Title }}",
-  "url": "{{ .Permalink }}",
-  "description": "{{ .Description | default .Site.Params.description }}",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "{{ .Site.Title }}",
-    "url": "{{ .Site.BaseURL }}"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ .Site.BaseURL }}" },
-    { "@type": "ListItem", "position": 2, "name": "{{ .Title }}", "item": "{{ .Permalink }}" }
-  ]
-}
-</script>
-{{ end }}
+{{/* ── Structured Data (@graph) — safe JSON serialization via jsonify ─────────── */}}
+{{- $base := .Site.BaseURL -}}
+{{- $orgId := printf "%s#organization" $base -}}
+{{- $personId := printf "%s#maintainer" $base -}}
+{{- $websiteId := printf "%s#website" $base -}}
+{{- $ogImg := (.Site.Params.og_image | default "images/og-default.png") | absURL -}}
+
+{{- $exam := dict -}}
+{{- if strings.Contains .RelPermalink "/exams/" -}}
+  {{- range hugo.Data.exams.exams -}}
+    {{- if strings.Contains $.RelPermalink (printf "/%s/" .id) -}}
+      {{- $exam = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $pageDesc := .Description -}}
+{{- if not $pageDesc -}}
+  {{- if $exam.code -}}
+    {{- if strings.Contains .RelPermalink "/sample-questions/" -}}
+      {{- $pageDesc = printf "Practice realistic exam questions for %s (%s) with verified answers, distractor rationales, and domain coverage." $exam.name $exam.code -}}
+    {{- else if strings.Contains .RelPermalink "/mock-test/" -}}
+      {{- $pageDesc = printf "Take a timed %s (%s) mock test simulator under official exam conditions with target passing score evaluation." $exam.name $exam.code -}}
+    {{- else if strings.Contains .RelPermalink "/exam-notes/" -}}
+      {{- $pageDesc = printf "Key revision notes and cheat sheets for %s (%s) certification preparation." $exam.name $exam.code -}}
+    {{- else if strings.Contains .RelPermalink "/study-materials/" -}}
+      {{- $pageDesc = printf "Essential study materials, curriculum guide, and documentation resources for %s (%s)." $exam.name $exam.code -}}
+    {{- else -}}
+      {{- $pageDesc = $exam.description | default .Site.Params.description -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $pageDesc = .Site.Params.description -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgId
+  "name" .Site.Title
+  "alternateName" "AI Cert Prep"
+  "url" $base
+  "description" .Site.Params.description
+  "logo" (dict "@type" "ImageObject" "url" $ogImg)
+  "parentOrganization" (dict "@type" "Organization" "name" "Revendum" "url" "https://www.revendum.com")
+  "founder" (dict "@id" $personId)
+  "sameAs" (slice
+    "https://github.com/imashishchawla/ai-certification-preparation"
+    "https://www.revendum.com"
+    "https://www.linkedin.com/in/imashishchawla/"
+  )
+  "knowsAbout" (slice
+    "Claude Certified Architect — Foundations (CCAR-F)"
+    "Agentic Architecture and Orchestration"
+    "Model Context Protocol (MCP)"
+    "HashiCorp Certified: Terraform Associate (004)"
+    "Certified Kubernetes Administrator (CKA)"
+    "IT and Cloud Certifications"
+  )
+-}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personId
+  "name" "Ashish Chawla"
+  "url" ("about/" | absURL)
+  "worksFor" (dict "@id" $orgId)
+  "sameAs" (slice
+    "https://github.com/imashishchawla"
+    "https://www.linkedin.com/in/imashishchawla/"
+  )
+-}}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteId
+  "name" .Site.Title
+  "url" $base
+  "description" .Site.Params.description
+  "inLanguage" "en-US"
+  "publisher" (dict "@id" $orgId)
+-}}
+
+{{- $graph := slice $org $person $website -}}
+
+{{- if not .IsHome -}}
+  {{- $isExamHub := and $exam.id (eq .RelPermalink (printf "exams/%s/" $exam.id | relLangURL)) -}}
+  {{- $isCertDir := eq .RelPermalink ("certifications/" | relLangURL) -}}
+  {{- $isExamsCatalog := eq .RelPermalink ("exams/" | relLangURL) -}}
+  {{- $isDomainDetail := and (strings.Contains .RelPermalink "/domains/d") (ne .RelPermalink (printf "exams/%s/domains/" $exam.id | relLangURL)) -}}
+
+  {{- if $isCertDir -}}
+    {{- $certs := hugo.Data.certifications_directory.certifications -}}
+    {{- $dirPage := dict
+      "@type" "CollectionPage"
+      "@id" (printf "%s#webpage" .Permalink)
+      "name" .Title
+      "url" .Permalink
+      "description" $pageDesc
+      "inLanguage" "en-US"
+      "isPartOf" (dict "@id" $websiteId)
+      "publisher" (dict "@id" $orgId)
+      "mainEntity" (dict
+        "@type" "ItemList"
+        "name" "IT Certifications & Digital Badges Directory"
+        "numberOfItems" (len $certs)
+      )
+    -}}
+    {{- if not .Lastmod.IsZero -}}
+      {{- $dirPage = merge $dirPage (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+    {{- end -}}
+    {{- $faq := dict
+      "@type" "FAQPage"
+      "@id" (printf "%s#faq" .Permalink)
+      "mainEntity" (slice
+        (dict "@type" "Question" "name" "Which free certifications provide Credly badges?" "acceptedAnswer" (dict "@type" "Answer" "text" "Prominent programs with official Credly digital badges include AWS Educate and Skill Builder, Google Cloud Computing Foundations and Vertex AI Skill Badges, Cisco Skills for All, The Linux Foundation OpenSSF LFD121, Neo4j, MongoDB, NASA Open Science 101, and Snowflake Hands-on Essentials."))
+        (dict "@type" "Question" "name" "Are free certifications and digital badges recognized by employers?" "acceptedAnswer" (dict "@type" "Answer" "text" "Yes. Digital badges verified via Credly, LinkedIn, or vendor registries cryptographically confirm the earner's identity, the issuing organization, the assessment date, and the specific skills tested."))
+        (dict "@type" "Question" "name" "How do I add a verified badge to my LinkedIn profile?" "acceptedAnswer" (dict "@type" "Answer" "text" "After passing a credential assessment, accept the badge notification email from the issuer or badge platform (such as Credly) and select Share -> Add to LinkedIn Profile to populate the credential name, issuer, date, and verification URL."))
+        (dict "@type" "Question" "name" "Are these certifications truly free, or do they require paid subscriptions?" "acceptedAnswer" (dict "@type" "Answer" "text" "75 of the 81 credentials listed in this directory are 100% free ($0) for individuals (filterable with the Free ($0) facet), alongside 6 proctored paid certifications clearly marked with their exam fees."))
+      )
+    -}}
+    {{- $graph = $graph | append $dirPage $faq -}}
+  {{- else if $isExamsCatalog -}}
+    {{- $examItems := slice -}}
+    {{- range $idx, $ex := hugo.Data.exams.exams -}}
+      {{- $examItems = $examItems | append (dict "@type" "ListItem" "position" (add $idx 1) "name" $ex.name "url" ($ex.path | absURL)) -}}
+    {{- end -}}
+    {{- $catPage := dict
+      "@type" "CollectionPage"
+      "@id" (printf "%s#webpage" .Permalink)
+      "name" .Title
+      "url" .Permalink
+      "description" $pageDesc
+      "inLanguage" "en-US"
+      "isPartOf" (dict "@id" $websiteId)
+      "publisher" (dict "@id" $orgId)
+      "mainEntity" (dict
+        "@type" "ItemList"
+        "name" "Certification Practice Tracks"
+        "numberOfItems" (len hugo.Data.exams.exams)
+        "itemListElement" $examItems
+      )
+    -}}
+    {{- $graph = $graph | append $catPage -}}
+  {{- else if $isExamHub -}}
+    {{- $hubPage := dict
+      "@type" "WebPage"
+      "@id" (printf "%s#webpage" .Permalink)
+      "name" .Title
+      "url" .Permalink
+      "description" $pageDesc
+      "inLanguage" "en-US"
+      "isPartOf" (dict "@id" $websiteId)
+      "publisher" (dict "@id" $orgId)
+      "author" (dict "@id" $personId)
+    -}}
+    {{- $lr := dict
+      "@type" "LearningResource"
+      "@id" (printf "%s#resource" .Permalink)
+      "name" $exam.name
+      "description" $pageDesc
+      "url" .Permalink
+      "inLanguage" "en-US"
+      "isAccessibleForFree" true
+      "learningResourceType" "Exam Preparation Guide"
+      "author" (dict "@id" $personId)
+      "publisher" (dict "@id" $orgId)
+    -}}
+    {{- if not .Lastmod.IsZero -}}
+      {{- $hubPage = merge $hubPage (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+      {{- $lr = merge $lr (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+    {{- end -}}
+    {{- $graph = $graph | append $hubPage $lr -}}
+  {{- else if or (eq .Kind "page") $isDomainDetail -}}
+    {{- $article := dict
+      "@type" "TechArticle"
+      "@id" (printf "%s#article" .Permalink)
+      "headline" .Title
+      "name" .Title
+      "description" $pageDesc
+      "url" .Permalink
+      "inLanguage" "en-US"
+      "wordCount" .WordCount
+      "image" $ogImg
+      "author" (dict "@id" $personId)
+      "publisher" (dict "@id" $orgId)
+      "isPartOf" (dict "@id" $websiteId)
+    -}}
+    {{- if not .PublishDate.IsZero -}}
+      {{- $article = merge $article (dict "datePublished" (.PublishDate.Format "2006-01-02")) -}}
+    {{- else if not .Lastmod.IsZero -}}
+      {{- $article = merge $article (dict "datePublished" (.Lastmod.Format "2006-01-02")) -}}
+    {{- end -}}
+    {{- if not .Lastmod.IsZero -}}
+      {{- $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+    {{- end -}}
+    {{- $graph = $graph | append $article -}}
+  {{- else -}}
+    {{- $webPage := dict
+      "@type" "WebPage"
+      "@id" (printf "%s#webpage" .Permalink)
+      "name" .Title
+      "url" .Permalink
+      "description" $pageDesc
+      "inLanguage" "en-US"
+      "isPartOf" (dict "@id" $websiteId)
+      "publisher" (dict "@id" $orgId)
+    -}}
+    {{- if not .Lastmod.IsZero -}}
+      {{- $webPage = merge $webPage (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+    {{- end -}}
+    {{- $graph = $graph | append $webPage -}}
+  {{- end -}}
+
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $base) -}}
+  {{- $pos := 2 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .LinkTitle "item" .Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $bc := dict
+    "@type" "BreadcrumbList"
+    "@id" (printf "%s#breadcrumb" .Permalink)
+    "itemListElement" $crumbs
+  -}}
+  {{- $graph = $graph | append $bc -}}
+{{- end -}}
+
+{{- $payload := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $payload | jsonify | safeJS }}</script>

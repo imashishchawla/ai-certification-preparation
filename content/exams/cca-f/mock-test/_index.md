@@ -4,4 +4,5 @@ description: "Simulate the live CCAF certification exam with a 60-question timed
 type: "mock-test"
 exam_id: "cca-f"
 layout: "list"
+noindex: true
 ---

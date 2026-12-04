@@ -5,7 +5,7 @@ layout: "single"
 ---
 
 <p class="lead" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--fg);">
-  Curriculum roadmap and preparation guide for the CNCF &amp; The Linux Foundation <strong>Certified Kubernetes Administrator (CKA)</strong> certification. Master 15–20 hands-on performance tasks in live terminal clusters across troubleshooting, cluster architecture, kubeadm upgrades, networking, and storage on Kubernetes v1.31+.
+  <strong>Certified Kubernetes Administrator (CKA)</strong> is a performance-based certification from the Cloud Native Computing Foundation (CNCF) and The Linux Foundation validating hands-on Kubernetes cluster administration on active v1.31+ releases. Proctored remotely via PSI in a live browser-based Linux terminal, the CKA exam consists of 15–20 practical troubleshooting and configuration tasks completed in 120 minutes (~135 minutes seat time), requires a 66% passing score, and costs $395 USD (including one free retake within 12 months). This hub organizes the five official exam domains—led by Troubleshooting (30%) and Cluster Architecture (25%)—with references to <a href="https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" target="_blank" rel="noopener noreferrer">The Linux Foundation CKA page</a> and <a href="https://kubernetes.io/docs/home/" target="_blank" rel="noopener noreferrer">official Kubernetes documentation</a> while the practice bank is in preparation.
 </p>
 
 ## Exam Specifications
@@ -113,10 +113,23 @@ layout: "single"
   </a>
 
   <a href="/ai-certification-preparation/exams/cka/mock-test/" class="card" style="border-left: 6px solid var(--focus-ring);">
-    <span class="tag">TIMED PRACTICE</span>
-    <h3>Timed Mock Exam (17 Tasks / 120M)</h3>
-    <p>Simulate the live performance exam experience with 17 randomized scenario tasks and a 2-hour countdown timer.</p>
+    <span class="tag">IN PREPARATION</span>
+    <h3>Timed Mock Exam (15–20 Tasks / 120M)</h3>
+    <p>Planned performance-based simulator covering 15–20 live-cluster scenario tasks across a 120-minute window; opens once the task bank passes release review.</p>
   </a>
 </div>
+
+---
+
+## Frequently Asked Questions
+
+### Is the CKA exam multiple-choice or hands-on?
+CKA is **100% performance-based**. Candidates solve 15–20 real administration and troubleshooting tasks directly in live Kubernetes clusters using `kubectl`, `kubeadm`, `etcdctl`, and standard Linux utilities.
+
+### What is the passing score and retake policy for CKA?
+Candidates must score **66% or higher** within 120 minutes. The **$395 USD** registration fee includes one free retake valid within 12 months of the initial purchase.
+
+### Are practice questions available on this CKA track yet?
+The CKA domain overviews and official curriculum blueprint are live today, while the interactive task bank and timed simulator are **in preparation**.
 
 <p class="muted" style="margin-top: 3rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.85rem;">Disclaimer: This is an unofficial, independent preparation handbook. Certified Kubernetes Administrator (CKA) is a registered trademark of The Linux Foundation. This site is not affiliated with or endorsed by The Linux Foundation or the CNCF.</p>

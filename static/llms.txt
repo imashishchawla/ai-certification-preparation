@@ -1,21 +1,37 @@
 # Certification Prep — Practice Library
-> Free, focused study guides, practice question banks, timed mock tests, and a verified directory of 100% free tech certifications and digital badges.
+> Free, focused study guides, practice question banks, timed mock tests, and a verified directory of IT, Cloud, and AI certifications and badges.
 
 The Certification Prep Practice Library provides 100% free, open-access preparation materials without paywalls or advertisements. Each practice question includes verified correct answers, distractor rationales, and citations to official vendor documentation.
 
-## Free Certifications Directory
+## Certifications & Digital Badges Directory
 
-- [Free Certifications & Badges Directory](https://imashishchawla.github.io/ai-certification-preparation/certifications/): Searchable directory of 78 verified IT, Cloud, AI, and DevOps credentials across 32 technology brands (AWS, Microsoft, Google Cloud, GitHub, Red Hat, CNCF / Linux Foundation, MongoDB, Snowflake, Datadog, Cisco, Neo4j, Qualys, NASA, Intel) offering free exams and verified digital badges on Credly and LinkedIn.
+- [Certifications & Badges Directory](https://imashishchawla.github.io/ai-certification-preparation/certifications/): Searchable directory of 81 verified IT, Cloud, AI, and DevOps credentials (75 free, 6 paid proctored) across 34 technology brands (AWS, Microsoft, Google Cloud, Anthropic, OpenAI, Higgsfield, GitHub, Red Hat, CNCF / Linux Foundation, MongoDB, Snowflake, Datadog, Cisco, Neo4j, Qualys, NASA, Intel) with verified digital badge portals on Credly, LinkedIn, and vendor academies.
 
 ## Certification Practice Tracks
 
-- [Claude Certified Architect: Foundations (CCAR-F)](https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/): 1,320+ validated practice questions, CALM method framework, agentic architecture, tool design, and context management.
+- [Claude Certified Architect: Foundations (CCAR-F)](https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/): 1,283 validated practice questions, CALM method framework, agentic architecture, tool design, MCP integration, and context management.
 - [HashiCorp Certified: Terraform Associate (004)](https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-associate/): 113 interactive scenario questions testing Terraform v1.12 across all 8 official exam domains.
-- [Certified Kubernetes Administrator (CKA)](https://imashishchawla.github.io/ai-certification-preparation/exams/cka/): Official CNCF/Linux Foundation curriculum breakdown (v1.31+), 5 domain blueprints, and hands-on performance task preparation.
+- [Certified Kubernetes Administrator (CKA)](https://imashishchawla.github.io/ai-certification-preparation/exams/cka/): In development — official CNCF/Linux Foundation curriculum breakdown (v1.31+), 5 domain blueprints, and performance task overview.
+- [Terraform Infrastructure Engineer Professional (002)](https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-infrastructure-engineer-professional/): In development — professional HashiCorp certification overview testing Terraform v1.15.
 
 ## Core Resources
 
-- [Certifications Directory](https://imashishchawla.github.io/ai-certification-preparation/certifications/): Master catalog of 78 free credentials with Credly badge links and direct enrollment portals.
-- [Exams Directory](https://imashishchawla.github.io/ai-certification-preparation/exams/): Complete catalog of active and upcoming certification exam tracks.
-- [CCAR-F Study Guides](https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/study-guides/): Step-by-step guides for agentic systems, MCP servers, and prompt engineering.
+- [Exams Directory](https://imashishchawla.github.io/ai-certification-preparation/exams/): Complete catalog of active and onboarding certification exam tracks.
+- [CCAR-F Study Guides](https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/study-guides/): Step-by-step guides for agentic systems, MCP servers, Claude Code, and prompt engineering.
+- [CCAR-F Sample Questions](https://imashishchawla.github.io/ai-certification-preparation/exams/cca-f/sample-questions/): Domain-filterable practice bank for CCAR-F.
+- [TA-004 Sample Questions](https://imashishchawla.github.io/ai-certification-preparation/exams/terraform-associate/sample-questions/): Domain-filterable practice bank for Terraform Associate (004).
 - [Full LLM Manifest](https://imashishchawla.github.io/ai-certification-preparation/llms-full.txt): Detailed syllabus weights, scoring thresholds, study guide indexes, and full directory metadata.
+
+## Key Facts
+
+- **Total Published Practice Questions:** 1,396 (1,283 CCAR-F + 113 TA-004)
+- **Certifications Directory:** 81 curated credentials across 34 brands (75 free, 6 paid proctored)
+- **Maintainer:** Ashish Chawla
+- **Publisher:** Revendum (https://www.revendum.com)
+
+## Contact
+
+- [About & Maintainer](https://imashishchawla.github.io/ai-certification-preparation/about/): Maintainer background, independent non-affiliation notice, and Revendum relationship.
+- [Editorial Policy](https://imashishchawla.github.io/ai-certification-preparation/editorial-policy/): Question verification standards and correction reporting.
+- [Privacy Policy](https://imashishchawla.github.io/ai-certification-preparation/privacy/): Cookie-free analytics and local storage disclosure.
+- [GitHub Repository & Issues](https://github.com/imashishchawla/ai-certification-preparation): Source code, issue reporting, and LinkedIn profile (https://www.linkedin.com/in/imashishchawla/).

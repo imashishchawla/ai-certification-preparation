@@ -5,7 +5,7 @@ layout: "single"
 ---
 
 <p class="lead" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--fg);">
-  Targeted preparation guide and practice exam library for the <strong>HashiCorp Certified: Terraform Associate (004)</strong> exam (TA-004 testing Terraform v1.12). Practice 113 realistic exam questions with detailed distractor rationales covering infrastructure as code (IaC), core workflow, configuration, modules, state management, and HCP Terraform.
+  <strong>HashiCorp Certified: Terraform Associate (004) (exam code TA-004)</strong> is a foundational infrastructure-as-code certification testing Terraform v1.12, active as the successor to the retired 003 exam. Proctored online through Certiverse, TA-004 includes approximately 57 multiple-choice, multiple-answer, and true/false questions in a 60-minute window (~75 minutes seat time), costs $70.50 USD, and uses an all-or-nothing scoring policy on multi-select items with an approximate 70% passing threshold. This independent library provides 113 scenario-based practice questions with distractor rationales, 8 domain overviews, and a timed mock simulator aligned with <a href="https://developer.hashicorp.com/certifications/infrastructure-automation" target="_blank" rel="noopener noreferrer">HashiCorp's official exam portal</a> and <a href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener noreferrer">Terraform documentation</a>.
 </p>
 
 ## Exam Specifications
@@ -132,5 +132,18 @@ layout: "single"
     <p>Simulate the Certiverse exam experience with 57 randomized questions, official domain weightings, and a 60-minute countdown timer.</p>
   </a>
 </div>
+
+---
+
+## Frequently Asked Questions
+
+### What changed between Terraform Associate 003 and 004?
+Terraform Associate **004 (TA-004)** tests **Terraform v1.12**, updating configuration objectives to cover modern features such as `removed` / `import` blocks, `ephemeral` values, and updated HCP Terraform workflows while keeping the 60-minute, $70.50 USD Certiverse format.
+
+### Does Terraform Associate (004) give partial credit on multi-select questions?
+No. HashiCorp uses an **all-or-nothing** scoring policy for multiple-answer questions, meaning every required option must be selected to earn credit.
+
+### Which domains carry the highest weight on TA-004?
+**D4 Terraform Configuration (20%)**, **D3 Core Terraform Workflow (18%)**, and **D6 Terraform State Management (16%)** together account for 54% of the exam score.
 
 <p class="muted" style="margin-top: 3rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.85rem;">Disclaimer: This is an unofficial, independent preparation handbook. It is not affiliated with or endorsed by HashiCorp.</p>

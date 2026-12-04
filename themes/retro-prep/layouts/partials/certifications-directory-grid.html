@@ -141,53 +141,53 @@
 
       {{/* Cards Grid */}}
       <div class="card-grid card-grid-2" id="certCardsGrid">
-        {{ range $certs }}
+        {{ range $i, $cert := $certs }}
         <article class="cert-card cert-directory-card"
-                 data-brand="{{ .brand }}"
-                 data-price="{{ .price }}"
-                 data-type="{{ .type }}"
-                 data-audience="{{ .audience }}"
-                 data-expiration="{{ .expiration }}"
-                 data-badge="{{ .badge }}"
-                 data-format="{{ .format }}"
-                 data-search="{{ lower .name }} {{ lower .brand_name }} {{ lower .category_label }} {{ lower .description }}">
+                 data-brand="{{ $cert.brand }}"
+                 data-price="{{ $cert.price }}"
+                 data-type="{{ $cert.type }}"
+                 data-audience="{{ $cert.audience }}"
+                 data-expiration="{{ $cert.expiration }}"
+                 data-badge="{{ $cert.badge }}"
+                 data-format="{{ $cert.format }}"
+                 data-search="{{ lower $cert.name }} {{ lower $cert.brand_name }} {{ lower $cert.category_label }} {{ lower $cert.description }}">
           
           <div class="cert-card-copy">
             {{/* Brand Header */}}
             <div class="cert-brand-header">
-              <img src="{{ .brand_logo | relURL }}" alt="{{ .brand_name }} icon" class="cert-brand-logo" width="28" height="28" decoding="async">
-              <span class="cert-brand-title">{{ .brand_name }}</span>
+              <img src="{{ $cert.brand_logo | relURL }}" alt="{{ $cert.brand_name }} icon" class="cert-brand-logo" width="28" height="28" decoding="async"{{ if ge $i 10 }} loading="lazy"{{ end }}>
+              <span class="cert-brand-title">{{ $cert.brand_name }}</span>
             </div>
 
             {{/* Tags & Badges Row */}}
             <div class="cert-pill-badges">
-              <span class="cert-pill cert-pill-price cert-price-{{ .price }}">{{ if eq .price "free" }}FREE{{ else }}{{ .price_label }}{{ end }}</span>
-              <span class="cert-pill cert-pill-type cert-type-{{ .type }}">{{ if eq .type "proctored" }}PROCTORED{{ else }}NON-PROCTORED{{ end }}</span>
-              <span class="cert-pill cert-pill-badge">{{ .badge_label }}</span>
-              <span class="cert-pill cert-pill-format">{{ .format_label }}</span>
+              <span class="cert-pill cert-pill-price cert-price-{{ $cert.price }}">{{ if eq $cert.price "free" }}FREE{{ else }}{{ $cert.price_label }}{{ end }}</span>
+              <span class="cert-pill cert-pill-type cert-type-{{ $cert.type }}">{{ if eq $cert.type "proctored" }}PROCTORED{{ else }}NON-PROCTORED{{ end }}</span>
+              <span class="cert-pill cert-pill-badge">{{ $cert.badge_label }}</span>
+              <span class="cert-pill cert-pill-format">{{ $cert.format_label }}</span>
             </div>
 
             {{/* Title & Category - Direct link to end certification itself */}}
-            <div class="cert-meta-eyebrow">{{ .category_label }} · {{ .expiration_label }}</div>
+            <div class="cert-meta-eyebrow">{{ $cert.category_label }} · {{ $cert.expiration_label }}</div>
             <h3 class="cert-directory-title">
-              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="cert-title-link">
-                {{ .name }} <span class="ext-icon" aria-hidden="true">↗</span>
+              <a href="{{ $cert.url }}" target="_blank" rel="noopener noreferrer" class="cert-title-link">
+                {{ $cert.name }} <span class="ext-icon" aria-hidden="true">↗</span>
               </a>
             </h3>
-            <p class="cert-directory-desc">{{ .description }}</p>
+            <p class="cert-directory-desc">{{ $cert.description }}</p>
           </div>
 
           {{/* Action Links */}}
           <div class="cert-directory-action">
-            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="reveal-btn cert-action">
+            <a href="{{ $cert.url }}" target="_blank" rel="noopener noreferrer" class="reveal-btn cert-action">
               Official Certification <span aria-hidden="true">↗</span>
             </a>
-            {{ if .has_practice }}
-              <a href="{{ .practice_url | relLangURL }}" class="cert-practice-sublink">
+            {{ if $cert.has_practice }}
+              <a href="{{ $cert.practice_url | relLangURL }}" class="cert-practice-sublink">
                 📚 Practice Questions &amp; Mock Test →
               </a>
-            {{ else if .voucher_url }}
-              <a href="{{ .voucher_url }}" target="_blank" rel="noopener noreferrer" class="cert-practice-sublink">
+            {{ else if $cert.voucher_url }}
+              <a href="{{ $cert.voucher_url }}" target="_blank" rel="noopener noreferrer" class="cert-practice-sublink">
                 🎟️ Free 1MCC Voucher Application ↗
               </a>
             {{ end }}

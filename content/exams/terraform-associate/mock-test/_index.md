@@ -4,4 +4,5 @@ description: "Simulate the live Certiverse Terraform Associate (004) exam with a
 type: "mock-test"
 exam_id: "terraform-associate"
 layout: "list"
+noindex: true
 ---
