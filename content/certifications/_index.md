@@ -11,7 +11,7 @@ sitemap:
 
 In 2026, major cloud, security, and enterprise software vendors offer zero-cost certification tracks and digital skill badges. These credentials allow software engineers, cloud architects, DevOps practitioners, and cybersecurity analysts to validate hands-on competencies without paying high examination fees.
 
-Every credential cataloged in our directory has been verified to meet three strict standards:
+When choosing a free credential, check these three details on the provider’s site:
 1. **100% Free ($0):** Free training, free hands-on labs, and free examination/assessment attempts.
 2. **Recognized Issuers:** Provided directly by vendor academies (such as AWS Skill Builder, Microsoft Learn, Google Cloud Skills Boost, Red Hat, Cisco Networking Academy, MongoDB University, and The Linux Foundation).
 3. **Verifiable Digital Badges:** Credential verification through trusted badge engines including **Credly**, **LinkedIn Licenses & Certifications**, **Hyperstack**, and **Badgr**.

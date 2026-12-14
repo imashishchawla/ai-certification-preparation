@@ -1,8 +1,7 @@
 {{ define "main" }}
 {{ partial "breadcrumbs.html" . }}
 
-<div class="directory-hero" style="margin-bottom: 2rem;">
-  <p class="eyebrow">Explore, Filter &amp; Compare</p>
+<div class="directory-hero">
   <h1>Certifications Directory</h1>
   <p class="directory-intro">{{ .Description | default "Filter verified credentials, exams, and free badge programs across leading technology brands." }}</p>
 </div>
@@ -10,8 +9,8 @@
 {{ partial "certifications-directory-grid.html" . }}
 
 {{ with .Content }}
-<section class="cert-editorial-prose" style="margin-top: 3.5rem; border-top: 2px solid var(--border); padding-top: 2.5rem;">
-  <div class="prose-container" style="max-width: 920px; margin: 0 auto; line-height: 1.75;">
+<section class="cert-editorial-prose">
+  <div class="prose-container">
     {{ . }}
   </div>
 </section>

@@ -1,512 +1,230 @@
-{{/* ═══════════════════════════════════════════════════════════════════════════
-     certifications-directory-grid.html
-     Interactive Certifications Directory with Full-Width Middle Search Bar,
-     Left Sidebar Facet Filters, and Direct End-Certification Links
-   ═══════════════════════════════════════════════════════════════════════════ */}}
+{{- $certs := hugo.Data.certifications_directory.certifications -}}
+{{- $total := len $certs -}}
+{{- $brands := dict -}}
+{{- range $certs -}}
+  {{- if not (index $brands .brand) -}}
+    {{- $brands = merge $brands (dict .brand .brand_name) -}}
+  {{- end -}}
+{{- end -}}
+{{- $facets := slice
+  (dict "name" "type" "label" "Exam type" "options" (slice (slice "proctored" "Proctored") (slice "non-proctored" "Non-proctored")))
+  (dict "name" "audience" "label" "Audience" "options" (slice (slice "students" "Students / vouchers") (slice "professional" "Professional")))
+  (dict "name" "expiration" "label" "Validity" "options" (slice (slice "lifetime" "Lifetime") (slice "2years" "2 years") (slice "3years" "3 years")))
+  (dict "name" "badge" "label" "Digital badge" "options" (slice (slice "credly" "Credly") (slice "linkedin" "LinkedIn") (slice "others" "Other")))
+  (dict "name" "format" "label" "Format" "options" (slice (slice "mcq" "Multiple choice") (slice "hands-on" "Hands-on")))
+  (dict "name" "registration" "label" "Registration" "options" (slice (slice "direct" "Direct registration available")))
+-}}
 
-{{ $certs := hugo.Data.certifications_directory.certifications }}
-{{ $total := len $certs }}
-
-<section class="cert-directory-section" id="certifications-directory" aria-label="Certifications Directory">
-
-  {{/* ── Full-Width Middle Search Bar ───────────────────────────────────── */}}
-  <div class="cert-search-fullbar" role="search" aria-label="Search Certifications">
-    <div class="search-input-wrapper">
-      <span class="search-icon" aria-hidden="true">🔍</span>
-      <input type="search"
-             id="certSearchInput"
-             class="cert-search-input"
-             placeholder="Search by certification name, brand, technology, or topic (e.g. Kubernetes, AWS, C#, Security, Terraform)..."
-             aria-label="Search certifications">
-      <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search text" style="display: none;">✕</button>
-    </div>
-  </div>
-
-  {{/* ── Mobile Filter Toggle Button ────────────────────────────────────── */}}
-  <div class="cert-mobile-filter-bar">
-    <button type="button" id="toggleMobileFiltersBtn" class="mobile-filter-toggle" aria-expanded="false" aria-controls="certSidebarFilters">
-      <span class="filter-icon" aria-hidden="true">⚙️</span>
-      <span>Filters &amp; Facets</span>
-      <span class="filter-count-badge" id="activeFiltersBadge" style="display: none;">0</span>
-    </button>
-    <div class="mobile-count-summary">
-      Showing <strong id="certMobileCount">{{ $total }}</strong> of {{ $total }}
-    </div>
-  </div>
-
-  {{/* ── 2-Column Layout: Left Sidebar + Right Main Grid ────────────────── */}}
-  <div class="cert-directory-layout">
-
-    {{/* ── Left Sidebar: Multi-Facet Filters ── */}}
-    <aside class="cert-sidebar-filters" id="certSidebarFilters" role="region" aria-label="Certification Filters">
-      
-      <div class="sidebar-header">
-        <div class="sidebar-title-row">
-          <h2 class="sidebar-title">Filters</h2>
-          <button type="button" id="resetCertFiltersBtn" class="reset-filter-btn" style="display: none;">Reset All ✕</button>
-        </div>
-        <p class="sidebar-count">Showing <strong id="certCurrentCount">{{ $total }}</strong> of {{ $total }} certifications</p>
-      </div>
-
-      {{/* Brand Filter */}}
-      <div class="sidebar-filter-group">
-        <label for="brandSelectDropdown" class="sidebar-filter-heading">Brand</label>
-        <select id="brandSelectDropdown" class="cert-brand-select" aria-label="Select Brand">
-          <option value="all">All Brands ({{ $total }})</option>
-          {{- $brandDict := dict -}}
-          {{- range $certs -}}
-            {{- if not (index $brandDict .brand) -}}
-              {{- $brandDict = merge $brandDict (dict .brand .brand_name) -}}
-            {{- end -}}
-          {{- end -}}
-          {{- range $slug, $name := $brandDict -}}
-            <option value="{{ $slug }}">{{ $name }}</option>
-          {{- end -}}
+<section class="cert-directory-section" id="certifications-directory" aria-label="Certifications directory">
+  <form class="cert-directory-controls" role="search" aria-label="Find certifications" hidden>
+    <div class="cert-directory-primary">
+      <label>
+        <span>Search certifications</span>
+        <input type="search" name="q" placeholder="Try Kubernetes, AWS, or security">
+      </label>
+      <label>
+        <span id="cert-provider-label">Provider</span>
+        <select name="brand" aria-labelledby="cert-provider-label">
+          <option value="">All providers</option>
+          {{ range $slug, $name := $brands }}
+          <option value="{{ $slug }}">{{ $name }}</option>
+          {{ end }}
         </select>
-      </div>
-
-      {{/* Price Facet */}}
-      <div class="sidebar-filter-group filter-facet-row" data-facet="price">
-        <span class="sidebar-filter-heading">Price</span>
-        <div class="sidebar-pills" role="radiogroup" aria-label="Filter by Price">
-          <button type="button" class="facet-pill is-active" data-val="all" role="radio" aria-checked="true">All</button>
-          <button type="button" class="facet-pill" data-val="free" role="radio" aria-checked="false">Free ($0)</button>
-          <button type="button" class="facet-pill" data-val="paid" role="radio" aria-checked="false">Paid</button>
-        </div>
-      </div>
-
-      {{/* Type Facet */}}
-      <div class="sidebar-filter-group filter-facet-row" data-facet="type">
-        <span class="sidebar-filter-heading">Exam Type</span>
-        <div class="sidebar-pills" role="radiogroup" aria-label="Filter by Type">
-          <button type="button" class="facet-pill is-active" data-val="all" role="radio" aria-checked="true">All</button>
-          <button type="button" class="facet-pill" data-val="proctored" role="radio" aria-checked="false">PROCTORED</button>
-          <button type="button" class="facet-pill" data-val="non-proctored" role="radio" aria-checked="false">NON-PROCTORED</button>
-        </div>
-      </div>
-
-      {{/* Audience Facet */}}
-      <div class="sidebar-filter-group filter-facet-row" data-facet="audience">
-        <span class="sidebar-filter-heading">Audience</span>
-        <div class="sidebar-pills" role="radiogroup" aria-label="Filter by Audience">
-          <button type="button" class="facet-pill is-active" data-val="all" role="radio" aria-checked="true">All</button>
-          <button type="button" class="facet-pill" data-val="students" role="radio" aria-checked="false">Students / Vouchers</button>
-          <button type="button" class="facet-pill" data-val="professional" role="radio" aria-checked="false">Professional</button>
-        </div>
-      </div>
-
-      {{/* Expiration Facet */}}
-      <div class="sidebar-filter-group filter-facet-row" data-facet="expiration">
-        <span class="sidebar-filter-heading">Validity</span>
-        <div class="sidebar-pills" role="radiogroup" aria-label="Filter by Expiration">
-          <button type="button" class="facet-pill is-active" data-val="all" role="radio" aria-checked="true">All</button>
-          <button type="button" class="facet-pill" data-val="lifetime" role="radio" aria-checked="false">Lifetime</button>
-          <button type="button" class="facet-pill" data-val="2years" role="radio" aria-checked="false">Valid 2 Years</button>
-          <button type="button" class="facet-pill" data-val="3years" role="radio" aria-checked="false">Valid 3 Years</button>
-        </div>
-      </div>
-
-      {{/* Verified Badge Facet */}}
-      <div class="sidebar-filter-group filter-facet-row" data-facet="badge">
-        <span class="sidebar-filter-heading">Digital Badge</span>
-        <div class="sidebar-pills" role="radiogroup" aria-label="Filter by Digital Badge">
-          <button type="button" class="facet-pill is-active" data-val="all" role="radio" aria-checked="true">All</button>
-          <button type="button" class="facet-pill" data-val="credly" role="radio" aria-checked="false">Credly</button>
-          <button type="button" class="facet-pill" data-val="linkedin" role="radio" aria-checked="false">LinkedIn</button>
-          <button type="button" class="facet-pill" data-val="others" role="radio" aria-checked="false">Others</button>
-        </div>
-      </div>
-
-      {{/* Format Facet */}}
-      <div class="sidebar-filter-group filter-facet-row" data-facet="format">
-        <span class="sidebar-filter-heading">Format</span>
-        <div class="sidebar-pills" role="radiogroup" aria-label="Filter by Format">
-          <button type="button" class="facet-pill is-active" data-val="all" role="radio" aria-checked="true">All</button>
-          <button type="button" class="facet-pill" data-val="mcq" role="radio" aria-checked="false">MC Questions</button>
-          <button type="button" class="facet-pill" data-val="hands-on" role="radio" aria-checked="false">Hands-on</button>
-        </div>
-      </div>
-
-    </aside>
-
-    {{/* ── Right Main Column: Cards Grid & State ── */}}
-    <div class="cert-main-column">
-
-      {{/* Active Filter Chips / Dismiss Row */}}
-      <div id="activeFilterTagsBar" class="active-filter-tags-bar" style="display: none;">
-        <span class="active-tags-label">Active Filters:</span>
-        <div id="activeTagsContainer" class="active-tags-container"></div>
-        <button type="button" id="clearAllTagsBtn" class="clear-all-tags-btn">Clear All</button>
-      </div>
-
-      {{/* Cards Grid */}}
-      <div class="card-grid card-grid-2" id="certCardsGrid">
-        {{ range $i, $cert := $certs }}
-        <article class="cert-card cert-directory-card"
-                 data-brand="{{ $cert.brand }}"
-                 data-price="{{ $cert.price }}"
-                 data-type="{{ $cert.type }}"
-                 data-audience="{{ $cert.audience }}"
-                 data-expiration="{{ $cert.expiration }}"
-                 data-badge="{{ $cert.badge }}"
-                 data-format="{{ $cert.format }}"
-                 data-search="{{ lower $cert.name }} {{ lower $cert.brand_name }} {{ lower $cert.category_label }} {{ lower $cert.description }}">
-          
-          <div class="cert-card-copy">
-            {{/* Brand Header */}}
-            <div class="cert-brand-header">
-              <img src="{{ $cert.brand_logo | relURL }}" alt="{{ $cert.brand_name }} icon" class="cert-brand-logo" width="28" height="28" decoding="async"{{ if ge $i 10 }} loading="lazy"{{ end }}>
-              <span class="cert-brand-title">{{ $cert.brand_name }}</span>
-            </div>
-
-            {{/* Tags & Badges Row */}}
-            <div class="cert-pill-badges">
-              <span class="cert-pill cert-pill-price cert-price-{{ $cert.price }}">{{ if eq $cert.price "free" }}FREE{{ else }}{{ $cert.price_label }}{{ end }}</span>
-              <span class="cert-pill cert-pill-type cert-type-{{ $cert.type }}">{{ if eq $cert.type "proctored" }}PROCTORED{{ else }}NON-PROCTORED{{ end }}</span>
-              <span class="cert-pill cert-pill-badge">{{ $cert.badge_label }}</span>
-              <span class="cert-pill cert-pill-format">{{ $cert.format_label }}</span>
-            </div>
-
-            {{/* Title & Category - Direct link to end certification itself */}}
-            <div class="cert-meta-eyebrow">{{ $cert.category_label }} · {{ $cert.expiration_label }}</div>
-            <h3 class="cert-directory-title">
-              <a href="{{ $cert.url }}" target="_blank" rel="noopener noreferrer" class="cert-title-link">
-                {{ $cert.name }} <span class="ext-icon" aria-hidden="true">↗</span>
-              </a>
-            </h3>
-            <p class="cert-directory-desc">{{ $cert.description }}</p>
-          </div>
-
-          {{/* Action Links */}}
-          <div class="cert-directory-action">
-            <a href="{{ $cert.url }}" target="_blank" rel="noopener noreferrer" class="reveal-btn cert-action">
-              Official Certification <span aria-hidden="true">↗</span>
-            </a>
-            {{ if $cert.has_practice }}
-              <a href="{{ $cert.practice_url | relLangURL }}" class="cert-practice-sublink">
-                📚 Practice Questions &amp; Mock Test →
-              </a>
-            {{ else if $cert.voucher_url }}
-              <a href="{{ $cert.voucher_url }}" target="_blank" rel="noopener noreferrer" class="cert-practice-sublink">
-                🎟️ Free 1MCC Voucher Application ↗
-              </a>
+      </label>
+      <label>
+        <span id="cert-price-label">Price</span>
+        <select name="price" aria-labelledby="cert-price-label">
+          <option value="">Any price</option>
+          <option value="free">Free</option>
+          <option value="paid">Paid</option>
+        </select>
+      </label>
+    </div>
+    <div class="cert-quick-filters" role="group" aria-label="Quick filters">
+      <button type="button" data-filter="price" data-value="free" aria-pressed="false">Free</button>
+      <button type="button" data-filter="type" data-value="non-proctored" aria-pressed="false">Unproctored</button>
+      <button type="button" data-filter="badge" data-value="credly" aria-pressed="false">Credly badge</button>
+      <button type="button" data-filter="format" data-value="hands-on" aria-pressed="false">Hands-on</button>
+    </div>
+    <details class="cert-directory-filters">
+      <summary>More filters <span class="cert-filter-count" hidden></span></summary>
+      <div class="cert-directory-advanced">
+        {{ range $facets }}
+        <label>
+          <span id="cert-{{ .name }}-label">{{ .label }}</span>
+          <select name="{{ .name }}" aria-labelledby="cert-{{ .name }}-label">
+            <option value="">Any</option>
+            {{ range .options }}
+            <option value="{{ index . 0 }}">{{ index . 1 }}</option>
             {{ end }}
-          </div>
-
-        </article>
+          </select>
+        </label>
         {{ end }}
       </div>
+    </details>
+  </form>
 
-      {{/* Empty Results State */}}
-      <div id="certEmptyState" class="cert-empty-state" style="display: none;">
-        <p class="empty-title">No certifications match your selected filters.</p>
-        <p class="muted">Try relaxing some criteria or resetting the search.</p>
-        <button type="button" id="emptyResetBtn" class="reveal-btn" style="margin-top: 1rem;">Reset All Filters</button>
-      </div>
-
-    </div>
-
+  <div class="cert-directory-summary">
+    <p class="cert-result-count" role="status" aria-atomic="true">{{ $total }} certifications</p>
+    <button type="button" class="cert-clear-filters" hidden>Clear filters</button>
   </div>
 
+  <div class="cert-directory-grid">
+    {{ range $i, $cert := $certs }}
+    <article class="cert-directory-card" aria-labelledby="cert-{{ $cert.id }}"
+             data-brand="{{ $cert.brand }}"
+             data-price="{{ $cert.price }}"
+             data-type="{{ $cert.type }}"
+             data-audience="{{ $cert.audience }}"
+             data-expiration="{{ $cert.expiration }}"
+             data-badge="{{ $cert.badge }}"
+             data-format="{{ $cert.format }}"
+             data-registration="{{ if $cert.registration_url }}direct{{ end }}"
+             data-search="{{ lower (printf "%s %s %s %s" $cert.name $cert.brand_name $cert.category_label $cert.description) }}">
+      <div class="cert-card-topline">
+        <div class="cert-card-provider">
+          <span class="cert-brand-mark"><img src="{{ $cert.brand_logo | relURL }}" alt="" width="34" height="34" decoding="async"{{ if ge $i 12 }} loading="lazy"{{ end }}></span>
+          <span>{{ $cert.brand_name }}</span>
+        </div>
+        <span class="cert-directory-chip cert-chip-price">{{ if eq $cert.price "free" }}Free{{ else }}{{ $cert.price_label }}{{ end }}</span>
+      </div>
+      <h2 class="cert-directory-title" id="cert-{{ $cert.id }}">
+        {{ $cert.name }}
+      </h2>
+      <p class="cert-directory-desc">{{ $cert.description }}</p>
+      <div class="cert-card-details">
+        <ul class="cert-card-chips" aria-label="Exam and badge details">
+          <li class="cert-directory-chip cert-chip-exam">{{ if eq $cert.type "proctored" }}Proctored{{ else }}Unproctored{{ end }}</li>
+          <li class="cert-directory-chip cert-chip-badge">{{ $cert.badge_label }}</li>
+          <li class="cert-directory-chip cert-chip-format">{{ $cert.format_label }}</li>
+        </ul>
+        <p class="cert-card-facts">{{ $cert.category_label }} <span aria-hidden="true">·</span> {{ $cert.expiration_label }}</p>
+      </div>
+      <div class="cert-card-actions">
+        <a href="{{ $cert.url }}" target="_blank" rel="noopener noreferrer" class="cert-info-link" aria-label="Info for {{ $cert.name }}">Info <span aria-hidden="true">↗</span></a>
+        {{ with $cert.registration_url }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="cert-register-link" aria-label="Register for {{ $cert.name }}">Register <span aria-hidden="true">↗</span></a>
+        {{ end }}
+        {{ if $cert.has_practice }}
+        <a href="{{ $cert.practice_url | relLangURL }}" class="cert-directory-extra">Practice <span aria-hidden="true">→</span></a>
+        {{ end }}
+        {{ with $cert.voucher_url }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="cert-directory-extra">Voucher details <span aria-hidden="true">↗</span></a>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+
+  <p class="cert-empty-state" hidden>No certifications match. Try a different search or clear the filters.</p>
+  <div class="cert-directory-more">
+    <button type="button" class="btn cert-show-more" hidden>Show more certifications</button>
+  </div>
 </section>
 
-{{/* ── Filter & Search Controller Script ──────────────────────────────────── */}}
 <script>
 (function() {
-  var activeFilters = {
-    search: '',
-    brand: 'all',
-    price: 'all',
-    type: 'all',
-    audience: 'all',
-    expiration: 'all',
-    badge: 'all',
-    format: 'all'
-  };
+  var directory = document.getElementById('certifications-directory');
+  var form = directory.querySelector('form');
+  var fields = Array.from(form.querySelectorAll('input, select'));
+  var quickFilters = form.querySelectorAll('[data-filter]');
+  var advanced = form.querySelector('details');
+  var advancedCount = advanced.querySelector('.cert-filter-count');
+  var cards = Array.from(directory.querySelectorAll('.cert-directory-card'));
+  var resultCount = directory.querySelector('.cert-result-count');
+  var clear = directory.querySelector('.cert-clear-filters');
+  var empty = directory.querySelector('.cert-empty-state');
+  var more = directory.querySelector('.cert-show-more');
+  var batchSize = 12;
+  var visibleLimit = batchSize;
+  var matches = [];
 
-  var searchInput = document.getElementById('certSearchInput');
-  var clearSearchBtn = document.getElementById('clearSearchBtn');
-  var brandSelect = document.getElementById('brandSelectDropdown');
-  var facetRows = document.querySelectorAll('.filter-facet-row');
-  var cards = document.querySelectorAll('.cert-directory-card');
-  var countEl = document.getElementById('certCurrentCount');
-  var mobileCountEl = document.getElementById('certMobileCount');
-  var badgeCountEl = document.getElementById('activeFiltersBadge');
-  var resetBtn = document.getElementById('resetCertFiltersBtn');
-  var emptyState = document.getElementById('certEmptyState');
-  var emptyResetBtn = document.getElementById('emptyResetBtn');
-  var tagsBar = document.getElementById('activeFilterTagsBar');
-  var tagsContainer = document.getElementById('activeTagsContainer');
-  var clearAllTagsBtn = document.getElementById('clearAllTagsBtn');
-  var mobileToggleBtn = document.getElementById('toggleMobileFiltersBtn');
-  var sidebar = document.getElementById('certSidebarFilters');
+  function renderResults() {
+    var terms = form.elements.q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var filters = fields.filter(function(field) {
+      return field.name !== 'q' && field.value;
+    });
+    var activeAdvanced = filters.filter(function(field) {
+      return advanced.contains(field);
+    }).length;
 
-  function isFiltered() {
-    return activeFilters.search !== '' ||
-           activeFilters.brand !== 'all' ||
-           activeFilters.price !== 'all' ||
-           activeFilters.type !== 'all' ||
-           activeFilters.audience !== 'all' ||
-           activeFilters.expiration !== 'all' ||
-           activeFilters.badge !== 'all' ||
-           activeFilters.format !== 'all';
-  }
-
-  function getActiveFilterCount() {
-    var count = 0;
-    if (activeFilters.search) count++;
-    if (activeFilters.brand !== 'all') count++;
-    if (activeFilters.price !== 'all') count++;
-    if (activeFilters.type !== 'all') count++;
-    if (activeFilters.audience !== 'all') count++;
-    if (activeFilters.expiration !== 'all') count++;
-    if (activeFilters.badge !== 'all') count++;
-    if (activeFilters.format !== 'all') count++;
-    return count;
-  }
-
-  function renderActiveTags() {
-    if (!tagsBar || !tagsContainer) return;
-    tagsContainer.innerHTML = '';
-
-    var activeCount = getActiveFilterCount();
-    if (activeCount === 0) {
-      tagsBar.style.display = 'none';
-      if (badgeCountEl) {
-        badgeCountEl.style.display = 'none';
-        badgeCountEl.textContent = '0';
-      }
-      return;
-    }
-
-    tagsBar.style.display = 'flex';
-    if (badgeCountEl) {
-      badgeCountEl.style.display = 'inline-block';
-      badgeCountEl.textContent = activeCount;
-    }
-
-    function addTag(label, removeFn) {
-      var tag = document.createElement('span');
-      tag.className = 'active-filter-chip';
-      tag.innerHTML = label + ' <button type="button" class="remove-chip-btn" aria-label="Remove ' + label + ' filter">✕</button>';
-      tag.querySelector('.remove-chip-btn').addEventListener('click', removeFn);
-      tagsContainer.appendChild(tag);
-    }
-
-    if (activeFilters.search) {
-      addTag('Search: "' + activeFilters.search + '"', function() {
-        activeFilters.search = '';
-        if (searchInput) searchInput.value = '';
-        if (clearSearchBtn) clearSearchBtn.style.display = 'none';
-        applyFilters();
+    matches = [];
+    cards.forEach(function(card) {
+      var matchesSearch = terms.every(function(term) {
+        return card.dataset.search.includes(term);
       });
-    }
-
-    if (activeFilters.brand !== 'all') {
-      var brandText = brandSelect ? brandSelect.options[brandSelect.selectedIndex].text : activeFilters.brand;
-      addTag('Brand: ' + brandText, function() {
-        activeFilters.brand = 'all';
-        if (brandSelect) brandSelect.value = 'all';
-        applyFilters();
+      var matchesFilters = filters.every(function(field) {
+        var value = card.dataset[field.name];
+        return value === field.value ||
+          (field.name === 'audience' && field.value === 'professional' && value === 'students');
       });
-    }
-
-    var facetLabels = {
-      price: { free: 'Price: Free ($0)', paid: 'Price: Paid' },
-      type: { proctored: 'Type: PROCTORED', 'non-proctored': 'Type: NON-PROCTORED' },
-      audience: { students: 'Audience: Students', professional: 'Audience: Professional' },
-      expiration: { lifetime: 'Validity: Lifetime', '2years': 'Validity: 2 Years', '3years': 'Validity: 3 Years' },
-      badge: { credly: 'Badge: Credly', linkedin: 'Badge: LinkedIn', others: 'Badge: Others' },
-      format: { mcq: 'Format: MC Questions', 'hands-on': 'Format: Hands-on' }
-    };
-
-    Object.keys(facetLabels).forEach(function(facetKey) {
-      var val = activeFilters[facetKey];
-      if (val !== 'all' && facetLabels[facetKey][val]) {
-        addTag(facetLabels[facetKey][val], function() {
-          resetFacet(facetKey);
-          applyFilters();
-        });
-      }
-    });
-  }
-
-  function resetFacet(facetKey) {
-    activeFilters[facetKey] = 'all';
-    var row = document.querySelector('.filter-facet-row[data-facet="' + facetKey + '"]');
-    if (row) {
-      var pills = row.querySelectorAll('.facet-pill');
-      pills.forEach(function(p) {
-        if (p.getAttribute('data-val') === 'all') {
-          p.classList.add('is-active');
-          p.setAttribute('aria-checked', 'true');
-        } else {
-          p.classList.remove('is-active');
-          p.setAttribute('aria-checked', 'false');
-        }
-      });
-    }
-  }
-
-  function applyFilters() {
-    var visibleCount = 0;
-    var query = activeFilters.search.toLowerCase().trim();
-
-    for (var i = 0; i < cards.length; i++) {
-      var card = cards[i];
-      var matchesBrand = (activeFilters.brand === 'all') || (card.getAttribute('data-brand') === activeFilters.brand);
-      var matchesPrice = (activeFilters.price === 'all') || (card.getAttribute('data-price') === activeFilters.price);
-      var matchesType = (activeFilters.type === 'all') || (card.getAttribute('data-type') === activeFilters.type);
-      var matchesAudience = (activeFilters.audience === 'all') || (card.getAttribute('data-audience') === activeFilters.audience) || (card.getAttribute('data-audience') === 'students' && activeFilters.audience === 'professional');
-      var matchesExpiration = (activeFilters.expiration === 'all') || (card.getAttribute('data-expiration') === activeFilters.expiration);
-      var matchesBadge = (activeFilters.badge === 'all') || (card.getAttribute('data-badge') === activeFilters.badge);
-      var matchesFormat = (activeFilters.format === 'all') || (card.getAttribute('data-format') === activeFilters.format);
-
-      var matchesSearch = true;
-      if (query !== '') {
-        var searchIndex = card.getAttribute('data-search') || '';
-        matchesSearch = searchIndex.indexOf(query) !== -1;
-      }
-
-      var isMatch = matchesBrand && matchesPrice && matchesType && matchesAudience && matchesExpiration && matchesBadge && matchesFormat && matchesSearch;
-
-      if (isMatch) {
-        card.style.display = '';
-        visibleCount++;
-      } else {
-        card.style.display = 'none';
-      }
-    }
-
-    if (countEl) countEl.textContent = visibleCount;
-    if (mobileCountEl) mobileCountEl.textContent = visibleCount;
-    if (resetBtn) resetBtn.style.display = isFiltered() ? 'inline-block' : 'none';
-    if (emptyState) emptyState.style.display = (visibleCount === 0) ? 'block' : 'none';
-
-    renderActiveTags();
-  }
-
-  function resetAll() {
-    activeFilters.search = '';
-    activeFilters.brand = 'all';
-    activeFilters.price = 'all';
-    activeFilters.type = 'all';
-    activeFilters.audience = 'all';
-    activeFilters.expiration = 'all';
-    activeFilters.badge = 'all';
-    activeFilters.format = 'all';
-
-    if (searchInput) searchInput.value = '';
-    if (clearSearchBtn) clearSearchBtn.style.display = 'none';
-    if (brandSelect) brandSelect.value = 'all';
-
-    facetRows.forEach(function(row) {
-      var pills = row.querySelectorAll('.facet-pill');
-      pills.forEach(function(pill) {
-        if (pill.getAttribute('data-val') === 'all') {
-          pill.classList.add('is-active');
-          pill.setAttribute('aria-checked', 'true');
-        } else {
-          pill.classList.remove('is-active');
-          pill.setAttribute('aria-checked', 'false');
-        }
-      });
+      var match = matchesSearch && matchesFilters;
+      card.hidden = !match || matches.length >= visibleLimit;
+      if (match) matches.push(card);
     });
 
-    applyFilters();
+    var shown = Math.min(matches.length, visibleLimit);
+    var label = matches.length === 1 ? 'certification' : 'certifications';
+    resultCount.textContent = shown < matches.length
+      ? 'Showing ' + shown + ' of ' + matches.length + ' ' + label
+      : matches.length + ' ' + label;
+    clear.hidden = !terms.length && !filters.length;
+    quickFilters.forEach(function(button) {
+      var selected = form.elements[button.dataset.filter].value === button.dataset.value;
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    advancedCount.textContent = activeAdvanced ? '(' + activeAdvanced + ' active)' : '';
+    advancedCount.hidden = !activeAdvanced;
+    empty.hidden = matches.length !== 0;
+    more.hidden = shown >= matches.length;
   }
 
-  // Bind Search Input
-  if (searchInput) {
-    searchInput.addEventListener('input', function(e) {
-      activeFilters.search = e.target.value;
-      if (clearSearchBtn) clearSearchBtn.style.display = e.target.value ? 'inline-block' : 'none';
-      applyFilters();
+  function updateFilters() {
+    visibleLimit = batchSize;
+    var url = new URL(window.location.href);
+    fields.forEach(function(field) {
+      var value = field.value.trim();
+      if (value) url.searchParams.set(field.name, value);
+      else url.searchParams.delete(field.name);
     });
+    window.history.replaceState(window.history.state, '', url);
+    renderResults();
   }
 
-  // Bind Clear Search Button
-  if (clearSearchBtn) {
-    clearSearchBtn.addEventListener('click', function() {
-      activeFilters.search = '';
-      if (searchInput) {
-        searchInput.value = '';
-        searchInput.focus();
-      }
-      clearSearchBtn.style.display = 'none';
-      applyFilters();
-    });
-  }
-
-  // Bind Brand Dropdown
-  if (brandSelect) {
-    brandSelect.addEventListener('change', function(e) {
-      activeFilters.brand = e.target.value;
-      applyFilters();
-    });
-  }
-
-  // Bind Facet Pills
-  facetRows.forEach(function(row) {
-    var facetName = row.getAttribute('data-facet');
-    var pills = row.querySelectorAll('.facet-pill');
-
-    pills.forEach(function(pill) {
-      pill.addEventListener('click', function() {
-        pills.forEach(function(p) {
-          p.classList.remove('is-active');
-          p.setAttribute('aria-checked', 'false');
-        });
-        pill.classList.add('is-active');
-        pill.setAttribute('aria-checked', 'true');
-
-        activeFilters[facetName] = pill.getAttribute('data-val');
-        applyFilters();
-      });
-    });
+  var params = new URLSearchParams(window.location.search);
+  fields.forEach(function(field) {
+    var value = params.get(field.name);
+    if (value === null) return;
+    if (field.type === 'search' || Array.from(field.options).some(function(option) {
+      return option.value === value;
+    })) field.value = value;
   });
 
-  // Bind Mobile Toggle
-  if (mobileToggleBtn && sidebar) {
-    mobileToggleBtn.addEventListener('click', function() {
-      var isOpen = sidebar.classList.toggle('is-open');
-      mobileToggleBtn.setAttribute('aria-expanded', isOpen);
+  form.addEventListener('submit', function(event) { event.preventDefault(); });
+  form.elements.q.addEventListener('input', updateFilters);
+  form.addEventListener('change', function(event) {
+    if (event.target.tagName === 'SELECT') updateFilters();
+  });
+  quickFilters.forEach(function(button) {
+    button.addEventListener('click', function() {
+      var field = form.elements[button.dataset.filter];
+      field.value = field.value === button.dataset.value ? '' : button.dataset.value;
+      updateFilters();
     });
-  }
+  });
+  clear.addEventListener('click', function() {
+    form.reset();
+    updateFilters();
+    form.elements.q.focus();
+  });
+  more.addEventListener('click', function() {
+    var firstNewCard = matches[visibleLimit];
+    visibleLimit += batchSize;
+    renderResults();
+    if (firstNewCard) firstNewCard.querySelector('.cert-info-link').focus();
+  });
 
-  // Bind Reset Buttons
-  if (resetBtn) resetBtn.addEventListener('click', resetAll);
-  if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
-  if (clearAllTagsBtn) clearAllTagsBtn.addEventListener('click', resetAll);
-
-  // Hydrate initial filters from ?q= and ?price= query parameters
-  var params = new URLSearchParams(window.location.search);
-  var qParam = params.get('q');
-  var priceParam = params.get('price');
-  var hasInitialParams = false;
-
-  if (qParam && searchInput) {
-    activeFilters.search = qParam.trim();
-    searchInput.value = activeFilters.search;
-    if (clearSearchBtn && activeFilters.search) clearSearchBtn.style.display = 'inline-block';
-    hasInitialParams = true;
-  }
-
-  if (priceParam === 'free' || priceParam === 'paid') {
-    var priceRow = document.querySelector('.filter-facet-row[data-facet="price"]');
-    if (priceRow) {
-      priceRow.querySelectorAll('.facet-pill').forEach(function(p) {
-        var match = p.getAttribute('data-val') === priceParam;
-        p.classList.toggle('is-active', match);
-        p.setAttribute('aria-checked', match ? 'true' : 'false');
-      });
-      activeFilters.price = priceParam;
-      hasInitialParams = true;
-    }
-  }
-
-  if (hasInitialParams) {
-    applyFilters();
-  }
+  form.hidden = false;
+  renderResults();
 })();
 </script>
