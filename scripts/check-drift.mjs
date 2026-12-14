@@ -56,6 +56,7 @@ export const COUNT_FILES = {
 const SHORTCODE_FILE = path.join(rootDir, 'themes/retro-prep/layouts/shortcodes/published-question-count.html');
 const PARTIAL_FILE = path.join(rootDir, 'themes/retro-prep/layouts/partials/published-question-count.html');
 const README_MARKER_RE = /<!--\s*published-count:\s*cca-f=(\d+)[^>]*-->/i;
+const WEEKLY_METRICS_RE = /<!-- WEEKLY-METRICS:START -->[\s\S]*?<!-- WEEKLY-METRICS:END -->/g;
 const COUNT_CHECK_RE = /<!--\s*count-check:\s*(?:cca-f\s*=\s*)?(\d[\d,]*)\s*-->/gi;
 const SHORTCODE_RE = /\{\{\s*<\s*published-question-count\b[^>]*>}}/gi;
 const QUESTION_CONTEXT_RE = /(questions?|practice|\bQs\b|published)/i;
@@ -149,7 +150,11 @@ export function lintPublishedCounts({
       });
       if (mechanism === 'none') issues.push('1 missing questions = value for cca-f');
     } else {
-      issues.push(...numericIssues(text, expectedCount));
+      // Weekly metrics aggregate all tracks. Keep line numbers for the CCA-F lint.
+      const countText = label === 'README.md'
+        ? text.replace(WEEKLY_METRICS_RE, block => block.replace(/[^\n]/g, ''))
+        : text;
+      issues.push(...numericIssues(countText, expectedCount));
 
       if (label === 'README.md') {
         const marker = text.match(README_MARKER_RE);

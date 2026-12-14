@@ -1,0 +1,107 @@
+{{- $id := . -}}
+{{- if eq $id "cca-f" -}}
+<svg class="sg-diagram-svg" viewBox="0 0 420 220" width="420" height="220" role="img" aria-labelledby="sg-diag-ccaf" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title id="sg-diag-ccaf">Claude Agentic Loop and MCP Architecture</title>
+  <rect x="1" y="1" width="418" height="218" fill="var(--bg)" stroke="var(--border)" stroke-width="2"/>
+  <text x="16" y="24" fill="var(--accent)" font-family="var(--font-heading)" font-size="10" font-weight="700" letter-spacing="1.2">ARCHITECTURE · AGENTIC LOOP + MCP</text>
+
+  <rect x="20" y="48" width="106" height="44" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+  <text x="73" y="67" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">USER + CONTEXT</text>
+  <text x="73" y="81" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">CLAUDE.md · Rules</text>
+
+  <line x1="126" y1="70" x2="156" y2="70" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="156,66 164,70 156,74" fill="var(--border)"/>
+
+  <rect x="164" y="42" width="120" height="56" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="224" y="65" text-anchor="middle" fill="var(--accent)" font-family="var(--font-heading)" font-size="11" font-weight="700">CLAUDE MODEL</text>
+  <text x="224" y="81" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">stop_reason check</text>
+
+  <line x1="284" y1="70" x2="314" y2="70" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="314,66 322,70 314,74" fill="var(--border)"/>
+
+  <rect x="322" y="48" width="80" height="44" fill="var(--code-bg)" stroke="var(--border)" stroke-width="2"/>
+  <text x="362" y="67" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">END TURN</text>
+  <text x="362" y="81" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">JSON Schema</text>
+
+  <line x1="224" y1="98" x2="224" y2="128" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="220,128 224,136 228,128" fill="var(--accent)"/>
+  <text x="234" y="120" fill="var(--accent)" font-family="var(--font-heading)" font-size="9" font-weight="700">tool_use</text>
+
+  <rect x="92" y="138" width="264" height="58" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+  <text x="224" y="160" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">HOOKS · SUBAGENTS · MCP SERVERS</text>
+  <text x="224" y="177" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">Deterministic checks + structured isError results</text>
+
+  <path d="M92 167 H62 V96" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <polygon points="58,98 62,92 66,98" fill="var(--border)"/>
+</svg>
+{{- else if eq $id "terraform-associate" -}}
+<svg class="sg-diagram-svg" viewBox="0 0 420 220" width="420" height="220" role="img" aria-labelledby="sg-diag-tf" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title id="sg-diag-tf">Terraform Core Declarative Workflow</title>
+  <rect x="1" y="1" width="418" height="218" fill="var(--bg)" stroke="var(--border)" stroke-width="2"/>
+  <text x="16" y="24" fill="var(--accent)" font-family="var(--font-heading)" font-size="10" font-weight="700" letter-spacing="1.2">WORKFLOW · DECLARATIVE IAC (v1.12)</text>
+
+  <rect x="20" y="54" width="84" height="52" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+  <text x="62" y="76" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">1. WRITE</text>
+  <text x="62" y="92" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">.tf · Modules</text>
+
+  <line x1="104" y1="80" x2="122" y2="80" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="122,76 128,80 122,84" fill="var(--border)"/>
+
+  <rect x="128" y="54" width="84" height="52" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+  <text x="170" y="76" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">2. INIT</text>
+  <text x="170" y="92" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">Providers</text>
+
+  <line x1="212" y1="80" x2="230" y2="80" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="230,76 236,80 230,84" fill="var(--border)"/>
+
+  <rect x="236" y="54" width="84" height="52" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="278" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-heading)" font-size="10" font-weight="700">3. PLAN</text>
+  <text x="278" y="92" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">Diff vs State</text>
+
+  <line x1="320" y1="80" x2="338" y2="80" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="338,76 344,80 338,84" fill="var(--border)"/>
+
+  <rect x="344" y="54" width="58" height="52" fill="var(--code-bg)" stroke="var(--border)" stroke-width="2"/>
+  <text x="373" y="76" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">APPLY</text>
+  <text x="373" y="92" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">Lock</text>
+
+  <rect x="46" y="140" width="328" height="54" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+  <text x="210" y="162" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">REMOTE STATE &amp; HCP TERRAFORM</text>
+  <text x="210" y="179" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">State Locking · Drift Detection · Import &amp; Removed Blocks</text>
+
+  <line x1="278" y1="106" x2="278" y2="140" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="373" y1="106" x2="373" y2="124" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M373 124 H296 V140" stroke="var(--accent)" stroke-width="1.8"/>
+</svg>
+{{- else -}}
+<svg class="sg-diagram-svg" viewBox="0 0 420 220" width="420" height="220" role="img" aria-labelledby="sg-diag-cka" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title id="sg-diag-cka">Kubernetes Control Plane and Worker Node Architecture</title>
+  <rect x="1" y="1" width="418" height="218" fill="var(--bg)" stroke="var(--border)" stroke-width="2"/>
+  <text x="16" y="24" fill="var(--accent)" font-family="var(--font-heading)" font-size="10" font-weight="700" letter-spacing="1.2">CLUSTER ARCHITECTURE · KUBERNETES</text>
+
+  <rect x="20" y="44" width="175" height="150" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="107" y="64" text-anchor="middle" fill="var(--accent)" font-family="var(--font-heading)" font-size="10" font-weight="700">CONTROL PLANE</text>
+  <rect x="34" y="76" width="147" height="26" fill="var(--code-bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="107" y="93" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="9" font-weight="700">kube-apiserver</text>
+  <rect x="34" y="112" width="70" height="26" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="69" y="129" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="9">etcd</text>
+  <rect x="111" y="112" width="70" height="26" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="146" y="129" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="9">scheduler</text>
+  <rect x="34" y="148" width="147" height="26" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="107" y="165" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">controller-manager</text>
+
+  <line x1="195" y1="89" x2="225" y2="89" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="223,85 231,89 223,93" fill="var(--border)"/>
+
+  <rect x="231" y="44" width="169" height="150" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+  <text x="315" y="64" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="10" font-weight="700">WORKER NODE</text>
+  <rect x="245" y="76" width="141" height="26" fill="var(--code-bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="315" y="93" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="9" font-weight="700">kubelet + kube-proxy</text>
+  <rect x="245" y="112" width="66" height="30" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="278" y="131" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="9">Pod A</text>
+  <rect x="320" y="112" width="66" height="30" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="353" y="131" text-anchor="middle" fill="var(--fg)" font-family="var(--font-heading)" font-size="9">Pod B</text>
+  <rect x="245" y="150" width="141" height="24" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="315" y="166" text-anchor="middle" fill="var(--muted)" font-family="var(--font-heading)" font-size="9">PVC · CNI · CoreDNS</text>
+</svg>
+{{- end -}}

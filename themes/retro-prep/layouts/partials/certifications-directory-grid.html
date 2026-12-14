@@ -478,5 +478,35 @@
   if (resetBtn) resetBtn.addEventListener('click', resetAll);
   if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
   if (clearAllTagsBtn) clearAllTagsBtn.addEventListener('click', resetAll);
+
+  // Hydrate initial filters from ?q= and ?price= query parameters
+  var params = new URLSearchParams(window.location.search);
+  var qParam = params.get('q');
+  var priceParam = params.get('price');
+  var hasInitialParams = false;
+
+  if (qParam && searchInput) {
+    activeFilters.search = qParam.trim();
+    searchInput.value = activeFilters.search;
+    if (clearSearchBtn && activeFilters.search) clearSearchBtn.style.display = 'inline-block';
+    hasInitialParams = true;
+  }
+
+  if (priceParam === 'free' || priceParam === 'paid') {
+    var priceRow = document.querySelector('.filter-facet-row[data-facet="price"]');
+    if (priceRow) {
+      priceRow.querySelectorAll('.facet-pill').forEach(function(p) {
+        var match = p.getAttribute('data-val') === priceParam;
+        p.classList.toggle('is-active', match);
+        p.setAttribute('aria-checked', match ? 'true' : 'false');
+      });
+      activeFilters.price = priceParam;
+      hasInitialParams = true;
+    }
+  }
+
+  if (hasInitialParams) {
+    applyFilters();
+  }
 })();
 </script>

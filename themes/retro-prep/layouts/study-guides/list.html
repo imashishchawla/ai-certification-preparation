@@ -1,122 +1,189 @@
 {{ define "main" }}
+{{- $examId := .Params.exam_id | default "cca-f" -}}
+{{- $cfg := index hugo.Data.study_guides.guides $examId -}}
+{{- $recursivePages := .RegularPagesRecursive -}}
+
 {{ partial "breadcrumbs.html" . }}
 
-<h1>CCAF Study Guides & Domain Lessons</h1>
-<p class="muted">Access theoretical deep dives, domain lessons, master cheat sheets, and architectural guides for the CCAF exam.</p>
+<div class="sg-hub">
+  {{/* ── Editorial Hub Hero + Diagram ──────────────────────────────────── */}}
+  <section class="sg-hero" aria-labelledby="sg-hub-title">
+    <div class="sg-hero-copy">
+      <p class="eyebrow">{{ $cfg.eyebrow | default "Study Guides & Lessons" }}</p>
+      <h1 id="sg-hub-title">{{ $cfg.title | default .Title }}</h1>
+      <p class="sg-lead">{{ $cfg.summary | default .Description }}</p>
 
-<section style="margin-top: 2rem;">
-  <h2>1. Master Study Guides & Cheat Sheets</h2>
-  <div class="card-grid">
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">MASTER GUIDE</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/cca-prep-cheatsheet/" | relLangURL }}">Architect Foundations: Exam Decision Cheat Sheet</a></h3>
-      <p>Scenario-first decision rules across all five domains, with common distractors and rehearsal questions.</p>
-      <a href="{{ "exams/cca-f/study-guides/cca-prep-cheatsheet/" | relLangURL }}" class="btn" style="margin-top: 0.5rem; display: inline-block;">Read Decision Guide →</a>
+      <nav class="sg-jump-nav" aria-label="Study guide sections">
+        <a href="#master-guides">01 · Master Guides</a>
+        <a href="#domain-lessons">02 · Domain Lessons</a>
+        <a href="#video-walkthroughs">03 · Videos</a>
+        <a href="#all-documents">04 · All Sub-Documents</a>
+      </nav>
     </div>
 
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">STUDY GUIDE</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/architect-foundations-prep-overview/" | relLangURL }}">Architect Foundations Exam Blueprint & Preparation</a></h3>
-      <p>In-depth preparation guide covering exam breakdown, key concepts, study roadmap, and domain tips.</p>
-      <a href="{{ "exams/cca-f/study-guides/architect-foundations-prep-overview/" | relLangURL }}" class="btn" style="margin-top: 0.5rem; display: inline-block;">Read Guide →</a>
+    <div class="sg-hero-visual">
+      {{ partial "study-guide-diagram.html" ($cfg.diagram | default $examId) }}
     </div>
+  </section>
 
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">CHEAT SHEET</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/claude-architecture-quick-cheat-sheet/" | relLangURL }}">Architect Foundations One-Page Review</a></h3>
-      <p>High-yield quick reference notes, CLI syntax shortcuts, and task statement solving patterns.</p>
-      <a href="{{ "exams/cca-f/study-guides/claude-architecture-quick-cheat-sheet/" | relLangURL }}" class="btn" style="margin-top: 0.5rem; display: inline-block;">Read Cheat Sheet →</a>
-    </div>
-
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">FULL MANUAL</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/claude-architect-scenario-study-guide/" | relLangURL }}">Architect Foundations Scenario & Theory Manual</a></h3>
-      <p>Extensive technical manual detailing Claude architecture, tool integration patterns, and enterprise design.</p>
-      <a href="{{ "exams/cca-f/study-guides/claude-architect-scenario-study-guide/" | relLangURL }}" class="btn" style="margin-top: 0.5rem; display: inline-block;">Read Manual →</a>
-    </div>
-
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">EXAM PATTERNS</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/exam-patterns-and-the-calm-method/" | relLangURL }}">Architect Foundations Exam Patterns & Decision Rules</a></h3>
-      <p>21 Golden Rules, 9 Distractor Patterns, domain cheat sheets, scenario playbooks, and 24 practice scenarios.</p>
-      <a href="{{ "exams/cca-f/study-guides/exam-patterns-and-the-calm-method/" | relLangURL }}" class="btn" style="margin-top: 0.5rem; display: inline-block;">Study Exam Patterns →</a>
-    </div>
-  </div>
-</section>
-
-<section style="margin-top: 3rem;">
-  <h2>2. Domain Lessons (D1–D5)</h2>
-  <div class="card-grid">
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">DOMAIN 1</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain1-overview/" | relLangURL }}">D1: Agentic Architecture & Orchestration</a></h3>
-      <p>Single-agent vs multi-agent loops, supervisor delegation patterns, SDK hooks, task decomposition, and session state resumption.</p>
-      <div style="margin-top: 0.5rem; font-size: 0.85rem;">
-        Sub-topics: 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain1-agentic-loops/" | relLangURL }}">Agentic Loops</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain1-hooks/" | relLangURL }}">SDK Hooks</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain1-multi-agent/" | relLangURL }}">Multi-Agent Orchestration</a>
+  {{/* ── Section 1: Master Study Guides & Cheat Sheets ─────────────────── */}}
+  {{- with $cfg.masters }}
+  <section class="sg-section" id="master-guides" aria-labelledby="sg-masters-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">01 / Start Here</p>
+        <h2 id="sg-masters-heading">Master Study Guides &amp; Cheat Sheets</h2>
       </div>
+      <p>Plain-English blogs, exam blueprints, and rapid-review notes.</p>
     </div>
 
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">DOMAIN 2</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain2-overview/" | relLangURL }}">D2: Tool Design & MCP Integration</a></h3>
-      <p>JSON Schema tool definitions, tool scoping, built-in tools vs custom tools, structured error handling, and MCP stdio/SSE transports.</p>
-      <div style="margin-top: 0.5rem; font-size: 0.85rem;">
-        Sub-topics: 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain2-tool-scoping/" | relLangURL }}">Tool Scoping</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain2-mcp-errors/" | relLangURL }}">MCP Errors</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain2-tool-descriptions/" | relLangURL }}">Tool Descriptions</a>
+    <div class="sg-master-grid">
+      {{- range . }}
+      <article class="sg-blog-card">
+        <div class="sg-blog-card-top">
+          <span class="tag">{{ .tag }}</span>
+        </div>
+        <h3><a href="{{ .url | relLangURL }}">{{ .title }}</a></h3>
+        <p>{{ .summary }}</p>
+        <a href="{{ .url | relLangURL }}" class="sg-read-link">Read guide <span aria-hidden="true">→</span></a>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{/* ── Section 2: Domain Lessons (Divided in Per-Domain Sections) ────── */}}
+  {{- with $cfg.domains }}
+  <section class="sg-section" id="domain-lessons" aria-labelledby="sg-domains-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / Curriculum Breakdown</p>
+        <h2 id="sg-domains-heading">Domain Lessons</h2>
       </div>
+      <p>Divided by official exam domains—pick the section you need next.</p>
     </div>
 
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">DOMAIN 3</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain3-overview/" | relLangURL }}">D3: Claude Code Configuration & Workflows</a></h3>
-      <p>CLAUDE.md hierarchy, path-specific rules, custom slash commands, plan mode execution, iterative refinement, and CI/CD automation.</p>
-      <div style="margin-top: 0.5rem; font-size: 0.85rem;">
-        Sub-topics: 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain3-claude-md/" | relLangURL }}">CLAUDE.md Hierarchy</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain3-plan-mode/" | relLangURL }}">Plan Mode</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain3-cicd/" | relLangURL }}">CI/CD Integration</a>
+    <div class="sg-domains-stack">
+      {{- range . }}
+      <section class="sg-domain-group" aria-labelledby="sg-dom-{{ .code | lower }}">
+        <div class="sg-domain-head">
+          <div>
+            <span class="sg-domain-badge">{{ .code }} · {{ .weight }}</span>
+            <h3 id="sg-dom-{{ .code | lower }}"><a href="{{ .overview_url | relLangURL }}">{{ .title }}</a></h3>
+            <p>{{ .summary }}</p>
+          </div>
+          <a href="{{ .overview_url | relLangURL }}" class="btn sg-domain-btn">Domain Overview →</a>
+        </div>
+
+        {{- if .lessons }}
+        <ul class="sg-lesson-list">
+          {{- range .lessons }}
+          <li>
+            <a href="{{ .url | relLangURL }}">
+              <span class="sg-lesson-bullet" aria-hidden="true">→</span>
+              <span>{{ .title }}</span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </section>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{/* ── Section 3: Curated Video Walkthroughs (YouTube) ───────────────── */}}
+  {{- with $cfg.videos }}
+  <section class="sg-section" id="video-walkthroughs" aria-labelledby="sg-videos-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">03 / Visual Walkthroughs</p>
+        <h2 id="sg-videos-heading">Recommended Video Guides</h2>
       </div>
+      <p>Official vendor workshops and full-length YouTube walkthroughs.</p>
     </div>
 
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">DOMAIN 4</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain4-overview/" | relLangURL }}">D4: Prompt Engineering & Output</a></h3>
-      <p>System prompts, XML tag formatting, few-shot prompting, JSON Schema structured output, validation retry loops, and Anthropic Batch API.</p>
-      <div style="margin-top: 0.5rem; font-size: 0.85rem;">
-        Sub-topics: 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain4-few-shot/" | relLangURL }}">Few-Shot Examples</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain4-structured-output/" | relLangURL }}">Structured Output</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain4-batch-api/" | relLangURL }}">Batch API</a>
+    <div class="sg-video-grid">
+      {{- range . }}
+      <article class="sg-video-card">
+        <div class="sg-video-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 20" width="28" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="26" height="18" rx="3" stroke="var(--accent)" stroke-width="2" fill="var(--code-bg)"/>
+            <polygon points="11,6 19,10 11,14" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="sg-video-body">
+          <p class="sg-video-channel">{{ .channel }}</p>
+          <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }} <span aria-hidden="true">↗</span></a></h3>
+          <p>{{ .summary }}</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{/* ── Section 4: All Available Sub-Documents & Guides ───────────────── */}}
+  <section class="sg-section" id="all-documents" aria-labelledby="sg-all-docs-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">04 / Complete Index</p>
+        <h2 id="sg-all-docs-heading">All Available Sub-Documents &amp; Guides</h2>
       </div>
+      <p>Quickly filter every guide, lesson, and reference page in this track.</p>
     </div>
 
-    <div class="question-card" style="border-left: 6px solid var(--accent);">
-      <span class="tag">DOMAIN 5</span>
-      <h3><a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain5-overview/" | relLangURL }}">D5: Context Management & Reliability</a></h3>
-      <p>Context window budget, compaction strategies, truncation, ambiguity resolution, error propagation, and human review calibration.</p>
-      <div style="margin-top: 0.5rem; font-size: 0.85rem;">
-        Sub-topics: 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain5-context-strategies/" | relLangURL }}">Context Window Strategies</a> · 
-        <a href="{{ "exams/cca-f/study-guides/cca-prep-docs/domain5-escalation/" | relLangURL }}">Ambiguity Escalation</a>
-      </div>
+    <div class="sg-filter-bar">
+      <input type="search" id="sgFilterInput" class="sg-filter-input" placeholder="Filter guides by title or topic..." aria-label="Filter sub-documents and guides">
+      <span class="sg-filter-count" id="sgFilterCount">
+        {{- if gt (len $recursivePages) 0 }}{{ len $recursivePages }}{{ else }}{{ len $cfg.subdocs }}{{ end }} guides
+      </span>
     </div>
-  </div>
-</section>
 
-{{ if .Pages }}
-<section style="margin-top: 3rem;">
-  <h2>3. All Available Sub-Documents & Guides</h2>
-  <ul style="line-height: 1.8;">
-    {{ range .Pages }}
-      <li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a> — {{ .Description }}</li>
-    {{ end }}
-  </ul>
-</section>
-{{ end }}
+    <ul class="sg-docs-list" id="sgDocsList">
+      {{- if gt (len $recursivePages) 0 }}
+        {{- range $recursivePages.ByTitle }}
+        <li class="sg-doc-row" data-search="{{ lower .Title }} {{ lower (.Description | default "") }}">
+          <div class="sg-doc-main">
+            <a href="{{ .RelPermalink }}" class="sg-doc-title">{{ .Title }}</a>
+            {{- with .Description }}<p class="sg-doc-desc">{{ . }}</p>{{ end }}
+          </div>
+          <span class="sg-doc-meta">{{ .ReadingTime }} min read</span>
+        </li>
+        {{- end }}
+      {{- else }}
+        {{- range $cfg.subdocs }}
+        <li class="sg-doc-row" data-search="{{ lower .title }} {{ lower .summary }}">
+          <div class="sg-doc-main">
+            <a href="{{ .url | relLangURL }}" class="sg-doc-title">{{ .title }}</a>
+            <p class="sg-doc-desc">{{ .summary }}</p>
+          </div>
+          <span class="sg-doc-meta">Guide</span>
+        </li>
+        {{- end }}
+      {{- end }}
+    </ul>
+  </section>
+</div>
 
+<script>
+(function() {
+  var input = document.getElementById('sgFilterInput');
+  var rows = document.querySelectorAll('.sg-doc-row');
+  var countEl = document.getElementById('sgFilterCount');
+  if (!input || !rows.length) return;
+
+  input.addEventListener('input', function() {
+    var q = input.value.toLowerCase().trim();
+    var visible = 0;
+    rows.forEach(function(row) {
+      var match = !q || (row.getAttribute('data-search') || '').indexOf(q) !== -1;
+      row.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    if (countEl) countEl.textContent = visible + (visible === 1 ? ' guide' : ' guides');
+  });
+})();
+</script>
 {{ end }}

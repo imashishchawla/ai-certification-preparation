@@ -1,0 +1,485 @@
+# ── Structured Study Guides Catalog (per certification track) ─────────────────
+# Used by themes/retro-prep/layouts/study-guides/list.html
+
+[guides.cca-f]
+exam_id = "cca-f"
+code = "CCAR-F"
+eyebrow = "CCAR-F · Study Guides & Lessons"
+title = "Claude Certified Architect — Study Guides"
+summary = "Plain-English guides, domain lessons, and quick cheat sheets for building reliable agentic workflows with Claude, MCP, and Claude Code."
+diagram = "cca-f"
+practice_url = "exams/cca-f/sample-questions/"
+
+[[guides.cca-f.masters]]
+tag = "CHEAT SHEET · 8 MIN"
+title = "Exam Decision Cheat Sheet"
+url = "exams/cca-f/study-guides/cca-prep-cheatsheet/"
+summary = "Simple if-this-then-that decision rules for all five domains, plus common wrong-answer traps to skip."
+
+[[guides.cca-f.masters]]
+tag = "EXAM PATTERNS · 15 MIN"
+title = "Exam Patterns & The Calm Method"
+url = "exams/cca-f/study-guides/exam-patterns-and-the-calm-method/"
+summary = "21 golden rules, 9 distractor patterns, and 24 realistic practice scenarios with step-by-step reasoning."
+
+[[guides.cca-f.masters]]
+tag = "ONE-PAGE REVIEW · 5 MIN"
+title = "One-Page Quick Review"
+url = "exams/cca-f/study-guides/claude-architecture-quick-cheat-sheet/"
+summary = "Everything worth reviewing the hour before test day—weights, key API fields, and Pearson VUE logistics."
+
+[[guides.cca-f.masters]]
+tag = "ROADMAP · 10 MIN"
+title = "Exam Blueprint & Prep Overview"
+url = "exams/cca-f/study-guides/architect-foundations-prep-overview/"
+summary = "How the exam is structured, what each domain actually tests, and a practical study roadmap."
+
+[[guides.cca-f.masters]]
+tag = "DEEP MANUAL · 45 MIN"
+title = "Scenario & Theory Reference Manual"
+url = "exams/cca-f/study-guides/claude-architect-scenario-study-guide/"
+summary = "Full end-to-end engineering handbook covering the Claude API, Agent SDK, MCP, hooks, and production reliability."
+
+[[guides.cca-f.masters]]
+tag = "SCENARIOS · 12 MIN"
+title = "Exam Scenario Breakdowns"
+url = "exams/cca-f/study-guides/cca-prep-exam-scenarios/"
+summary = "Walkthroughs of the core production scenarios tested on the exam—support agents, CI pipelines, and extraction."
+
+[[guides.cca-f.domains]]
+code = "D1"
+weight = "27%"
+title = "Agentic Architecture & Orchestration"
+summary = "How agent loops decide when to stop, when to delegate to subagents, and how to enforce hard rules with code hooks."
+overview_url = "exams/cca-f/domains/d1/"
+
+  [[guides.cca-f.domains.lessons]]
+  title = "Domain 1 Overview"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain1-overview/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Agentic Loops & stop_reason"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain1-agentic-loops/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Agent SDK Hooks"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain1-hooks/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Multi-Agent Orchestration"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain1-multi-agent/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Session State & Resumption"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain1-session-management/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Community Deep Dive (D1)"
+  url = "exams/cca-f/study-guides/claude-architect-community-guide/domains/d1-agentic-architecture/"
+
+[[guides.cca-f.domains]]
+code = "D2"
+weight = "18%"
+title = "Tool Design & MCP Integration"
+summary = "Writing clear tool descriptions, scoping permissions, returning structured errors, and connecting MCP servers cleanly."
+overview_url = "exams/cca-f/domains/d2/"
+
+  [[guides.cca-f.domains.lessons]]
+  title = "Domain 2 Overview"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain2-overview/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Tool Scoping & Built-ins"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain2-tool-scoping/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Clear Tool Descriptions"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain2-tool-descriptions/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Structured MCP Errors"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain2-mcp-errors/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Community Deep Dive (D2)"
+  url = "exams/cca-f/study-guides/claude-architect-community-guide/domains/d2-tool-design-mcp/"
+
+[[guides.cca-f.domains]]
+code = "D3"
+weight = "20%"
+title = "Claude Code Configuration & Workflows"
+summary = "Organizing CLAUDE.md files, path-specific rules, Plan Mode vs direct edits, slash commands, and headless CI runs."
+overview_url = "exams/cca-f/domains/d3/"
+
+  [[guides.cca-f.domains.lessons]]
+  title = "Domain 3 Overview"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain3-overview/"
+  [[guides.cca-f.domains.lessons]]
+  title = "CLAUDE.md Hierarchy & Rules"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain3-claude-md/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Plan Mode & Workflows"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain3-plan-mode/"
+  [[guides.cca-f.domains.lessons]]
+  title = "CI/CD Integration (claude -p)"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain3-cicd/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Community Deep Dive (D3)"
+  url = "exams/cca-f/study-guides/claude-architect-community-guide/domains/d3-claude-code-config/"
+
+[[guides.cca-f.domains]]
+code = "D4"
+weight = "20%"
+title = "Prompt Engineering & Structured Output"
+summary = "Using few-shot examples, strict JSON schemas, validation-retry loops, and the Message Batches API for 50% cost savings."
+overview_url = "exams/cca-f/domains/d4/"
+
+  [[guides.cca-f.domains.lessons]]
+  title = "Domain 4 Overview"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain4-overview/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Few-Shot Prompting"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain4-few-shot/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Structured Output & JSON Schema"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain4-structured-output/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Message Batches API"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain4-batch-api/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Community Deep Dive (D4)"
+  url = "exams/cca-f/study-guides/claude-architect-community-guide/domains/d4-prompt-engineering/"
+
+[[guides.cca-f.domains]]
+code = "D5"
+weight = "15%"
+title = "Context Management & Reliability"
+summary = "Managing context budgets, keeping critical facts intact, handling ambiguous requests, and calibrating human review."
+overview_url = "exams/cca-f/domains/d5/"
+
+  [[guides.cca-f.domains.lessons]]
+  title = "Domain 5 Overview"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain5-overview/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Context Window Strategies"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain5-context-strategies/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Ambiguity & Escalation"
+  url = "exams/cca-f/study-guides/cca-prep-docs/domain5-escalation/"
+  [[guides.cca-f.domains.lessons]]
+  title = "Community Deep Dive (D5)"
+  url = "exams/cca-f/study-guides/claude-architect-community-guide/domains/d5-context-reliability/"
+
+[[guides.cca-f.videos]]
+channel = "Anthropic · Applied AI Workshop"
+title = "Building Agents with Model Context Protocol"
+url = "https://www.youtube.com/watch?v=kQmXtrmQ5Zg"
+summary = "Full workshop with Mahesh Murag covering MCP server architecture, tool contracts, and context-aware agent design."
+
+[[guides.cca-f.videos]]
+channel = "Anthropic Official Channel"
+title = "Claude Code, Effective Agents & MCP Talks"
+url = "https://www.youtube.com/@anthropic-ai"
+summary = "Official engineering talks and demos covering Claude Code workflows, multi-agent patterns, and prompt reliability."
+
+
+[guides.terraform-associate]
+exam_id = "terraform-associate"
+code = "TA-004"
+eyebrow = "TA-004 · Study Guides & Lessons"
+title = "Terraform Associate (004) — Study Guides"
+summary = "Simple, clear guides for Terraform v1.12 covering declarative IaC, state locking, modules, lifecycle rules, and HCP Terraform."
+diagram = "terraform-associate"
+practice_url = "exams/terraform-associate/sample-questions/"
+
+[[guides.terraform-associate.masters]]
+tag = "EXAM NOTES · CLI"
+title = "Exam Notes & CLI Reference"
+url = "exams/terraform-associate/exam-notes/"
+summary = "Quick command tables, TF_LOG debugging levels, state flags, and variable precedence order in one place."
+
+[[guides.terraform-associate.masters]]
+tag = "004 vs 003 · DELTAS"
+title = "004 vs 003 Exam Deltas & Articles"
+url = "exams/terraform-associate/articles/"
+summary = "What changed in Terraform Associate 004—ephemeral values, import/removed blocks, and modern workflow shifts."
+
+[[guides.terraform-associate.masters]]
+tag = "ANTI-PATTERNS"
+title = "Resources & State Traps"
+url = "exams/terraform-associate/resources/"
+summary = "Common mistakes around state drift, hardcoded secrets, count vs for_each, and remote backend locking."
+
+[[guides.terraform-associate.masters]]
+tag = "OFFICIAL DOCS"
+title = "Official HashiCorp References"
+url = "exams/terraform-associate/study-materials/"
+summary = "Curated links to HashiCorp official exam objectives, HCL syntax specifications, and learning tracks."
+
+[[guides.terraform-associate.domains]]
+code = "D1"
+weight = "8%"
+title = "Infrastructure as Code (IaC) with Terraform"
+summary = "Declarative vs imperative setups, repeatability, version control, and cloud-agnostic provider workflows."
+overview_url = "exams/terraform-associate/domains/d1/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D1 Study Guide & HCL Example"
+  url = "exams/terraform-associate/domains/d1/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D1 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D1"
+
+[[guides.terraform-associate.domains]]
+code = "D2"
+weight = "12%"
+title = "Terraform Fundamentals"
+summary = "How provider plugins work, terraform.required_providers constraints, and multi-provider aliases."
+overview_url = "exams/terraform-associate/domains/d2/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D2 Study Guide"
+  url = "exams/terraform-associate/domains/d2/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D2 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D2"
+
+[[guides.terraform-associate.domains]]
+code = "D3"
+weight = "18%"
+title = "Core Terraform Workflow"
+summary = "The write → init → plan → apply → destroy cycle, formatting, validation, and safe plan review."
+overview_url = "exams/terraform-associate/domains/d3/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D3 Study Guide"
+  url = "exams/terraform-associate/domains/d3/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D3 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D3"
+
+[[guides.terraform-associate.domains]]
+code = "D4"
+weight = "20%"
+title = "Terraform Configuration"
+summary = "Variables, locals, outputs, resource dependencies, data sources, dynamic blocks, and ephemeral values."
+overview_url = "exams/terraform-associate/domains/d4/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D4 Study Guide"
+  url = "exams/terraform-associate/domains/d4/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D4 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D4"
+
+[[guides.terraform-associate.domains]]
+code = "D5"
+weight = "12%"
+title = "Terraform Modules"
+summary = "Child vs root modules, Registry sourcing, version pinning, variable scoping, and output wiring."
+overview_url = "exams/terraform-associate/domains/d5/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D5 Study Guide"
+  url = "exams/terraform-associate/domains/d5/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D5 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D5"
+
+[[guides.terraform-associate.domains]]
+code = "D6"
+weight = "16%"
+title = "Terraform State Management"
+summary = "Local vs remote backends, state locking, sensitive values in state, drift detection, and import/moved/removed blocks."
+overview_url = "exams/terraform-associate/domains/d6/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D6 Study Guide"
+  url = "exams/terraform-associate/domains/d6/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D6 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D6"
+
+[[guides.terraform-associate.domains]]
+code = "D7"
+weight = "6%"
+title = "Maintain Infrastructure with Terraform"
+summary = "Importing existing resources, terraform state subcommands, replacing tainted resources, and TF_LOG diagnostics."
+overview_url = "exams/terraform-associate/domains/d7/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D7 Study Guide"
+  url = "exams/terraform-associate/domains/d7/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D7 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D7"
+
+[[guides.terraform-associate.domains]]
+code = "D8"
+weight = "8%"
+title = "HCP Terraform"
+summary = "Workspaces, remote runs, private registry, Sentinel/OPA policy checks, and team permissions in HCP Terraform."
+overview_url = "exams/terraform-associate/domains/d8/"
+
+  [[guides.terraform-associate.domains.lessons]]
+  title = "D8 Study Guide"
+  url = "exams/terraform-associate/domains/d8/"
+  [[guides.terraform-associate.domains.lessons]]
+  title = "Practice D8 Questions"
+  url = "exams/terraform-associate/sample-questions/?domain=D8"
+
+[[guides.terraform-associate.videos]]
+channel = "freeCodeCamp · Andrew Brown"
+title = "Terraform Course — Automate Your AWS Cloud Infrastructure"
+url = "https://www.youtube.com/watch?v=SLB_c_ayRMo"
+summary = "End-to-end hands-on walkthrough of HCL basics, providers, state, modules, and Terraform Cloud."
+
+[[guides.terraform-associate.videos]]
+channel = "HashiCorp Official Channel"
+title = "Terraform Workflows & HCP Best Practices"
+url = "https://www.youtube.com/@HashiCorp"
+summary = "Official HashiCorp talks covering Terraform v1.12+ patterns, private registries, and infrastructure automation."
+
+[[guides.terraform-associate.subdocs]]
+title = "All Eight TA-004 Domain Overviews"
+url = "exams/terraform-associate/domains/"
+summary = "Complete list of Domain 1 through Domain 8 study paths with practice shortcuts."
+[[guides.terraform-associate.subdocs]]
+title = "TA-004 Exam Notes & CLI Shortcuts"
+url = "exams/terraform-associate/exam-notes/"
+summary = "High-yield CLI reference, variable precedence, and debugging flags."
+[[guides.terraform-associate.subdocs]]
+title = "TA-004 Technical Articles & 004 Deltas"
+url = "exams/terraform-associate/articles/"
+summary = "Exam updates from 003 to 004 and strategy notes."
+[[guides.terraform-associate.subdocs]]
+title = "TA-004 Resources & Anti-Patterns"
+url = "exams/terraform-associate/resources/"
+summary = "State pitfalls and HCL best practices."
+[[guides.terraform-associate.subdocs]]
+title = "TA-004 Official HashiCorp Documentation"
+url = "exams/terraform-associate/study-materials/"
+summary = "Links to official HashiCorp exam guides and specs."
+[[guides.terraform-associate.subdocs]]
+title = "TA-004 Practice Questions (113 Items)"
+url = "exams/terraform-associate/sample-questions/"
+summary = "Interactive domain-filterable practice bank with rationales."
+
+
+[guides.cka]
+exam_id = "cka"
+code = "CKA"
+eyebrow = "CKA · Study Guides & Curriculum"
+title = "Certified Kubernetes Administrator — Study Guides"
+summary = "Plain-English study guides, kubectl cheat sheets, and domain breakdowns for hands-on Kubernetes v1.31+ cluster administration."
+diagram = "cka"
+practice_url = "exams/cka/domains/"
+
+[[guides.cka.masters]]
+tag = "CHEATSHEET · CLI"
+title = "Exam Notes & kubectl Cheatsheet"
+url = "exams/cka/exam-notes/"
+summary = "Fast imperative kubectl commands, JSONPath filters, etcdctl snapshot steps, and vim/shell shortcuts."
+
+[[guides.cka.masters]]
+tag = "STRATEGY"
+title = "Technical Articles & Time Strategy"
+url = "exams/cka/articles/"
+summary = "How to manage 120 minutes across 15–20 live terminal tasks without getting stuck."
+
+[[guides.cka.masters]]
+tag = "TROUBLESHOOTING"
+title = "Resources & Cluster Anti-Patterns"
+url = "exams/cka/resources/"
+summary = "Broken node, kubelet, DNS, and Pod failure playbooks for rapid root-cause fixes."
+
+[[guides.cka.masters]]
+tag = "OFFICIAL DOCS"
+title = "Official CNCF & Kubernetes References"
+url = "exams/cka/study-materials/"
+summary = "Direct references to the official CNCF curriculum repository and allowed Kubernetes documentation."
+
+[[guides.cka.domains]]
+code = "D1"
+weight = "30%"
+title = "Troubleshooting"
+summary = "Diagnosing crashed Pods, broken kubelets, DNS failures, and control-plane component errors."
+overview_url = "exams/cka/domains/d1/"
+
+  [[guides.cka.domains.lessons]]
+  title = "D1 Troubleshooting Guide"
+  url = "exams/cka/domains/d1/"
+  [[guides.cka.domains.lessons]]
+  title = "Cluster Anti-Patterns"
+  url = "exams/cka/resources/"
+
+[[guides.cka.domains]]
+code = "D2"
+weight = "25%"
+title = "Cluster Architecture, Installation & Configuration"
+summary = "Bootstrapping clusters with kubeadm, upgrading nodes safely, RBAC policies, and etcd backup/restore."
+overview_url = "exams/cka/domains/d2/"
+
+  [[guides.cka.domains.lessons]]
+  title = "D2 Cluster Architecture Guide"
+  url = "exams/cka/domains/d2/"
+  [[guides.cka.domains.lessons]]
+  title = "kubectl & etcdctl Cheatsheet"
+  url = "exams/cka/exam-notes/"
+
+[[guides.cka.domains]]
+code = "D3"
+weight = "20%"
+title = "Services & Networking"
+summary = "ClusterIP/NodePort/LoadBalancer services, Ingress, Gateway API, CoreDNS, and NetworkPolicies."
+overview_url = "exams/cka/domains/d3/"
+
+  [[guides.cka.domains.lessons]]
+  title = "D3 Services & Networking Guide"
+  url = "exams/cka/domains/d3/"
+
+[[guides.cka.domains]]
+code = "D4"
+weight = "15%"
+title = "Workloads & Scheduling"
+summary = "Deployments, DaemonSets, Jobs, resource limits, taints/tolerations, and node affinity rules."
+overview_url = "exams/cka/domains/d4/"
+
+  [[guides.cka.domains.lessons]]
+  title = "D4 Workloads & Scheduling Guide"
+  url = "exams/cka/domains/d4/"
+
+[[guides.cka.domains]]
+code = "D5"
+weight = "10%"
+title = "Storage"
+summary = "PersistentVolumes, PersistentVolumeClaims, StorageClasses, access modes, and volume bindings."
+overview_url = "exams/cka/domains/d5/"
+
+  [[guides.cka.domains.lessons]]
+  title = "D5 Storage Guide"
+  url = "exams/cka/domains/d5/"
+
+[[guides.cka.videos]]
+channel = "TechWorld with Nana"
+title = "Kubernetes Tutorial for Beginners (Full 4-Hour Course)"
+url = "https://www.youtube.com/watch?v=X48VuDVv0do"
+summary = "Clear visual walkthrough of Pods, Services, Ingress, ConfigMaps, Secrets, and cluster architecture."
+
+[[guides.cka.videos]]
+channel = "CNCF Official Channel"
+title = "Kubernetes Engineering & KubeCon Deep Dives"
+url = "https://www.youtube.com/@cncf"
+summary = "Official Cloud Native Computing Foundation talks covering networking, Gateway API, and cluster security."
+
+[[guides.cka.subdocs]]
+title = "All Five CKA Domain Overviews"
+url = "exams/cka/domains/"
+summary = "Complete list of Domain 1 through Domain 5 study guides."
+[[guides.cka.subdocs]]
+title = "CKA Exam Notes & kubectl Cheatsheet"
+url = "exams/cka/exam-notes/"
+summary = "Imperative kubectl flags, aliases, and etcdctl snapshot commands."
+[[guides.cka.subdocs]]
+title = "CKA Technical Articles & Time Strategy"
+url = "exams/cka/articles/"
+summary = "Exam pacing and terminal workflow tips."
+[[guides.cka.subdocs]]
+title = "CKA Resources & Cluster Anti-Patterns"
+url = "exams/cka/resources/"
+summary = "Common failure modes and troubleshooting playbooks."
+[[guides.cka.subdocs]]
+title = "CKA Official Documents & References"
+url = "exams/cka/study-materials/"
+summary = "Authoritative CNCF curriculum and Kubernetes documentation links."

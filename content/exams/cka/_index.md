@@ -5,7 +5,7 @@ layout: "single"
 ---
 
 <p class="lead" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--fg);">
-  <strong>Certified Kubernetes Administrator (CKA)</strong> is a performance-based certification from the Cloud Native Computing Foundation (CNCF) and The Linux Foundation validating hands-on Kubernetes cluster administration on active v1.31+ releases. Proctored remotely via PSI in a live browser-based Linux terminal, the CKA exam consists of 15–20 practical troubleshooting and configuration tasks completed in 120 minutes (~135 minutes seat time), requires a 66% passing score, and costs $395 USD (including one free retake within 12 months). This hub organizes the five official exam domains—led by Troubleshooting (30%) and Cluster Architecture (25%)—with references to <a href="https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" target="_blank" rel="noopener noreferrer">The Linux Foundation CKA page</a> and <a href="https://kubernetes.io/docs/home/" target="_blank" rel="noopener noreferrer">official Kubernetes documentation</a> while the practice bank is in preparation.
+  Curriculum roadmap and preparation guide for the CNCF &amp; The Linux Foundation <strong>Certified Kubernetes Administrator (CKA)</strong> certification on Kubernetes v1.31+. Explore the five official performance domains alongside <a href="https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" target="_blank" rel="noopener noreferrer">The Linux Foundation CKA portal</a> and <a href="https://kubernetes.io/docs/home/" target="_blank" rel="noopener noreferrer">Kubernetes documentation</a>.
 </p>
 
 ## Exam Specifications

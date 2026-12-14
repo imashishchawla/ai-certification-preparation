@@ -8,9 +8,9 @@
     <div class="study-guide-meta">
       <span>By <a href="{{ "about/" | relLangURL }}" rel="author">Ashish Chawla</a></span>
       {{ if not .Lastmod.IsZero }}<span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>{{ end }}
-      {{ with .Params.study_time }}<span>Read time: {{ . }}</span>{{ end }}
+      <span>{{ with .Params.study_time }}{{ . }}{{ else }}{{ .ReadingTime }} min read{{ end }}</span>
       {{ with .Params.exam_lens }}<span>Exam focus: {{ . }}</span>{{ end }}
-      <a href="#guide-content">Skip to guide ↓</a>
+      <a href="#guide-content" class="sg-skip-link">Skip to guide ↓</a>
     </div>
   </header>
 
@@ -18,7 +18,15 @@
     <div class="study-guide-main" id="guide-content">
       {{ with .Params.exam_tip }}<aside class="study-guide-tip"><strong>How to use this guide</strong><p>{{ . }}</p></aside>{{ end }}
       <div class="study-guide-body content">{{ .Content }}</div>
-      <footer class="study-guide-end"><a href="{{ .CurrentSection.RelPermalink }}">← More study guides</a><a href="#main-content">Back to top ↑</a></footer>
+
+      <footer class="study-guide-end">
+        <a href="{{ .CurrentSection.RelPermalink }}">← All Study Guides</a>
+        <div class="study-guide-pager">
+          {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" title="{{ .Title }}">← Previous</a>{{ end }}
+          {{ with .NextInSection }}<a href="{{ .RelPermalink }}" title="{{ .Title }}">Next →</a>{{ end }}
+          <a href="#main-content">Back to top ↑</a>
+        </div>
+      </footer>
     </div>
     {{ with .TableOfContents }}
     <aside class="study-guide-sidebar" aria-label="On this page">
@@ -31,4 +39,34 @@
     {{ end }}
   </div>
 </article>
+
+<script>
+(function() {
+  var blocks = document.querySelectorAll('.study-guide-body pre');
+  blocks.forEach(function(pre) {
+    if (pre.parentElement && pre.parentElement.classList.contains('code-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code snippet');
+    btn.addEventListener('click', function() {
+      var codeEl = pre.querySelector('code') || pre;
+      var txt = codeEl.innerText || codeEl.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          btn.textContent = 'Copied';
+          setTimeout(function() { btn.textContent = 'Copy'; }, 1500);
+        });
+      }
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script>
 {{ end }}

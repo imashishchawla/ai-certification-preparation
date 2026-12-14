@@ -1,4 +1,127 @@
 {{ define "main" }}
-{{ partial "breadcrumbs.html" . }}
-{{ partial "certification-directory.html" . }}
+{{- $active := where hugo.Data.exams.exams "status" "active" -}}
+{{- $inDevelopment := where hugo.Data.exams.exams "status" "in" (slice "onboarding" "planned") -}}
+{{- $totalQuestions := 0 -}}
+{{- range $active -}}
+  {{- $totalQuestions = add $totalQuestions (partial "published-question-count.html" .) -}}
+{{- end -}}
+{{- $dirCerts := hugo.Data.certifications_directory.certifications -}}
+{{- $dirTotal := len $dirCerts -}}
+{{- $dirBrands := dict -}}
+{{- range $dirCerts -}}
+  {{- $dirBrands = merge $dirBrands (dict .brand true) -}}
+{{- end -}}
+{{- $dirBrandCount := len $dirBrands -}}
+
+{{- $examLogos := dict
+  "cca-f" "images/brands/anthropic.svg"
+  "terraform-associate" "images/brands/hashicorp.svg"
+  "terraform-infrastructure-engineer-professional" "images/brands/hashicorp.svg"
+  "cka" "images/brands/kubernetes.svg"
+-}}
+
+<div class="home-page">
+  {{/* ── Band 1: Framed Editorial Hero ─────────────────────────────────── */}}
+  <section class="home-hero" aria-labelledby="home-title">
+    <p class="eyebrow">Free &amp; Open-Access Study Library</p>
+    <h1 id="home-title">{{ .Site.Title }}</h1>
+    <p class="home-lead">Focused study guides, scenario practice questions, and timed mock exams for cloud, DevOps, and AI certifications.</p>
+
+    <div class="home-actions">
+      <a href="#active-tracks" class="reveal-btn">Explore Active Tracks <span aria-hidden="true">→</span></a>
+      <a href="{{ "certifications/" | relLangURL }}" class="btn">Browse Certifications Directory <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="home-metrics" aria-label="Library overview metrics">
+      <div class="home-metric">
+        <span class="home-metric-line"><strong>{{ $totalQuestions }}</strong> published practice questions</span>
+      </div>
+      <div class="home-metric">
+        <span class="home-metric-line"><strong>{{ len $active }}</strong> active exam tracks</span>
+      </div>
+      <div class="home-metric">
+        <span class="home-metric-line"><strong>{{ $dirTotal }}</strong> verified credentials</span>
+      </div>
+      <div class="home-metric">
+        <span class="home-metric-line"><strong>{{ $dirBrandCount }}</strong> technology brands</span>
+      </div>
+    </div>
+  </section>
+
+  {{/* ── Band 2: Active Exam Tracks ────────────────────────────────────── */}}
+  <section class="home-section" id="active-tracks" aria-labelledby="active-certifications">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Available Now</p>
+        <h2 id="active-certifications">Active Exam Tracks</h2>
+      </div>
+      <p>Study guides, practice banks, and timed simulators ready today.</p>
+    </div>
+
+    <div class="home-tracks-grid">
+      {{- range $active }}
+        {{- $count := partial "published-question-count.html" . -}}
+        {{- $logo := index $examLogos .id | default "images/brands/anthropic.svg" -}}
+        <article class="home-track-card">
+          <div class="home-track-head">
+            <div class="home-track-brand">
+              <img src="{{ $logo | relURL }}" alt="{{ .provider }} icon" width="30" height="30" decoding="async">
+              <span>{{ .provider }}</span>
+            </div>
+            <span class="status-label status-active">Active</span>
+          </div>
+
+          <h3><a href="{{ .path | relLangURL }}">{{ .name }}</a></h3>
+          <p class="home-track-desc">{{ .description }}</p>
+
+          <p class="home-track-meta">
+            {{ $count }} practice questions · {{ .duration_minutes }} min ·
+            {{ if .exam_items }}{{ .exam_items }} items{{ else if .terraform_version_tested }}Terraform v{{ .terraform_version_tested }}{{ else }}Timed mock{{ end }} ·
+            ${{ .price_usd }}
+          </p>
+
+          <div class="home-track-footer">
+            <a href="{{ .path | relLangURL }}" class="reveal-btn">Explore {{ .code }} <span aria-hidden="true">→</span></a>
+            <div class="home-track-links">
+              <a href="{{ (printf "%ssample-questions/" .path) | relLangURL }}">Questions</a>
+              <a href="{{ (printf "%smock-test/" .path) | relLangURL }}">Mock Test</a>
+              <a href="{{ (printf "%sstudy-guides/" .path) | relLangURL }}">Study Guides</a>
+            </div>
+          </div>
+        </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{/* ── Band 3: In Development Pipeline ───────────────────────────────── */}}
+  <section class="home-section" aria-labelledby="development-certifications">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Coming Next</p>
+        <h2 id="development-certifications">In Development</h2>
+      </div>
+      <p>Exam blueprints in preparation before practice bank release.</p>
+    </div>
+
+    <div class="home-pipeline-grid">
+      {{- range sort $inDevelopment "status" }}
+        {{- $logo := index $examLogos .id | default "images/brands/kubernetes.svg" -}}
+        <article class="home-pipeline-card">
+          <div class="home-track-head">
+            <div class="home-track-brand">
+              <img src="{{ $logo | relURL }}" alt="{{ .provider }} icon" width="24" height="24" loading="lazy" decoding="async">
+              <span>{{ .provider }}</span>
+            </div>
+            <span class="status-label {{ if eq .status "onboarding" }}status-onboarding{{ else }}status-planned{{ end }}">{{ if eq .status "onboarding" }}In preparation{{ else }}Planned{{ end }}</span>
+          </div>
+          <h3>{{ .name }}</h3>
+          <p>{{ .description }}</p>
+          {{- if eq .status "onboarding" }}
+          <a href="{{ .path | relLangURL }}" class="cert-text-link">View exam blueprint <span aria-hidden="true">→</span></a>
+          {{- end }}
+        </article>
+      {{- end }}
+    </div>
+  </section>
+</div>
 {{ end }}

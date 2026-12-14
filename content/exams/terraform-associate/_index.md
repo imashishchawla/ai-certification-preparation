@@ -5,7 +5,7 @@ layout: "single"
 ---
 
 <p class="lead" style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--fg);">
-  <strong>HashiCorp Certified: Terraform Associate (004) (exam code TA-004)</strong> is a foundational infrastructure-as-code certification testing Terraform v1.12, active as the successor to the retired 003 exam. Proctored online through Certiverse, TA-004 includes approximately 57 multiple-choice, multiple-answer, and true/false questions in a 60-minute window (~75 minutes seat time), costs $70.50 USD, and uses an all-or-nothing scoring policy on multi-select items with an approximate 70% passing threshold. This independent library provides 113 scenario-based practice questions with distractor rationales, 8 domain overviews, and a timed mock simulator aligned with <a href="https://developer.hashicorp.com/certifications/infrastructure-automation" target="_blank" rel="noopener noreferrer">HashiCorp's official exam portal</a> and <a href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener noreferrer">Terraform documentation</a>.
+  Independent study guide and practice library for <strong>HashiCorp Certified: Terraform Associate (004)</strong> (TA-004 testing Terraform v1.12). Practise 113 scenario questions with distractor rationales across all eight domains aligned with <a href="https://developer.hashicorp.com/certifications/infrastructure-automation" target="_blank" rel="noopener noreferrer">HashiCorp's official exam portal</a>.
 </p>
 
 ## Exam Specifications

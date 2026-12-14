@@ -33,7 +33,7 @@ Site size: 25.21 MiB (0.00 MiB); includes 9.42 MiB of downloadable files (8 PDF,
 **New sources:** None.  
 **Status:** verified · Measured 2026-12-14T18:44:33.626Z · Source 58fe36451a4e62c251abb381ff4bbcebc3bb1bda · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/49363846451.
 <!-- WEEKLY-METRICS:END -->
-> The weekly-report generator rewrites this block from `data/weekly-ledger.json`; keep the published-question row synced to the marker above.
+> The weekly report uses `data/weekly-ledger.json` and counts published questions across all exam tracks.
 
 ---
 

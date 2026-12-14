@@ -1,0 +1,140 @@
+{{ define "main" }}
+{{- $active := where hugo.Data.exams.exams "status" "active" -}}
+{{- $totalQuestions := 0 -}}
+{{- range $active -}}
+  {{- $totalQuestions = add $totalQuestions (partial "published-question-count.html" .) -}}
+{{- end -}}
+{{- $dirCerts := hugo.Data.certifications_directory.certifications -}}
+{{- $dirTotal := len $dirCerts -}}
+{{- $dirBrands := dict -}}
+{{- range $dirCerts -}}
+  {{- $dirBrands = merge $dirBrands (dict .brand true) -}}
+{{- end -}}
+{{- $dirBrandCount := len $dirBrands -}}
+
+{{ partial "breadcrumbs.html" . }}
+
+<div class="about-page">
+  <section class="about-hero" aria-labelledby="about-heading">
+    <p class="eyebrow">About · Colophon &amp; Maintainer</p>
+    <h1 id="about-heading">Built for engineers who study by doing.</h1>
+    <p class="about-lead"><strong>Certification Prep — Practice Library</strong> is a free, open-access study hub maintained by <strong>Ashish Chawla</strong> and published by <strong>Revendum Technologies™</strong>—built to give cloud, DevOps, and AI engineers focused guides and scenario drills without paywalls or ad clutter.</p>
+
+    <div class="about-metrics" aria-label="Library overview metrics">
+      <div class="about-metric">
+        <span class="about-metric-val">{{ $totalQuestions }}</span>
+        <span class="about-metric-lbl">Published Questions</span>
+      </div>
+      <div class="about-metric">
+        <span class="about-metric-val">{{ len $active }}</span>
+        <span class="about-metric-lbl">Active Exam Tracks</span>
+      </div>
+      <div class="about-metric">
+        <span class="about-metric-val">{{ $dirTotal }}</span>
+        <span class="about-metric-lbl">Verified Credentials</span>
+      </div>
+      <div class="about-metric">
+        <span class="about-metric-val">{{ $dirBrandCount }}</span>
+        <span class="about-metric-lbl">Tech Brands</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-duo" aria-label="Maintainer and Publisher">
+    <article class="about-card about-card-maintainer">
+      <div class="about-card-head">
+        <div class="about-avatar" aria-hidden="true">AC</div>
+        <div>
+          <p class="eyebrow">Maintainer &amp; Architect</p>
+          <h2>Ashish Chawla</h2>
+        </div>
+      </div>
+
+      <p class="about-bio">Cloud &amp; AI systems engineer creating practical certification study resources, scenario-first architecture drills, and automated validation pipelines—so engineers can prepare with real technical reasoning instead of memorized dumps.</p>
+
+      <div class="about-tags" aria-label="Focus areas">
+        <span class="about-tag">Agentic AI &amp; MCP</span>
+        <span class="about-tag">Terraform IaC</span>
+        <span class="about-tag">Kubernetes</span>
+        <span class="about-tag">Cloud Architecture</span>
+        <span class="about-tag">Technical SEO &amp; GEO</span>
+      </div>
+
+      <div class="about-actions">
+        <a href="https://www.linkedin.com/in/imashishchawla/" target="_blank" rel="noopener noreferrer" class="reveal-btn about-btn-primary">LinkedIn Profile <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/imashishchawla" target="_blank" rel="noopener noreferrer" class="btn about-btn-secondary">GitHub @imashishchawla <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="about-card about-card-revendum">
+      <div class="about-card-head">
+        <div class="about-wordmark" aria-hidden="true">revendum</div>
+        <div>
+          <p class="eyebrow">Published By</p>
+          <h2>Revendum Technologies™</h2>
+        </div>
+      </div>
+
+      <p class="about-tagline">Website foundations. SEO &amp; AI search readiness. Private AI, thoughtfully implemented.</p>
+
+      <ul class="about-service-list">
+        <li>
+          <strong>SEO &amp; AI Search Readiness (GEO)</strong>
+          <span>Free instant GEO diagnostics and AI citation optimization for ChatGPT, Claude, Gemini, and Perplexity.</span>
+        </li>
+        <li>
+          <strong>Websites &amp; Cloud Infrastructure</strong>
+          <span>High-performance web foundations, cloud hosting, SSL/domains, and business email.</span>
+        </li>
+        <li>
+          <strong>PRIENVA Private AI</strong>
+          <span>Sovereign, private AI agents thoughtfully implemented for security-conscious teams.</span>
+        </li>
+      </ul>
+
+      <div class="about-actions">
+        <a href="https://www.revendum.com" target="_blank" rel="noopener noreferrer" class="reveal-btn about-btn-primary">Visit revendum.com <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </section>
+
+  <section class="about-standards" aria-labelledby="about-standards-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">How It Is Built</p>
+        <h2 id="about-standards-heading">Engineering &amp; Editorial Standards</h2>
+      </div>
+      <p>
+        <a href="{{ "editorial-policy/" | relLangURL }}">Editorial Policy →</a> ·
+        <a href="{{ "privacy/" | relLangURL }}" rel="privacy-policy">Privacy Policy →</a>
+      </p>
+    </div>
+
+    <div class="about-pillars">
+      <div class="about-pillar">
+        <span class="about-pillar-num">01 / ZERO PAYWALLS</span>
+        <h3>Open-Access Study Hub</h3>
+        <p>Every guide, practice bank, and timed mock simulator is 100% free—no sign-ups, ad clutter, or tracking cookies.</p>
+      </div>
+      <div class="about-pillar">
+        <span class="about-pillar-num">02 / 4-PART RATIONALES</span>
+        <h3>Judgment Over Memorization</h3>
+        <p>Each active question breaks down the core principle, why distractors fail, deep-dive CLI/SDK notes, and official vendor docs.</p>
+      </div>
+      <div class="about-pillar">
+        <span class="about-pillar-num">03 / VERIFIED &amp; OPEN</span>
+        <h3>Automated Release Gates</h3>
+        <p>Every build passes schema validation, count-drift checks, and external link audits, with full source and issues open on GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="about-footnote" aria-label="Independent disclosure and contributions">
+    <div>
+      <p class="about-footnote-title">Independent Educational Resource</p>
+      <p>Certification Prep — Practice Library is not affiliated with, sponsored by, or endorsed by Anthropic, HashiCorp, The Linux Foundation, CNCF, OpenAI, AWS, Microsoft, Google, or any listed credential issuer. Found a discrepancy or want to contribute?</p>
+    </div>
+    <a href="https://github.com/imashishchawla/ai-certification-preparation/issues" target="_blank" rel="noopener noreferrer" class="btn">Report Issue on GitHub <span aria-hidden="true">↗</span></a>
+  </aside>
+</div>
+{{ end }}

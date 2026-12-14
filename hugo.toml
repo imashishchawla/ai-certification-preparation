@@ -13,6 +13,7 @@ canonifyURLs = false
   [markup.highlight]
     style = 'github'
     lineNos = false
+    noClasses = false
 
 # ── Sitemap configuration ────────────────────────────────────────────────────
 [sitemap]
