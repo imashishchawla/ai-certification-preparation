@@ -65241,8 +65241,10 @@
       "updated_at": "2026-12-07T12:51:50.294Z"
     },
     "2026-W50": {
-      "status": "pending",
-      "created_at": "2026-12-14T18:44:33.690Z"
+      "status": "skipped",
+      "created_at": "2026-12-14T18:44:33.690Z",
+      "error": "Missing RESEND_API_KEY, REPORT_EMAIL_FROM, or REPORT_EMAIL_TO",
+      "updated_at": "2026-12-14T18:44:37.516Z"
     }
   }
 }
