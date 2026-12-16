@@ -1,6 +1,6 @@
 ---
-title: "Free Certifications with Badges (2026) — 81 Verified IT & AI Credentials"
-description: "Explore 81 verified IT, Cloud, and AI credentials (75 free) across 34 tech brands including AWS, Microsoft, Google Cloud, Anthropic, OpenAI, and GitHub."
+title: "Free Certifications with Badges (2026) — 96 Verified IT & AI Credentials"
+description: "Explore 96 verified credentials (90 free) across AI, DevOps, coding, design, cloud, and more. Filter for hands-on practice, free enrollment, and Credly badges."
 layout: "list"
 sitemap:
   priority: 0.9
@@ -31,6 +31,7 @@ When choosing a free credential, check these three details on the provider’s s
 
 ### Which free certifications provide Credly badges?
 Prominent programs with official Credly digital badges include:
+- **IBM SkillsBuild**: AI Literacy, AI Fundamentals, and Craft Precise Prompts for AI Models.
 - **AWS**: AWS Educate Getting Started badges and Skill Builder badges.
 - **Google Cloud**: Google Cloud Computing Foundations and Vertex AI Skill Badges.
 - **Cisco**: Junior Cybersecurity Analyst, Networking Basics, Network Defense, and Python Essentials.
@@ -50,4 +51,4 @@ When you pass a credential assessment:
 3. Click **Share** -> **Add to LinkedIn Profile**. The badge platform automatically populates the certification name, issuing organization, issue date, credential ID, and public verification URL.
 
 ### Are these certifications truly free, or do they require paid subscriptions?
-75 of the 81 credentials listed in this directory are **100% free ($0)** for individuals (filterable with the **Free ($0)** facet), alongside 6 proctored paid certifications clearly marked with their exam fees. Free listings do not require paying for exam attempts, though optional hands-on video generation homework in Higgsfield Academy uses platform generation credits while its lessons and completion certificate remain free.
+Use the **Free** filter to find credentials with no required fee. Some free credentials require a free account or partner enrollment. Paid certifications show their exam fees on the cards. Higgsfield Academy lessons and its completion certificate are free, and optional video generation exercises use platform credits.

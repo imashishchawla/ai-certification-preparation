@@ -1410,7 +1410,7 @@ a.reveal-btn:hover {
 }
 
 .cert-directory-primary {
-  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.15fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.15fr) repeat(2, minmax(0, 0.9fr));
 }
 
 .cert-directory-controls label {
@@ -1467,6 +1467,15 @@ a.reveal-btn:hover {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
+}
+
+.cert-topic-filters {
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+}
+
+.cert-topic-count {
+  font-weight: 400;
 }
 
 .cert-directory-filters summary {
@@ -1728,7 +1737,8 @@ a.reveal-btn:hover {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
 
-  .cert-directory-primary label:first-child {
+  .cert-directory-primary label:first-child,
+  .cert-directory-primary label:last-child {
     grid-column: 1 / -1;
   }
 }

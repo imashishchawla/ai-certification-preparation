@@ -6,12 +6,13 @@
     {{- $brands = merge $brands (dict .brand .brand_name) -}}
   {{- end -}}
 {{- end -}}
+{{- $topics := slice (slice "ai" "AI & ML") (slice "devops" "DevOps") (slice "software" "Coding") (slice "design" "Design") (slice "data" "Data") (slice "cloud" "Cloud") (slice "security" "Security") (slice "networking" "Networking") (slice "observability" "Observability") (slice "devsecops" "DevSecOps") (slice "science" "Science & Technology") -}}
 {{- $facets := slice
   (dict "name" "type" "label" "Exam type" "options" (slice (slice "proctored" "Proctored") (slice "non-proctored" "Non-proctored")))
   (dict "name" "audience" "label" "Audience" "options" (slice (slice "students" "Students / vouchers") (slice "professional" "Professional")))
   (dict "name" "expiration" "label" "Validity" "options" (slice (slice "lifetime" "Lifetime") (slice "2years" "2 years") (slice "3years" "3 years")))
   (dict "name" "badge" "label" "Digital badge" "options" (slice (slice "credly" "Credly") (slice "linkedin" "LinkedIn") (slice "others" "Other")))
-  (dict "name" "format" "label" "Format" "options" (slice (slice "mcq" "Multiple choice") (slice "hands-on" "Hands-on")))
+  (dict "name" "format" "label" "Format" "options" (slice (slice "mcq" "Multiple choice") (slice "hands-on" "Hands-on") (slice "course" "Course & assessment")))
   (dict "name" "registration" "label" "Registration" "options" (slice (slice "direct" "Direct registration available")))
 -}}
 
@@ -39,12 +40,28 @@
           <option value="paid">Paid</option>
         </select>
       </label>
+      <label>
+        <span id="cert-topic-label">Topic</span>
+        <select name="category" aria-labelledby="cert-topic-label">
+          <option value="">All topics</option>
+          {{ range $topics }}
+          <option value="{{ index . 0 }}">{{ index . 1 }}</option>
+          {{ end }}
+        </select>
+      </label>
     </div>
-    <div class="cert-quick-filters" role="group" aria-label="Quick filters">
+    <div class="cert-quick-filters" role="group" aria-label="Credential filters">
       <button type="button" data-filter="price" data-value="free" aria-pressed="false">Free</button>
       <button type="button" data-filter="type" data-value="non-proctored" aria-pressed="false">Unproctored</button>
       <button type="button" data-filter="badge" data-value="credly" aria-pressed="false">Credly badge</button>
       <button type="button" data-filter="format" data-value="hands-on" aria-pressed="false">Hands-on</button>
+    </div>
+    <div class="cert-quick-filters cert-topic-filters" role="group" aria-label="Popular topics">
+      {{ range first 7 $topics }}
+      <button type="button" data-filter="category" data-value="{{ index . 0 }}" aria-pressed="false">
+        {{ index . 1 }} <span class="cert-topic-count"></span>
+      </button>
+      {{ end }}
     </div>
     <details class="cert-directory-filters">
       <summary>More filters <span class="cert-filter-count" hidden></span></summary>
@@ -73,6 +90,7 @@
     {{ range $i, $cert := $certs }}
     <article class="cert-directory-card" aria-labelledby="cert-{{ $cert.id }}"
              data-brand="{{ $cert.brand }}"
+             data-category="{{ $cert.category }}"
              data-price="{{ $cert.price }}"
              data-type="{{ $cert.type }}"
              data-audience="{{ $cert.audience }}"
@@ -128,6 +146,8 @@
   var form = directory.querySelector('form');
   var fields = Array.from(form.querySelectorAll('input, select'));
   var quickFilters = form.querySelectorAll('[data-filter]');
+  var topicOptions = Array.from(form.elements.category.options);
+  var topicLabels = topicOptions.map(function(option) { return option.textContent; });
   var advanced = form.querySelector('details');
   var advancedCount = advanced.querySelector('.cert-filter-count');
   var cards = Array.from(directory.querySelectorAll('.cert-directory-card'));
@@ -147,18 +167,28 @@
     var activeAdvanced = filters.filter(function(field) {
       return advanced.contains(field);
     }).length;
+    var credentialFilters = filters.filter(function(field) { return field.name !== 'category'; });
+    var selectedTopic = form.elements.category.value;
+    var topicCounts = new Map();
+    var totalByCredential = 0;
 
     matches = [];
     cards.forEach(function(card) {
       var matchesSearch = terms.every(function(term) {
         return card.dataset.search.includes(term);
       });
-      var matchesFilters = filters.every(function(field) {
+      var matchesFilters = credentialFilters.every(function(field) {
         var value = card.dataset[field.name];
         return value === field.value ||
           (field.name === 'audience' && field.value === 'professional' && value === 'students');
       });
-      var match = matchesSearch && matchesFilters;
+      var candidate = matchesSearch && matchesFilters;
+      var topic = card.dataset.category;
+      if (candidate) {
+        topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+        totalByCredential++;
+      }
+      var match = candidate && (!selectedTopic || selectedTopic === topic);
       card.hidden = !match || matches.length >= visibleLimit;
       if (match) matches.push(card);
     });
@@ -169,9 +199,15 @@
       ? 'Showing ' + shown + ' of ' + matches.length + ' ' + label
       : matches.length + ' ' + label;
     clear.hidden = !terms.length && !filters.length;
+    topicOptions.forEach(function(option, index) {
+      var count = option.value ? (topicCounts.get(option.value) || 0) : totalByCredential;
+      option.textContent = topicLabels[index] + ' (' + count + ')';
+    });
     quickFilters.forEach(function(button) {
       var selected = form.elements[button.dataset.filter].value === button.dataset.value;
       button.setAttribute('aria-pressed', String(selected));
+      var countLabel = button.querySelector('.cert-topic-count');
+      if (countLabel) countLabel.textContent = '(' + (topicCounts.get(button.dataset.value) || 0) + ')';
     });
     advancedCount.textContent = activeAdvanced ? '(' + activeAdvanced + ' active)' : '';
     advancedCount.hidden = !activeAdvanced;
