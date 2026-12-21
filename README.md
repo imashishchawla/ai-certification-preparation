@@ -18,20 +18,20 @@
 ---
 
 <!-- WEEKLY-METRICS:START -->
-### Weekly platform update · 2026-W50 · 7 Dec–13 Dec
+### Weekly platform update · 2026-W51 · 14 Dec–20 Dec
 
-| Metric | 2026-W49 · 30 Nov–6 Dec | 2026-W50 · 7 Dec–13 Dec | This week |
+| Metric | 2026-W50 · 7 Dec–13 Dec | 2026-W51 · 14 Dec–20 Dec | This week |
 | --- | --- | --- | --- |
 | Questions | 1,396 | 1,396 | 0 |
 | Markdown documents | 97 | 97 | 0 |
 | Rendered Pages | 110 | 110 | 0 |
 | PDF & Other documents | 8 | 8 | 0 |
 
-Site size: 25.21 MiB (0.00 MiB); includes 9.42 MiB of downloadable files (8 PDF, 0 other).
+Site size: 25.19 MiB (-0.01 MiB); includes 9.42 MiB of downloadable files (8 PDF, 0 other).
 
-**What changed:** Questions: +0 added, -0 removed, 0 revised; Markdown documents: +0 added, -0 removed, 0 revised; Rendered Pages: +0 added, -0 removed, 0 revised; PDF & Other documents: +0 added, -0 removed, 0 revised.  
+**What changed:** Questions: +0 added, -0 removed, 0 revised; Markdown documents: +0 added, -0 removed, 8 revised; Rendered Pages: +0 added, -0 removed, 0 revised; PDF & Other documents: +0 added, -0 removed, 0 revised.  
 **New sources:** None.  
-**Status:** verified · Measured 2026-12-14T18:44:33.626Z · Source 58fe36451a4e62c251abb381ff4bbcebc3bb1bda · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/49363846451.
+**Status:** verified · Measured 2026-12-21T10:13:27.613Z · Source 7b59b296e64359f872389cc07584138e9d8cc906 · Run https://github.com/imashishchawla/ai-certification-preparation/actions/runs/50777838796.
 <!-- WEEKLY-METRICS:END -->
 > The weekly report uses `data/weekly-ledger.json` and counts published questions across all exam tracks.
 
